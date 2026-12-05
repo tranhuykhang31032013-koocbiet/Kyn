@@ -1,42 +1,25 @@
-# Đóng góp cho Kyn
+# Contributing to Kyn
 
 ## Workflow
-1. Fork + tạo branch `feat/<mô-tả>` hoặc `fix/<mô-tả>`.
-2. Sửa nhỏ, có test kèm theo. Mọt hàm ≤60 dòng (theo `kyn/transpiler.py`).
-3. Chạy kiểm thử trước khi push:
+1. Fork and create a branch `feat/<description>` or `fix/<description>`.
+2. Keep changes focused and accompanied by tests in `engine/tests/*.test.mjs`.
+3. Run checks before pushing:
    ```sh
    npm run lint
    npm test
-   ruff check .
-   python -m pytest -q
-   python scripts/build_single.py --check
-   python scripts/build_single_ml.py --check
    node engine/cli.mjs bench --json
    ```
-4. Mọi thay đổi hành vi phải ghi vào `CHANGELOG.md` (Keep a Changelog).
-   Phiên bản nằm ở **single source of truth** `kyn/_version.py` (đồng bộ
-   `pyproject.toml`, `package.json`, `engine/protocol.mjs`).
+4. Document user-facing changes in `CHANGELOG.md`.
+   The canonical version lives in `package.json`, `editors/vscode/package.json`, and `engine/protocol.mjs`.
 
 ## Style
-- Python: UTF-8, `ruff` (line-length 120, `E,F,W,I`); docstring tiếng Việt, type hints.
-- Mọi tệp text dùng **xuống dòng LF** (xem `.gitattributes`); chỉ `*.cmd` dùng CRLF.
-- Mã mới chạy được trên Python 3.10+ (CI 3.10–3.14) và Windows/Linux/macOS;
-  không dùng API 3.11+ nếu không có fallback.
-- JS (engine): ESM Node 24+, 2-space, không dependency ngoài stdlib.
-- Messages lỗi cho user dùng tiếng Việt, giữ code/test/artifact tiếng Anh.
+- Pure ESM JavaScript (`engine/`, `playground/`) targeting **Node.js >= 18** with **zero external runtime dependencies** and **zero `node:*` imports in `playground/browser_runtime.mjs`**.
+- Use 2-space indentation and **LF line endings** across text files (`.gitattributes`).
+- Keep language syntax Python-ergonomic and English-only; localized user diagnostics belong in `engine/i18n.mjs`.
 
-## Test
-- Bridge: `tests/test_*.py` (pytest). Lõi: `engine/tests/*.test.mjs` (`node --test`).
-- Đừng pin cứng version cũ trong test mới; so với `kyn.__version__` /
-  `kyn._version.BRIDGE_VERSION` để tránh drift.
-- Mọi tính năng mới cần 1 test pass (`python -m kyn` hoặc `node engine/cli.mjs`)
-  và 1 test fail (lỗi/edge case) nếu là validator.
+## Testing
+- Run `npm test` (`node --test engine/tests/*.test.mjs`) and verify `0` failures.
+- Snapshot/continuation changes must include roundtrip tests in `engine/tests/ksnap.test.mjs` verifying frame preservation, cycle-safe heap graphs, `fork()` isolation, and `E_SNAPSHOT_MISMATCH`.
 
-## Review
-- PR nhỏ (<400 dòng thay đổi net) dễ review; PR lớn tách thành stack.
-- Không commit `__pycache__/`, `.kyn_cache/`, secrets (`.env`, `*.pem`...).
-- `kyn_single.py`/`kyn_single_ml.pyz` là artifact sinh ra — chạy builder để
-  regenerate, đừng sửa tay.
-
-## Giấy phép
-- Mọi đóng góp cho Kyn được phát hành theo giấy phép **MPL-2.0** (xem `LICENSE`).
+## License
+- All contributions are licensed under **MPL-2.0** (see [LICENSE](./LICENSE)).
