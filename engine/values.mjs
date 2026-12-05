@@ -724,29 +724,149 @@ export function compare(op, a, b, vm = currentVM) {
 }
 
 export class KynIterator {
-  constructor(next, vm = null) { this.advance = next; this.vm = vm; }
+  constructor(next, vm = null, state = null) { this.advance = next; this.vm = vm; this.state = state; }
   next() { charge(this.vm); return this.advance(); }
   [Symbol.iterator]() { return this; }
+  static fromState(state, vm = null) {
+    if (!state || typeof state !== 'object') throw new KynException('RuntimeError', 'invalid iterator state');
+    if (state.kind === 'range') {
+      return new KynIterator(() => {
+        const r = state.range;
+        if (r.step > 0n ? state.current < r.stop : state.current > r.stop) {
+          const val = state.current;
+          state.current += r.step;
+          return { done: false, value: val };
+        }
+        return { done: true };
+      }, vm, state);
+    }
+    if (state.kind === 'seq') {
+      return new KynIterator(() => {
+        if (state.isString) {
+          if (state.offset >= state.target.length) return { done: true };
+          const cp = state.target.codePointAt(state.offset);
+          const ch = String.fromCodePoint(cp);
+          state.offset += ch.length;
+          return { done: false, value: ch };
+        }
+        const items = state.target instanceof KynTuple ? state.target.items : state.target;
+        if (state.index >= items.length) return { done: true };
+        return { done: false, value: items[state.index++] };
+      }, vm, state);
+    }
+    if (state.kind === 'container') {
+      return new KynIterator(() => {
+        if (state.exhausted) return { done: true };
+        if (state.invalid || state.container.size !== state.size || keyVersion(state.container) !== state.version) {
+          state.invalid = true;
+          throw new KynException('RuntimeError', `${state.container instanceof Map ? 'dictionary' : 'set'} changed size or keys during iteration`);
+        }
+        if (state.index >= state.keys.length) { state.exhausted = true; return { done: true }; }
+        return { done: false, value: state.keys[state.index++] };
+      }, vm, state);
+    }
+    if (state.kind === 'enumerate') {
+      return new KynIterator(() => {
+        if (state.exhausted) return { done: true };
+        const item = state.source.next();
+        if (item.done) { state.exhausted = true; return { done: true }; }
+        const idx = state.index;
+        state.index += 1n;
+        return { done: false, value: new KynTuple([idx, item.value]) };
+      }, vm, state);
+    }
+    if (state.kind === 'zip') {
+      return new KynIterator(() => {
+        if (state.exhausted || !state.sources.length) { state.exhausted = true; return { done: true }; }
+        const row = [];
+        for (let i = 0; i < state.sources.length; i++) {
+          const item = state.sources[i].next();
+          if (!item.done) { row.push(item.value); continue; }
+          state.exhausted = true;
+          if (!state.strict) return { done: true };
+          if (i > 0) throw new KynException('ValueError', `zip: argument ${i + 1} is shorter than argument 1`);
+          for (let j = 1; j < state.sources.length; j++) {
+            if (!state.sources[j].next().done) throw new KynException('ValueError', `zip: argument ${j + 1} is longer than argument 1`);
+          }
+          return { done: true };
+        }
+        return { done: false, value: new KynTuple(row) };
+      }, vm, state);
+    }
+    if (state.kind === 'reversed') {
+      return new KynIterator(() => {
+        if (state.exhausted) return { done: true };
+        if (typeof state.target === 'string') {
+          if (!state.cursor) { state.exhausted = true; return { done: true }; }
+          const end = state.cursor--;
+          const low = state.target.charCodeAt(state.cursor);
+          if (low >= 0xdc00 && low <= 0xdfff && state.cursor > 0) {
+            const high = state.target.charCodeAt(state.cursor - 1);
+            if (high >= 0xd800 && high <= 0xdbff) state.cursor--;
+          }
+          return { done: false, value: state.target.slice(state.cursor, end) };
+        }
+        if (state.index < 0n) { state.exhausted = true; return { done: true }; }
+        let item;
+        try { item = getItem(state.target, state.index, vm); } catch (err) {
+          if (err instanceof KynException && (err.type === 'StopIteration' || err.type === 'IndexError')) {
+            state.exhausted = true; return { done: true };
+          }
+          throw err;
+        }
+        state.index--;
+        return { done: false, value: item };
+      }, vm, state);
+    }
+    if (state.kind === 'map_hof') {
+      return new KynIterator(() => {
+        if (state.exhausted) return { done: true };
+        const row = [];
+        for (const src of state.sources) {
+          const next = src.next();
+          if (next.done) { state.exhausted = true; return { done: true }; }
+          row.push(next.value);
+        }
+        const val = (vm || currentVM).call(state.fn, row);
+        return { done: false, value: val };
+      }, vm, state);
+    }
+    if (state.kind === 'filter_hof') {
+      return new KynIterator(() => {
+        if (state.exhausted) return { done: true };
+        while (true) {
+          const next = state.source.next();
+          if (next.done) { state.exhausted = true; return { done: true }; }
+          const keep = state.fn === null ? truthy(next.value, vm || currentVM) : truthy((vm || currentVM).call(state.fn, [next.value]), vm || currentVM);
+          if (keep) return { done: false, value: next.value };
+        }
+      }, vm, state);
+    }
+    throw new KynException('RuntimeError', `unsupported iterator state kind: ${state.kind}`);
+  }
 }
 export function iterate(value, vm = currentVM) {
-  if (value instanceof KynIterator) return value.vm === vm || !vm ? value : new KynIterator(() => value.next(), vm);
-  let source;
-  if (typeof value === 'string' || Array.isArray(value) || value instanceof KynTuple || value instanceof KynRange) source = value[Symbol.iterator]();
-  else if (value instanceof Map || value instanceof Set) {
-    const iterator = value.keys(), size = value.size, version = keyVersion(value);
-    let exhausted = false, invalid = false;
-    source = { next() {
-      if (exhausted) return { done: true };
-      if (invalid || value.size !== size || keyVersion(value) !== version) {
-        invalid = true;
-        throw new KynException('RuntimeError', `${value instanceof Map ? 'dictionary' : 'set'} changed size or keys during iteration`);
-      }
-      const result = iterator.next();
-      exhausted = result.done;
-      return result;
-    } };
+  if (value instanceof KynIterator) {
+    if (value.vm === vm || !vm) return value;
+    return new KynIterator(() => value.next(), vm, value.state);
   }
-  else if (value instanceof KynInstance && vm) {
+  if (typeof value === 'string') return KynIterator.fromState({ kind: 'seq', target: value, offset: 0, isString: true }, vm);
+  if (Array.isArray(value) || value instanceof KynTuple) return KynIterator.fromState({ kind: 'seq', target: value, index: 0, isString: false }, vm);
+  if (value instanceof KynRange) return KynIterator.fromState({ kind: 'range', range: value, current: value.start }, vm);
+  if (value instanceof Map || value instanceof Set) {
+    return KynIterator.fromState({
+      kind: 'container',
+      container: value,
+      keys: Array.from(value.keys()),
+      index: 0,
+      size: value.size,
+      version: keyVersion(value),
+      exhausted: false,
+      invalid: false,
+    }, vm);
+  }
+  let source;
+  if (value instanceof KynInstance && vm) {
     const iterMethod = special(value, '__iter__', vm);
     if (iterMethod) {
       const result = vm.call(iterMethod, []);
@@ -911,14 +1031,7 @@ function method(name, min, max, callback, keywordNames = []) {
     return callback(args, kwargs, vm);
   });
 }
-const aliases = new Map([
-  ['thêm', 'append'], ['mở_rộng', 'extend'], ['lấy_ra', 'pop'], ['chèn', 'insert'], ['xóa', 'remove'],
-  ['xóa_hết', 'clear'], ['sao_chép', 'copy'], ['đảo_ngược', 'reverse'], ['đếm', 'count'], ['vị_trí', 'index'],
-  ['sắp_xếp', 'sort'], ['thường', 'lower'], ['hoa', 'upper'], ['cắt_trắng', 'strip'], ['tách', 'split'],
-  ['nối', 'join'], ['thay_thế', 'replace'], ['tìm', 'find'], ['bắt_đầu_bằng', 'startswith'], ['kết_thúc_bằng', 'endswith'],
-  ['lấy', 'get'], ['khóa', 'keys'], ['giá_trị', 'values'], ['mục', 'items'], ['mặc_định', 'setdefault'],
-  ['cập_nhật', 'update'], ['bỏ', 'discard'], ['hợp', 'union'], ['giao', 'intersection'], ['hiệu', 'difference'],
-]);
+const aliases = new Map();
 function stringArg(value) {
   if (typeof value !== 'string') throw new KynException('TypeError', 'expected a string');
   return value;

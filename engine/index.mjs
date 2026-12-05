@@ -15,6 +15,7 @@ export { lex, Lexer } from './lexer.mjs';
 export { parse, Parser } from './parser.mjs';
 export { compile, Compiler, disassemble } from './compiler.mjs';
 export { VirtualMachine } from './vm.mjs';
+export { Snapshot, computeBytecodeHash, KSNAP_FORMAT, KSNAP_VERSION } from './snapshot.mjs';
 export { Environment, NativeFunction, KynTuple, KynRange, KynClass, KynInstance } from './values.mjs';
 export { KynError, formatDiagnostic, suggest, levenshtein } from './diagnostics.mjs';
 export { formatSource, checkStyle } from './formatter.mjs';
@@ -66,9 +67,7 @@ export function createRuntime(options = {}) {
   const locate = (name, directories) => {
     // Tên tệp trên đĩa dùng ASCII để ZIP giải nén an toàn trên mọi công cụ;
     // tên module tiếng Việt vẫn được giữ làm bí danh tương thích.
-    const candidates = name === 'đại_số' ? [name, 'dai_so']
-      : name === 'dữ_liệu' ? [name, 'du_lieu']
-        : [name];
+    const candidates = [name];
     for (const directory of directories) {
       for (const candidate of candidates) {
         for (const extension of ['.kyn', '.pvn']) {
@@ -207,6 +206,7 @@ export function createRuntime(options = {}) {
     return initial;
   };
 
+  vm.registerNativeModules(nativeModules);
   return {
     vm,
     run(source, { filename = '<string>', globals = {} } = {}) {

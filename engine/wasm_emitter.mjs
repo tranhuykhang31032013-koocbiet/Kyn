@@ -152,7 +152,7 @@ function encodeSection(id, payload) {
   return [id, ...uleb128(payload.length), ...payload];
 }
 
-const PRINT_NAMES = new Set(['in', 'print', 'in_ra']);
+const PRINT_NAMES = new Set(['print']);
 const LEN_NAMES = new Set(['len', 'độ_dài']);
 
 export function emitWasm(source, filename = '<wasm>', options = {}) {

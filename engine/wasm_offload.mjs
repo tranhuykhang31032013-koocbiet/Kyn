@@ -15,7 +15,7 @@ const I32_MAX_BIG = 2147483647n;
 const I64_MIN_BIG = -9223372036854775808n;
 const I64_MAX_BIG = 9223372036854775807n;
 
-const WASM_OFFLOAD_BUILTINS = new Set(['print', 'in_ra', 'abs', 'min', 'max', 'int', 'float', 'len', 'range']);
+const WASM_OFFLOAD_BUILTINS = new Set(['print', 'abs', 'min', 'max', 'int', 'float', 'len', 'range']);
 
 function lookupBindingInEnv(env, name) {
   let cur = env;

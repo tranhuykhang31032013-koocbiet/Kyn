@@ -49,7 +49,7 @@
       "patterns": [
         {
           "name": "keyword.control.kyn",
-          "match": "(?<![\\p{L}\\p{N}_])(?:if|elif|else|for|while|break|continue|pass|return|try|except|finally|raise|with|as|import|from|yield|await|match|case|defer|nếu|nếu_khác|không_thì|cho|trong|trong_khi|dừng|tiếp_tục|bỏ_qua|trả_về|trả về|thử|bắt|cuối_cùng|ném|với|như|nhập|từ|sinh|đợi|khớp|trường_hợp|trì_hoãn)(?![\\p{L}\\p{N}_])"
+          "match": "(?<![\\p{L}\\p{N}_])(?:if|elif|else|for|while|break|continue|pass|return|try|except|finally|raise|with|as|import|from|yield|await|match|case|defer)"
         },
         {
           "name": "storage.type.kyn",
@@ -67,7 +67,7 @@
     },
     "builtins": {
       "name": "support.function.builtin.kyn",
-      "match": "(?<![\\p{L}\\p{N}_])(?:print|in|in_ra|len|độ_dài|range|phạm_vi|int|số_nguyên|float|số_thực|str|chuỗi|list|danh_sách|dict|từ_điển|set|tập_hợp|tuple|bộ|sum|tổng|min|max|sorted|sắp_xếp|map|ánh_xạ|filter|lọc|zip|ghép|enumerate|liệt_kê|any|all|type|kiểu|isinstance|là_đối_tượng)(?![\\p{L}\\p{N}_])"
+      "match": "(?<![\\p{L}\\p{N}_])(?:print|len|range|int|float|str|repr|bool|list|dict|set|tuple|sum|min|max|abs|round|sorted|reversed|enumerate|zip|map|filter|any|all|type|isinstance|callable|chr|ord|bin|hex|oct|input|suspend|kernel|wasm)"
     },
     "operators": {
       "name": "keyword.operator.kyn",

@@ -21,19 +21,19 @@ function temporary(fn) {
 }
 
 test('Python Vietnamese printing, arbitrary integers and math', () => {
-  const { output, env } = execute('x = 2 ** 100\nin("Xin chào", x)\ny = (-7 // 3, -7 % 3)\n');
+  const { output, env } = execute('x = 2 ** 100\nprint("Xin chào", x)\ny = (-7 // 3, -7 % 3)\n');
   assert.equal(output, 'Xin chào 1267650600228229401496703205376\n');
   assert.equal(env.get('x'), 2n ** 100n);
-  assert.equal(execute('in(-2 ** 2, 2 ** -2)').output, '-4 0.25\n');
+  assert.equal(execute('print(-2 ** 2, 2 ** -2)').output, '-4 0.25\n');
 });
 
 test('closures, positional/keyword/default/expanded arguments', () => {
-  const source = `hàm tạo(n):
-    hàm cộng(x=2, *args, **kwargs):
-        trả về n + x + sum(args) + kwargs.get("b", 0)
-    trả về cộng
+  const source = `def tạo(n):
+    def cộng(x=2, *args, **kwargs):
+        return n + x + sum(args) + kwargs.get("b", 0)
+    return cộng
 f = tạo(10)
-in(f(), f(3, *[4, 5], **{"b": 6}))
+print(f(), f(3, *[4, 5], **{"b": 6}))
 `;
   assert.equal(execute(source).output, '12 28\n');
 });
@@ -46,114 +46,107 @@ test('positional-only functions and lambdas bind kwargs without collisions', () 
 
 test('comprehensions, unpacking and iteration do not leak local variables', () => {
   const source = `i = 99
-bình_phương = [i * i cho i trong range(6) nếu i % 2 == 0]
-cặp = [(x, y) cho x trong range(2) cho y trong range(2)]
-bảng = {x: x * x cho x trong range(3)}
+bình_phương = [i * i for i in range(6) if i % 2 == 0]
+cặp = [(x, y) for x in range(2) for y in range(2)]
+bảng = {x: x * x for x in range(3)}
 a, b = [1, 2]
-in(bình_phương, i, len(cặp), bảng[2], a + b)
+print(bình_phương, i, len(cặp), bảng[2], a + b)
 `;
   assert.equal(execute(source).output, '[0, 4, 16] 99 4 4 3\n');
 });
 
 test('loop break, continue and loop else have correct control flow', () => {
   const source = `x = []
-cho i trong range(5):
-    nếu i == 1:
-        tiếp tục
-    nếu i == 3:
-        dừng
+for i in range(5):
+    if i == 1:
+        continue
+    if i == 3:
+        break
     x.append(i)
-nếu không:
+else:
     x.append(99)
 y = 0
-trong khi y < 2:
+while y < 2:
     y += 1
-nếu không:
+else:
     x.append(y)
-in(x)
+print(x)
 `;
   assert.equal(execute(source).output, '[0, 2, 2]\n');
 });
 
-test('Vietnamese negated filters and ternary else remain unambiguous', () => {
-  assert.equal(execute('in([x cho x trong range(4) nếu không x % 2])').output, '[0, 2]\n');
-  assert.equal(execute('in("a" nếu không Sai nếu không "b")').output, 'a\n');
-  assert.equal(execute('in(1 nếu Đúng nếu không 2, 1 nếu Sai nếu không 2)').output, '1 2\n');
-  assert.equal(execute('in(1 if not False else 2)').output, '1\n');
-});
-
 test('class instances, inherited methods and attribute assignment', () => {
-  const source = `lớp BộĐếm:
-    hàm __init__(self, đầu=0):
+  const source = `class BộĐếm:
+    def __init__(self, đầu=0):
         self.giá = đầu
-    hàm tăng(self):
+    def tăng(self):
         self.giá += 1
-        trả về self.giá
-lớp Con(BộĐếm):
-    bỏ qua
+        return self.giá
+class Con(BộĐếm):
+    pass
 x = Con(4)
-in(x.tăng(), x.giá)
+print(x.tăng(), x.giá)
 `;
   assert.equal(execute(source).output, '5 5\n');
 });
 
 test('exceptions, return/finally and deferred cleanup are not swallowed', () => {
   const source = `log = []
-hàm xử_lý():
-    trì_hoãn log.append("defer")
-    thử:
-        ném ValueError("lỗi")
-    bắt ValueError như e:
+def xử_lý():
+    defer log.append("defer")
+    try:
+        raise ValueError("lỗi")
+    except ValueError as e:
         log.append("caught")
-        trả về 7
-    cuối cùng:
+        return 7
+    finally:
         log.append("finally")
-in(xử_lý(), log)
+print(xử_lý(), log)
 `;
   assert.equal(execute(source).output, "7 ['caught', 'finally', 'defer']\n");
 });
 
 test('short-circuit, null coalescing, inclusive ranges and safe indexing', () => {
-  const source = `a = Sai và chưa_định_nghĩa
-b = Đúng hoặc chưa_định_nghĩa
+  const source = `a = False and chưa_định_nghĩa
+b = True or chưa_định_nghĩa
 x = 0 ?? 99
-y = Không ?? 99
+y = None ?? 99
 z = {"a": [1]}?["a"]?[9] ?? "rỗng"
-in(a, b, x, y, z, list(1..=3))
+print(a, b, x, y, z, list(1..=3))
 `;
   assert.equal(execute(source).output, 'False True 0 99 rỗng [1, 2, 3]\n');
 });
 
 test('constant reassignment raises an error and pipeline calls functions', () => {
-  assert.throws(() => execute('hằng x = 1\nx = 2'), /hằng|constant|Const/iu);
-  assert.equal(execute('hàm gấp(x):\n    trả về x * 2\nin(5 |> gấp)\n').output, '10\n');
+  assert.throws(() => execute('const x = 1\nx = 2'), /const|constant|Const/iu);
+  assert.equal(execute('def gấp(x):\n    return x * 2\nprint(5 |> gấp)\n').output, '10\n');
 });
 
 test('string code points, slices and dictionaries do not expose JS prototypes', () => {
-  const { output } = execute('s = "a😀ệ"\nin(len(s), s[1], s[::-1])\nx = {"__proto__": 5, "constructor": 6}\nin(x["__proto__"], x["constructor"])\n');
+  const { output } = execute('s = "a😀ệ"\nprint(len(s), s[1], s[::-1])\nx = {"__proto__": 5, "constructor": 6}\nprint(x["__proto__"], x["constructor"])\n');
   assert.equal(output, '3 😀 ệ😀a\n5 6\n');
   assert.throws(() => execute('x = [1]\nx.constructor.constructor("return process")()'));
 });
 
 test('stdlib JSON preserves integers beyond IEEE754 and Unicode', () => {
-  const source = `nhập json
+  const source = `import json
 x = json.loads('{"n":123456789012345678901234567890,"s":"Việt"}')
-in(x["n"] == 123456789012345678901234567890)
-in(json.dumps(x, ensure_ascii=Sai))
+print(x["n"] == 123456789012345678901234567890)
+print(json.dumps(x, ensure_ascii=False))
 `;
   const { output } = execute(source);
   assert.equal(output, 'True\n{"n":123456789012345678901234567890,"s":"Việt"}\n');
 });
 
 test('local .kyn modules use their own VM without Python fallback', () => temporary(dir => {
-  fs.writeFileSync(path.join(dir, 'tiện_ích.kyn'), 'hàm nhân(x):\n    trả về x * 3\n', 'utf8');
-  const result = execute('từ tiện_ích nhập nhân\nin(nhân(7))', { filename: path.join(dir, 'main.kyn') });
+  fs.writeFileSync(path.join(dir, 'tiện_ích.kyn'), 'def nhân(x):\n    return x * 3\n', 'utf8');
+  const result = execute('from tiện_ích import nhân\nprint(nhân(7))', { filename: path.join(dir, 'main.kyn') });
   assert.equal(result.output, '21\n');
-  assert.throws(() => execute('nhập pathlib'), /Import|module/iu);
+  assert.throws(() => execute('import pathlib'), /Import|module/iu);
 }));
 
 test('module attributes stay live with their globals and protect constants', () => temporary(dir => {
-  fs.writeFileSync(path.join(dir, 'counter.kyn'), 'n = 0\nhằng K = 7\ndef tick():\n    global n\n    n += 1\n    return n\n', 'utf8');
+  fs.writeFileSync(path.join(dir, 'counter.kyn'), 'n = 0\nconst K = 7\ndef tick():\n    global n\n    n += 1\n    return n\n', 'utf8');
   const source = 'import counter\nprint(counter.tick(), counter.n)\ncounter.n = 10\nprint(counter.tick(), counter.n)\ntry:\n    counter.K = 8\nexcept TypeError:\n    print(counter.K)';
   assert.equal(execute(source, { filename: path.join(dir, 'main.kyn') }).output, '1 1\n11 11\n7\n');
 }));
@@ -200,8 +193,8 @@ test('runtime exceptions during module import stay catchable in the importer', (
 }));
 
 test('execution and recursion budgets produce structured errors', () => {
-  assert.throws(() => execute('trong khi Đúng:\n    bỏ qua\n', { maxSteps: 100 }), /limit|ngân sách|giới hạn|opcode|bước/iu);
-  assert.throws(() => execute('hàm f():\n    trả về f()\nf()', { maxFrames: 8 }), /recurs|đệ quy|giới hạn|frame/iu);
+  assert.throws(() => execute('while True:\n    pass\n', { maxSteps: 100 }), /limit|ngân sách|giới hạn|opcode|bước/iu);
+  assert.throws(() => execute('def f():\n    return f()\nf()', { maxFrames: 8 }), /recurs|đệ quy|giới hạn|frame/iu);
 });
 
 test('bytecode artifacts round-trip BigInt and reject invalid opcodes/version', () => {
@@ -218,25 +211,25 @@ test('bytecode artifacts round-trip BigInt and reject invalid opcodes/version', 
 
 test('CLI runs UTF-8 and --check never executes including empty source', () => {
   const processResult = args => spawnSync(process.execPath, [cli, ...args], { cwd: root, encoding: 'utf8' });
-  let result = processResult(['-c', 'in("Tiếng Việt")']);
+  let result = processResult(['-c', 'print("Tiếng Việt")']);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stdout, 'Tiếng Việt\n');
-  result = processResult(['-c', 'in("SIDE_EFFECT")', '--check']);
+  result = processResult(['-c', 'print("SIDE_EFFECT")', '--check']);
   assert.equal(result.status, 0, result.stderr);
   assert.doesNotMatch(result.stdout, /SIDE_EFFECT/u);
   assert.equal(processResult(['-c', '', '--check']).status, 0);
-  assert.equal(processResult(['-c', 'nếu :']).status, 1);
+  assert.equal(processResult(['-c', 'if :']).status, 1);
   assert.equal(processResult(['--max-steps', '0', '-c', '']).status, 1);
 });
 
 test('REPL consumes piped lines and preserves globals, closures and constants', () => {
-  const input = 'x = 1\nhàm f():\n    trả về x\n\nx = 2\nin(f())\nhằng K = 1\nK = 2\nin(K)\n:quit\n';
+  const input = 'x = 1\ndef f():\n    return x\n\nx = 2\nprint(f())\nconst K = 1\nK = 2\nprint(K)\n:quit\n';
   const result = spawnSync(process.execPath, [cli, 'repl'], { input, encoding: 'utf8', timeout: 10_000, cwd: root });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /\n2\n1\n/u);
   assert.match(result.stderr, /constant/u);
   assert.doesNotMatch(result.stderr, /unsettled|top-level await/u);
-  const eof = spawnSync(process.execPath, [cli, 'repl'], { input: 'in("EOF")\n', encoding: 'utf8', timeout: 10_000, cwd: root });
+  const eof = spawnSync(process.execPath, [cli, 'repl'], { input: 'print("EOF")\n', encoding: 'utf8', timeout: 10_000, cwd: root });
   assert.equal(eof.status, 0, eof.stderr);
   assert.match(eof.stdout, /\nEOF\n/u);
 });
@@ -261,7 +254,7 @@ test('relocated bytecode imports modules beside the artifact rather than stale s
 test('CLI compiles and executes independent bytecode file', () => temporary(dir => {
   const source = path.join(dir, 'hello.kyn');
   const artifact = path.join(dir, 'hello.kbc');
-  fs.writeFileSync(source, 'in("độc lập", 2 ** 80)', 'utf8');
+  fs.writeFileSync(source, 'print("độc lập", 2 ** 80)', 'utf8');
   const compiled = spawnSync(process.execPath, [cli, 'compile', source, '-o', artifact], { encoding: 'utf8' });
   assert.equal(compiled.status, 0, compiled.stderr);
   assert.equal(fs.existsSync(artifact), true);

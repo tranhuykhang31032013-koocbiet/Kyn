@@ -1,18 +1,9 @@
-# Demo Kyn v1.0.0 — Cú pháp tiếng Việt tự nhiên (không cần dấu "_")
+const LANG_NAME = "Kyn"
 
-hằng TÊN_NGÔN_NGỮ = "Kyn"
+def greet(name, prefix="Hello"):
+    return f"{prefix}, {name}!"
 
-hàm tạo_dãy(n):
-    cho mỗi i trong range(n):
-        nhường i * i
-
-dãy_bình_phương = list(tạo_dãy(5))
-
-hàm phân_loại(dữ_liệu):
-    khớp dữ_liệu:
-        trường hợp [a, b] nếu a < b:
-            trả về f"tăng dần: {a} -> {b}"
-        trường hợp _:
-            trả về "mẫu khác"
-
-in ra(TÊN_NGÔN_NGỮ, dãy_bình_phương, phân_loại([3, 9]))
+nums = [1, 2, 3, 4, 5]
+doubled = [x * 2 for x in nums if x > 2]
+print(greet(LANG_NAME))
+print(doubled)

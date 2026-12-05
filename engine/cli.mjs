@@ -11,7 +11,7 @@ import { emitWasm } from './wasm_emitter.mjs';
 import { t, setLocale } from './i18n.mjs';
 import {
   createRuntime, compile, parse, lex, disassemble, formatDiagnostic,
-  serializeArtifact, deserializeArtifact, optimizeBytecode, VERSION, BYTECODE_VERSION, KynError,
+  serializeArtifact, deserializeArtifact, optimizeBytecode, Snapshot, VERSION, BYTECODE_VERSION, KynError,
 } from './index.mjs';
 
 const HELP = `Kyn ${VERSION} — lõi ngôn ngữ độc lập, không cần Python
@@ -82,7 +82,7 @@ const CLI_CMD_ALIASES = {
 };
 
 function argumentsOf(argv) {
-  const options = { check: false, optimize: false, sandbox: false, policyFile: null, policy: null, wasmOffload: false, trace: false, traceLimit: 1000, maxWallTimeMs: null, maxSteps: 10_000_000, maxFrames: 256, maxMemoryBytes: 128 * 1024 * 1024, target: null, output: null, command: null, json: false, write: false, programArgs: [] };
+  const options = { check: false, optimize: false, sandbox: false, policyFile: null, policy: null, wasmOffload: false, trace: false, traceLimit: 1000, maxWallTimeMs: null, maxSteps: 10_000_000, maxFrames: 256, maxMemoryBytes: 128 * 1024 * 1024, target: null, output: null, command: null, json: false, write: false, preempt: false, freezeOut: null, includeChunks: false, resumeFile: null, resumeVal: null, programArgs: [] };
   const positional = [];
   for (let index = 0; index < argv.length; index++) {
     const arg = argv[index];
@@ -106,6 +106,16 @@ function argumentsOf(argv) {
     }
     if (arg === '--json' || arg === '-j') { options.json = true; continue; }
     if (arg === '--write' || arg === '-w') { options.write = true; continue; }
+    if (arg === '--preempt') { options.preempt = true; continue; }
+    if (arg === '--include-chunks' || arg === '--freeze-full') { options.includeChunks = true; continue; }
+    if (arg === '--freeze' || arg === '--resume' || arg === '--resume-val') {
+      if (index + 1 >= argv.length) throw new KynError('E_CLI', t('cli.missing_value', arg));
+      const v = argv[++index];
+      if (arg === '--freeze') options.freezeOut = v;
+      else if (arg === '--resume') options.resumeFile = v;
+      else options.resumeVal = JSON.parse(v);
+      continue;
+    }
     if (['-c', '--command', '-e', '--eval', '-o', '--output', '--max-steps', '--steps', '--max-frames', '--frames', '--max-memory', '--mem', '--max-wall-time', '--time', '--timeout', '--target', '--lang'].includes(arg)) {
       if (index + 1 >= argv.length) throw new KynError('E_CLI', t('cli.missing_value', arg));
       const value = argv[++index];
@@ -155,18 +165,15 @@ function saveHistory(lines) {
   } catch { /* REPL không được chết do ghi history */ }
 }
 const REPL_COMPLETIONS = [
-  'nếu', 'nếu_khác', 'không_thì', 'trong_khi', 'cho', 'trong', 'hàm', 'trả_về', 'lớp',
-  'thử', 'bắt', 'cuối_cùng', 'ném', 'khẳng_định', 'nhập', 'từ', 'như', 'với', 'dừng',
-  'tiếp_tục', 'bỏ_qua', 'và', 'hoặc', 'không', 'là', 'toàn_cục', 'phi_cục_bộ', 'xóa',
-  'hằng', 'trì_hoãn', 'bất_đồng_bộ', 'đợi', 'sinh', 'khớp', 'trường_hợp',
-  'print', 'in', 'len', 'độ_dài', 'range', 'phạm_vi', 'int', 'số_nguyên', 'float', 'số_thực',
-  'str', 'chuỗi', 'repr', 'bool', 'đúng_sai', 'list', 'danh_sách', 'tuple', 'bộ',
-  'dict', 'từ_điển', 'set', 'tập_hợp', 'sum', 'tổng', 'min', 'max', 'sorted', 'sắp_xếp',
-  'map', 'ánh_xạ', 'filter', 'lọc', 'zip', 'ghép', 'enumerate', 'liệt_kê', 'any', 'all',
-  'type', 'kiểu', 'isinstance', 'là_đối_tượng', 'callable', 'gọi_được',
-  'bin', 'hex', 'oct', 'id', 'nhận_diện', 'hash', 'băm', 'dir', 'slice', 'format', 'định_dạng',
-  'globals', 'locals', 'vars', 'help',
-  'true', 'false', 'null', 'True', 'False', 'None', 'Đúng', 'Sai', 'Không',
+  'if', 'elif', 'else', 'while', 'for', 'in', 'def', 'return', 'class',
+  'try', 'except', 'finally', 'raise', 'assert', 'import', 'from', 'as', 'with', 'break',
+  'continue', 'pass', 'and', 'or', 'not', 'is', 'global', 'nonlocal', 'del',
+  'const', 'defer', 'async', 'await', 'yield', 'match', 'case',
+  'print', 'len', 'range', 'int', 'float', 'str', 'repr', 'bool', 'list', 'tuple',
+  'dict', 'set', 'sum', 'min', 'max', 'sorted', 'map', 'filter', 'zip', 'enumerate', 'any', 'all',
+  'type', 'isinstance', 'callable', 'bin', 'hex', 'oct', 'id', 'hash', 'dir', 'slice', 'format',
+  'globals', 'locals', 'vars', 'help', 'suspend', 'kernel', 'wasm',
+  'true', 'false', 'null', 'True', 'False', 'None',
 ];
 function completer(line, globals) {
   const word = String(line).split(/\W+/u).at(-1) || '';
@@ -236,7 +243,7 @@ async function repl(options) {
 }
 
 function benchmark(json) {
-  const source = 'tổng = 0\ncho i trong range(10000):\n    tổng += i * i\n';
+  const source = 'total = 0\nfor i in range(10000):\n    total += i * i\n';
   const code = compile(source, '<benchmark>');
   const runtime = createRuntime({ stdout: () => {} });
   for (let count = 0; count < 3; count++) runtime.runBytecode(code);
@@ -245,7 +252,7 @@ function benchmark(json) {
     const start = performance.now();
     const env = runtime.runBytecode(code);
     const elapsed = performance.now() - start;
-    if (env.get('tổng') !== 333283335000n) throw new KynError('E_BENCH', 'Kết quả benchmark sai.');
+    if (env.get('total') !== 333283335000n) throw new KynError('E_BENCH', 'Kết quả benchmark sai.');
     times.push(elapsed);
   }
   const ordered = [...times].sort((a, b) => a - b);
@@ -283,8 +290,8 @@ function doctor(json) {
   let runOk = false;
   try {
     const rt = createRuntime({ stdout: () => {} });
-    const env = rt.run('tổng = 0\ncho i trong range(10):\n    tổng += i\n');
-    runOk = env.get('tổng') === 45n;
+    const env = rt.run('total = 0\nfor i in range(10):\n    total += i\n');
+    runOk = env.get('total') === 45n;
   } catch { runOk = false; }
   add('vm-smoke', runOk, 'sum range(10)=45');
   const passed = checks.filter((c) => c.ok).length;
@@ -319,7 +326,7 @@ export async function main(argv = process.argv.slice(2)) {
     }
     const command = CLI_CMD_ALIASES[rawCmd] ?? rawCmd;
     if (command === 'info') {
-      process.stdout.write(JSON.stringify({ version: VERSION, bytecodeVersion: BYTECODE_VERSION, host: process.version, architecture: 'Unicode lexer → own AST → verified bytecode → stack VM', requiresPython: false, bridge: 'python -m kyn', features: ['Unicode packages and relative/circular imports', 'lazy iterators and itertools', 'positional-only parameters', 'inplace operators and slice mutation', 'C3 super, descriptors, property and metaclasses', 'async/await and generators/yield', 'match/case pattern matching', 'built-in ml, dataframe, web, asyncio and py_bridge', 'optional --sandbox isolation mode', 'preexecution operand/stack verification'], unsupported: ['type annotations', 'starred collection/unpacking targets', 'NotImplemented operator negotiation', 'native AOT'], sandbox: Boolean(options.sandbox), sandboxModeSupported: true }, null, 2) + '\n');
+      process.stdout.write(JSON.stringify({ version: VERSION, bytecodeVersion: BYTECODE_VERSION, host: process.version, architecture: 'Lexer → AST → Verified Bytecode → Trampoline Continuation VM (.ksnap)', requiresPython: false, features: ['Process-as-a-Value .ksnap freeze/fork/resume', 'Co-operative --preempt step-slice execution', 'SHA-256 bytecodeHash snapshot guard', 'Cycle-safe Arena ID heap serializer', 'lazy iterators and itertools', 'async/await and generators/yield', 'match/case pattern matching', 'isolated @kernel/@wasm leaf offload', 'optional --sandbox isolation mode'], sandbox: Boolean(options.sandbox), sandboxModeSupported: true }, null, 2) + '\n');
       return 0;
     }
     if (command === 'init') {
@@ -345,6 +352,32 @@ export async function main(argv = process.argv.slice(2)) {
       return 0;
     }
     if (command === 'repl') return await repl(options);
+    if (command === 'resume' || options.resumeFile) {
+      const snapPath = options.resumeFile || positional[1];
+      if (!snapPath) throw new KynError('E_CLI', 'resume requires <file.ksnap> [source.kyn|bytecode.kbc]');
+      const srcPath = options.resumeFile ? positional[0] : positional[2];
+      let chunk = null;
+      if (srcPath) {
+        const rawSrc = fs.readFileSync(srcPath, 'utf8');
+        const compiled = path.extname(srcPath) === '.kbc' ? deserializeArtifact(rawSrc) : compile(rawSrc, srcPath);
+        chunk = options.optimize ? optimizeBytecode(compiled).code : compiled;
+      }
+      const snapRaw = fs.readFileSync(snapPath, 'utf8');
+      const snap = Snapshot.deserialize(snapRaw);
+      const rt = createRuntime(options);
+      const res = rt.vm.resume(snap, options.resumeVal, { chunk, autoPreempt: options.preempt, includeChunks: options.includeChunks });
+      if (res.status === 'suspended') {
+        if (options.freezeOut) {
+          atomicWrite(options.freezeOut, res.snapshot.serialize());
+          process.stdout.write(JSON.stringify({ status: 'suspended', reason: res.reason, snapshot: options.freezeOut, bytes: Buffer.byteLength(res.snapshot.serialize()) }) + '\n');
+        } else {
+          process.stdout.write(res.snapshot.serialize() + '\n');
+        }
+        return 2;
+      }
+      if (options.json) process.stdout.write(JSON.stringify({ status: 'completed' }) + '\n');
+      return 0;
+    }
     if (command === 'fmt') {
       const { formatSource, checkStyle } = await import('./formatter.mjs');
       const filename = positional[1];
@@ -434,7 +467,19 @@ export async function main(argv = process.argv.slice(2)) {
       return 0;
     }
     if (action === 'check' || options.check) { process.stdout.write(t('cli.valid', filename) + '\n'); return 0; }
-    createRuntime(options).runBytecode(code, { __file__: displayFilename, argv: [displayFilename, ...options.programArgs] });
+    const rt = createRuntime({ ...options, autoPreempt: Boolean(options.preempt) });
+    rt.runBytecode(code, { __file__: displayFilename, argv: [displayFilename, ...options.programArgs] });
+    if (rt.vm.isSuspended) {
+      const snap = rt.vm.freeze({ includeChunks: options.includeChunks });
+      const serialized = snap.serialize();
+      if (options.freezeOut) {
+        atomicWrite(options.freezeOut, serialized);
+        process.stdout.write(JSON.stringify({ status: 'suspended', reason: snap.reason, snapshot: options.freezeOut, bytes: Buffer.byteLength(serialized) }) + '\n');
+      } else {
+        process.stdout.write(serialized + '\n');
+      }
+      return 2;
+    }
     return 0;
   } catch (error) {
     process.stderr.write(formatDiagnostic(error, source) + '\n');

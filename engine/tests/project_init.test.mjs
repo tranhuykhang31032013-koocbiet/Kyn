@@ -27,11 +27,11 @@ test('Runtime resolves modules from kyn_modules/ and kyn.toml path dependencies'
   const libDir = path.join(tmpDir, 'vendor', 'mathx');
   fs.mkdirSync(kmDir, { recursive: true });
   fs.mkdirSync(libDir, { recursive: true });
-  fs.writeFileSync(path.join(kmDir, 'greeter.kyn'), 'hàm chào(tên):\n    trả về "Hi " + tên\n', 'utf8');
-  fs.writeFileSync(path.join(libDir, 'calc.kyn'), 'hàm gấp_đôi(x):\n    trả về x * 2\n', 'utf8');
+  fs.writeFileSync(path.join(kmDir, 'greeter.kyn'), 'def chào(tên):\n    return "Hi " + tên\n', 'utf8');
+  fs.writeFileSync(path.join(libDir, 'calc.kyn'), 'def gấp_đôi(x):\n    return x * 2\n', 'utf8');
   fs.writeFileSync(path.join(tmpDir, 'kyn.toml'), '[package]\nname = "demo"\nversion = "0.1.0"\n\n[dependencies]\ncalc = { path = "vendor/mathx" }\n', 'utf8');
   const entry = path.join(tmpDir, 'app.kyn');
-  const src = 'nhập greeter\nnhập calc\nin(greeter.chào("Kyn"), calc.gấp_đôi(21))\n';
+  const src = 'import greeter\nimport calc\nprint(greeter.chào("Kyn"), calc.gấp_đôi(21))\n';
   fs.writeFileSync(entry, src, 'utf8');
 
   const out = [];

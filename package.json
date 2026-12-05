@@ -2,7 +2,7 @@
   "name": "kyn-engine",
   "version": "1.1.1",
   "private": false,
-  "description": "Kyn — Sandboxed, polyglot programming language running natively on Node.js, Browsers, and WebAssembly (WASM) with built-in step/memory budgets, optimizer, and LSP.",
+  "description": "Kyn — Process-as-a-Value: Zero-Replay Portable Continuation VM (.ksnap) with Explicit Frame Stack, Trampoline Execution, Cycle-Safe Arena Snapshots, Forking, and Co-operative Preemption.",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
@@ -18,9 +18,7 @@
   },
   "files": [
     "engine/**/*.mjs",
-    "engine/lib/*.kyn",
-    "demo_samples/*.kyn",
-    "kyn.cmd"
+    "demo_samples/*.kyn"
   ],
   "scripts": {
     "lint": "node --check engine/*.mjs engine/tests/*.mjs playground/*.mjs",
@@ -40,14 +38,14 @@
   },
   "keywords": [
     "kyn",
-    "programming-language",
-    "wasm",
-    "webassembly",
+    "continuation-vm",
+    "ksnap",
+    "process-as-a-value",
+    "checkpoint-restore",
     "bytecode-vm",
     "sandbox",
-    "polyglot",
-    "compiler",
-    "lsp",
-    "vietnamese"
+    "ai-agents",
+    "wasm",
+    "lsp"
   ]
 }

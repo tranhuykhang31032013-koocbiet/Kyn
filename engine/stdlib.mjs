@@ -135,21 +135,7 @@ function lazyIterator(advance, vm) {
 
 function zipIterator(values, strict, vm) {
   const sources = values.map(value => iterate(value, vm));
-  return lazyIterator(() => {
-    if (!sources.length) return { done: true };
-    const row = [];
-    for (let index = 0; index < sources.length; index++) {
-      const item = sources[index].next();
-      if (!item.done) { row.push(item.value); continue; }
-      if (!strict) return { done: true };
-      if (index > 0) fail('ValueError', `zip: đối số ${index + 1} ngắn hơn các đối số trước.`);
-      for (let later = 1; later < sources.length; later++) {
-        if (!sources[later].next().done) fail('ValueError', `zip: đối số ${later + 1} dài hơn các đối số trước.`);
-      }
-      return { done: true };
-    }
-    return { done: false, value: new KynTuple(row) };
-  }, vm);
+  return KynIterator.fromState({ kind: 'zip', sources, strict, exhausted: false }, vm);
 }
 
 function reverseIterator(value, vm) {
@@ -161,33 +147,13 @@ function reverseIterator(value, vm) {
     return lazyIterator(() => advanceIterator(result, vm), vm);
   }
   if (typeof value === 'string') {
-    let cursor = value.length;
-    return lazyIterator(() => {
-      if (!cursor) return { done: true };
-      const end = cursor--;
-      const low = value.charCodeAt(cursor);
-      if (low >= 0xdc00 && low <= 0xdfff && cursor > 0) {
-        const high = value.charCodeAt(cursor - 1);
-        if (high >= 0xd800 && high <= 0xdbff) cursor--;
-      }
-      return { done: false, value: value.slice(cursor, end) };
-    }, vm);
+    return KynIterator.fromState({ kind: 'reversed', target: value, cursor: value.length, exhausted: false }, vm);
   }
   if (!(Array.isArray(value) || value instanceof KynTuple || value instanceof KynRange
       || value instanceof KynInstance && specialMethod(value, '__getitem__', vm) !== undefined)) {
-    fail('TypeError', `Đối tượng ${typeName(value)} không hỗ trợ đảo ngược.`);
+    fail('TypeError', `'${typeName(value)}' object is not reversible`);
   }
-  let index = lengthValue(value, vm) - 1n;
-  return lazyIterator(() => {
-    if (index < 0n) return { done: true };
-    let item;
-    try { item = getItem(value, index, vm); } catch (error) {
-      if (stopIteration(error) || error instanceof KynException && error.type === 'IndexError') return { done: true };
-      throw error;
-    }
-    index--;
-    return { done: false, value: item };
-  }, vm);
+  return KynIterator.fromState({ kind: 'reversed', target: value, index: lengthValue(value, vm) - 1n, exhausted: false }, vm);
 }
 
 // --- Tương thích JSON trên Node 18/20 (không có JSON.rawJSON / parse source) ---
@@ -308,24 +274,24 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     const value = native(names[0], fn);
     for (const name of names) builtins[name] = value;
   };
-  register(['print', 'in', 'in_ra'], (args, kwargs) => {
+  register(['print'], (args, kwargs) => {
     onlyKeywords(kwargs, ['sep', 'end', 'phân_cách', 'kết_thúc']);
     const sep = text(option(kwargs, 'sep', option(kwargs, 'phân_cách', ' ')));
     const end = text(option(kwargs, 'end', option(kwargs, 'kết_thúc', '\n')));
     stdout(args.map(value => strValue(value)).join(sep) + end);
     return null;
   });
-  register(['len', 'độ_dài', 'đếm_phần_tử'], (args, kwargs, vm) => {
+  register(['len'], (args, kwargs, vm) => {
     count(args, 1, 1, kwargs);
     return lengthValue(args[0], vm);
   });
-  register(['range', 'phạm_vi', 'dãy'], (args, kwargs) => {
+  register(['range'], (args, kwargs) => {
     count(args, 1, 3, kwargs);
     const start = args.length === 1 ? 0n : integer(args[0]);
     const stop = integer(args.length === 1 ? args[0] : args[1]);
     return new KynRange(start, stop, args.length === 3 ? integer(args[2]) : 1n);
   });
-  register(['int', 'số_nguyên'], (args, kwargs) => {
+  register(['int'], (args, kwargs) => {
     count(args, 0, 2, kwargs);
     if (!args.length) return 0n;
     const value = args[0];
@@ -359,7 +325,7 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     }
     return result * sign;
   });
-  register(['float', 'số_thực'], (args, kwargs) => {
+  register(['float'], (args, kwargs) => {
     count(args, 0, 1, kwargs);
     if (!args.length) return 0;
     const value = args[0];
@@ -373,18 +339,18 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     }
     return number(value);
   });
-  register(['str', 'chuỗi'], (args, kwargs) => { count(args, 0, 1, kwargs); return args.length ? strValue(args[0]) : ''; });
-  register(['repr', 'biểu_diễn'], (args, kwargs) => { count(args, 1, 1, kwargs); return repr(args[0]); });
-  register(['bool', 'đúng_sai'], (args, kwargs) => { count(args, 0, 1, kwargs); return args.length ? truthy(args[0]) : false; });
-  register(['list', 'danh_sách'], (args, kwargs) => { count(args, 0, 1, kwargs); return args.length ? collect(args[0]) : []; });
-  register(['tuple', 'bộ'], (args, kwargs) => { count(args, 0, 1, kwargs); return new KynTuple(args.length ? collect(args[0]) : []); });
-  register(['set', 'tập_hợp'], (args, kwargs) => {
+  register(['str'], (args, kwargs) => { count(args, 0, 1, kwargs); return args.length ? strValue(args[0]) : ''; });
+  register(['repr'], (args, kwargs) => { count(args, 1, 1, kwargs); return repr(args[0]); });
+  register(['bool'], (args, kwargs) => { count(args, 0, 1, kwargs); return args.length ? truthy(args[0]) : false; });
+  register(['list'], (args, kwargs) => { count(args, 0, 1, kwargs); return args.length ? collect(args[0]) : []; });
+  register(['tuple'], (args, kwargs) => { count(args, 0, 1, kwargs); return new KynTuple(args.length ? collect(args[0]) : []); });
+  register(['set'], (args, kwargs) => {
     count(args, 0, 1, kwargs);
     const result = new Set();
     if (args.length) for (const value of collect(args[0])) setAdd(result, value);
     return result;
   });
-  register(['dict', 'từ_điển'], (args, kwargs) => {
+  register(['dict'], (args, kwargs) => {
     count(args, 0, 1);
     const result = new Map();
     if (args.length) {
@@ -398,7 +364,7 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     for (const [key, value] of kwargs) result.set(key, value);
     return result;
   });
-  register(['sum', 'tổng'], (args, kwargs) => {
+  register(['sum'], (args, kwargs) => {
     count(args, 1, 2, kwargs);
     let result = args.length > 1 ? args[1] : 0n;
     let consumed = 0;
@@ -408,13 +374,13 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     }
     return result;
   });
-  register(['abs', 'trị_tuyệt_đối'], (args, kwargs) => {
+  register(['abs'], (args, kwargs) => {
     count(args, 1, 1, kwargs);
     const value = typeof args[0] === 'boolean' ? integer(args[0]) : args[0];
     number(value);
     return value < 0 ? -value : value;
   });
-  register(['pow', 'lũy_thừa'], (args, kwargs) => {
+  register(['pow'], (args, kwargs) => {
     count(args, 2, 3, kwargs);
     if (args.length === 2) return binary('**', args[0], args[1]);
     let base = integer(args[0]);
@@ -432,11 +398,11 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     }
     return result;
   });
-  register(['divmod', 'chia_dư'], (args, kwargs) => {
+  register(['divmod'], (args, kwargs) => {
     count(args, 2, 2, kwargs);
     return new KynTuple([binary('//', args[0], args[1]), binary('%', args[0], args[1])]);
   });
-  for (const [name, op] of [['min', '<'], ['max', '>']]) register([name, name === 'min' ? 'nhỏ_nhất' : 'lớn_nhất'], (args, kwargs, vm) => {
+  for (const [name, op] of [['min', '<'], ['max', '>']]) register([name], (args, kwargs, vm) => {
     if (!args.length) fail('TypeError', 'Cần ít nhất một đối số.');
     onlyKeywords(kwargs, ['key', 'default']);
     if (args.length > 1 && kwargs.has('default')) fail('TypeError', 'default chỉ dùng với một iterable.');
@@ -454,7 +420,7 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     }
     return best;
   });
-  register(['sorted', 'sắp_xếp'], (args, kwargs, vm) => {
+  register(['sorted'], (args, kwargs, vm) => {
     count(args, 1, 1);
     onlyKeywords(kwargs, ['key', 'reverse']);
     const key = item => kwargs.has('key') && kwargs.get('key') !== null ? vm.call(kwargs.get('key'), [item]) : item;
@@ -463,39 +429,25 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     items.sort((left, right) => compare('<', left.key, right.key) ? -sign : compare('>', left.key, right.key) ? sign : 0);
     return items.map(item => item.value);
   });
-  register(['reversed', 'đảo_ngược'], (args, kwargs, vm) => { count(args, 1, 1, kwargs); return reverseIterator(args[0], vm); });
-  register(['enumerate', 'liệt_kê'], (args, kwargs, vm) => {
+  register(['reversed'], (args, kwargs, vm) => { count(args, 1, 1, kwargs); return reverseIterator(args[0], vm); });
+  register(['enumerate'], (args, kwargs, vm) => {
     const [value, start = 0n] = namedArguments('enumerate', args, kwargs, ['iterable', 'start'], 1);
-    let index = integer(start);
-    const source = iterate(value, vm);
-    return lazyIterator(() => {
-      const item = source.next();
-      return item.done ? item : { done: false, value: new KynTuple([index++, item.value]) };
-    }, vm);
+    return KynIterator.fromState({ kind: 'enumerate', source: iterate(value, vm), index: integer(start), exhausted: false }, vm);
   });
-  register(['zip', 'ghép'], (args, kwargs, vm) => {
+  register(['zip'], (args, kwargs, vm) => {
     onlyKeywords(kwargs, ['strict']);
     return zipIterator(args, truthy(option(kwargs, 'strict', false), vm), vm);
   });
-  register(['map', 'ánh_xạ'], (args, kwargs, vm) => {
+  register(['map'], (args, kwargs, vm) => {
     count(args, 2, 64, kwargs);
-    const source = zipIterator(args.slice(1), false, vm);
-    return lazyIterator(() => {
-      const item = source.next();
-      return item.done ? item : { done: false, value: vm.call(args[0], item.value.items) };
-    }, vm);
+    const sources = args.slice(1).map(v => iterate(v, vm));
+    return KynIterator.fromState({ kind: 'map_hof', fn: args[0], sources, exhausted: false }, vm);
   });
-  register(['filter', 'lọc'], (args, kwargs, vm) => {
+  register(['filter'], (args, kwargs, vm) => {
     count(args, 2, 2, kwargs);
-    const source = iterate(args[1], vm);
-    return lazyIterator(() => {
-      while (true) {
-        const item = source.next();
-        if (item.done || truthy(args[0] === null ? item.value : vm.call(args[0], [item.value]), vm)) return item;
-      }
-    }, vm);
+    return KynIterator.fromState({ kind: 'filter_hof', fn: args[0], source: iterate(args[1], vm), exhausted: false }, vm);
   });
-  for (const [name, mode] of [['all', true], ['any', false]]) register([name, mode ? 'tất_cả' : 'bất_kỳ'], (args, kwargs) => {
+  for (const [name, mode] of [['all', true], ['any', false]]) register([name], (args, kwargs) => {
     count(args, 1, 1, kwargs);
     let consumed = 0;
     for (const item of iterate(args[0])) {
@@ -504,7 +456,7 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     }
     return mode;
   });
-  register(['round', 'làm_tròn'], (args, kwargs) => {
+  register(['round'], (args, kwargs) => {
     count(args, 1, 2, kwargs);
     const digits = args.length === 2 ? Number(integer(args[1])) : 0;
     if (typeof args[0] === 'bigint') {
@@ -526,19 +478,19 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     if (!Number.isFinite(rounded / factor)) fail('ValueError', 'Giá trị làm tròn không hữu hạn.');
     return args.length === 1 ? BigInt(rounded) : rounded / factor;
   });
-  register(['chr', 'ký_tự'], (args, kwargs) => {
+  register(['chr'], (args, kwargs) => {
     count(args, 1, 1, kwargs);
     const point = integer(args[0]);
     if (point < 0n || point > 0x10ffffn) fail('ValueError', 'Mã Unicode không hợp lệ.');
     return String.fromCodePoint(Number(point));
   });
-  register(['ord', 'mã_ký_tự'], (args, kwargs) => {
+  register(['ord'], (args, kwargs) => {
     count(args, 1, 1, kwargs);
     const value = text(args[0]);
     if ([...value].length !== 1) fail('TypeError', 'Cần đúng một ký tự.');
     return BigInt(value.codePointAt(0));
   });
-  register(['input', 'nhập_liệu'], (args, kwargs) => {
+  register(['input'], (args, kwargs) => {
     count(args, 0, 1, kwargs);
     if (args.length) stdout(strValue(args[0]));
     if (input) return input();
@@ -561,25 +513,30 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     if (vm?.sandbox) fail('PermissionError', 'ghi_tệp bị vô hiệu hóa trong chế độ --sandbox.');
     return target;
   };
-  register(['đọc_tệp'], (args, kwargs, vm) => {
+  register(['read_file'], (args, kwargs, vm) => {
     count(args, 1, 1, kwargs);
     const target = checkFsRead(vm, text(args[0]));
     return readFileBounded(target, vm);
   });
-  register(['ghi_tệp'], (args, kwargs, vm) => {
+  register(['write_file'], (args, kwargs, vm) => {
     count(args, 2, 2, kwargs);
     const target = checkFsWrite(vm, text(args[0]));
     try { fs.writeFileSync(target, text(args[1]), 'utf8'); return null; } catch (error) { fail('OSError', error.message); }
   });
-  register(['wasm'], (args, kwargs, vm) => {
+  const kernelDecorator = (args, kwargs, vm) => {
     count(args, 1, 1, kwargs);
     const fn = args[0];
     if (fn && typeof fn === 'object' && !Object.hasOwn(fn, '_wasmInvoke')) {
       fn._wasmInvoke = tryCompileWasmFunction(fn, vm);
     }
     return fn;
+  };
+  register(['wasm', 'kernel'], kernelDecorator);
+  register(['suspend'], (args, kwargs, vm) => {
+    count(args, 0, 1, kwargs);
+    return vm.suspend(args.length ? args[0] : null);
   });
-  register(['iter', 'bộ_lặp'], (args, kwargs, vm) => {
+  register(['iter'], (args, kwargs, vm) => {
     count(args, 1, 2, kwargs);
     if (args.length === 1) return iterate(args[0], vm);
     const callable = args[0];
@@ -597,14 +554,14 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
       return truthy(compare('==', args[1], value, vm), vm) ? { done: true } : { done: false, value };
     }, vm);
   });
-  register(['next', 'kế_tiếp'], (args, kwargs, vm) => {
+  register(['next'], (args, kwargs, vm) => {
     count(args, 1, 2, kwargs);
     const item = advanceIterator(args[0], vm);
     if (!item.done) return item.value;
     if (args.length === 2) return args[1];
     fail('StopIteration', '');
   });
-  register(['getattr', 'lấy_thuộc_tính'], (args, kwargs, vm) => {
+  register(['getattr'], (args, kwargs, vm) => {
     count(args, 2, 3, kwargs);
     try { return getAttr(args[0], text(args[1]), vm); } catch (error) {
       if (args.length === 3 && error instanceof KynException && error.type === 'AttributeError') return args[2];
@@ -862,6 +819,8 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
     fail('TypeError', 'vars() cần object có __dict__ (instance, class, module).');
   });
   builtins.__name__ = '__main__';
+  if (builtins.sorted) builtins.sorted._kynHofKind = 'sorted';
+  if (builtins.list) builtins.list._kynHofKind = 'list';
   return builtins;
 }
 
@@ -1058,7 +1017,7 @@ export function createStandardModules() {
     }, vm);
   });
   const functools = new Map([
-    ['reduce', native('functools.reduce', (args, kwargs, vm) => {
+    ['reduce', Object.assign(native('functools.reduce', (args, kwargs, vm) => {
       count(args, 2, 3, kwargs);
       const fn = args[0];
       const it = iterate(args[1], vm);
@@ -1076,7 +1035,7 @@ export function createStandardModules() {
         acc = vm.call(fn, [acc, item.value]);
       }
       return acc;
-    })],
+    }), { _kynHofKind: 'reduce' })],
     ['partial', native('functools.partial', (args, kwargs, vm) => {
       if (args.length < 1) fail('TypeError', 'partial() requires at least 1 argument.');
       const fn = args[0];

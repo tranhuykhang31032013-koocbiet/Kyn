@@ -1,20 +1,5 @@
 import { KynError } from './diagnostics.mjs';
-import { PHRASES, BUILTIN_PHRASES } from './phrases.mjs';
 
-const KEYWORDS = new Map(Object.entries({
-  nếu: 'if', nếu_khác: 'elif', nếu_không: 'else', không_thì: 'else', khác: 'else',
-  trong_khi: 'while', cho: 'for', cho_mỗi: 'for', trong: 'in',
-  hàm: 'def', định_nghĩa: 'def', trả_về: 'return', lớp: 'class',
-  thử: 'try', bắt: 'except', ngoại_lệ: 'except', cuối_cùng: 'finally',
-  ném: 'raise', phát_sinh: 'raise', khẳng_định: 'assert',
-  nhập: 'import', từ: 'from', như: 'as', với: 'with',
-  dừng: 'break', thoát: 'break', ngắt: 'break', tiếp_tục: 'continue',
-  bỏ_qua: 'pass', và: 'and', hoặc: 'or', không: 'not', là: 'is',
-  Đúng: 'True', Sai: 'False', Không: 'None', Rỗng: 'None', Không_có: 'None',
-  toàn_cục: 'global', phi_cục_bộ: 'nonlocal', xóa: 'del',
-  hằng: 'const', trì_hoãn: 'defer', bất_đồng_bộ: 'async', đợi: 'await', chờ: 'await',
-  sinh: 'yield', tạo_sinh: 'yield', nhường: 'yield', khớp: 'match', trường_hợp: 'case',
-}));
 const ENGLISH = new Set(('if elif else while for in def return class try except finally raise assert import from as with break continue pass and or not is True False None lambda global nonlocal del async await yield match case const defer').split(' '));
 const OPERATORS = [
   '**=', '//=', '<<=', '>>=', '..=', '??=', '...',
@@ -185,7 +170,7 @@ export class Lexer {
       this.string(value);
       return;
     }
-    this.emit(ENGLISH.has(value) || KEYWORDS.has(value) ? 'KW' : 'NAME', KEYWORDS.get(value) ?? value, start);
+    this.emit(ENGLISH.has(value) ? 'KW' : 'NAME', value, start);
   }
 
   operator() {
@@ -249,58 +234,12 @@ export class Lexer {
     if (this.lineHasCode) this.emit('NEWLINE', '\n');
     while (this.indents.length > 1) { this.indents.pop(); this.emit('DEDENT', this.indents.at(-1)); }
     this.emit('EOF', null);
-    return this.mergePhrases();
+    return this.tokens;
   }
 
-  mergePhrases() {
-    const tokens = [];
-    const matchGroup = (index, words) => {
-      const group = this.tokens.slice(index, index + words.length);
-      if (group.length !== words.length) return null;
-      const matches = group.every((token, part) =>
-        ['NAME', 'KW'].includes(token.type)
-        && this.source.slice(token.span.offset, token.span.endOffset).normalize('NFC') === words[part]
-        && (part === 0 || token.span.line === group[part - 1].span.endLine)
-        && (part === 0 || /^[ \t]+$/u.test(this.source.slice(group[part - 1].span.endOffset, token.span.offset))));
-      return matches ? group : null;
-    };
-
-    for (let index = 0; index < this.tokens.length; index++) {
-      let merged = false;
-      for (const [words, keyword] of PHRASES) {
-        const group = matchGroup(index, words);
-        if (!group) continue;
-        if (keyword === 'else' && words.join(' ') === 'nếu không' && this.tokens[index + words.length]?.value !== ':') continue;
-        if (keyword === 'async') {
-          const nextVal = this.tokens[index + words.length]?.value;
-          if (!['def', 'hàm', 'định_nghĩa', 'định'].includes(nextVal)) continue;
-        }
-        const first = group[0].span;
-        const last = group.at(-1).span;
-        tokens.push({ type: 'KW', value: keyword, span: { ...first, endLine: last.endLine, endColumn: last.endColumn, endOffset: last.endOffset } });
-        index += words.length - 1;
-        merged = true;
-        break;
-      }
-      if (!merged) {
-        for (const [words, ident] of BUILTIN_PHRASES) {
-          const group = matchGroup(index, words);
-          if (!group) continue;
-          const first = group[0].span;
-          const last = group.at(-1).span;
-          tokens.push({ type: 'NAME', value: ident, span: { ...first, endLine: last.endLine, endColumn: last.endColumn, endOffset: last.endOffset } });
-          index += words.length - 1;
-          merged = true;
-          break;
-        }
-      }
-      if (!merged) tokens.push(this.tokens[index]);
-    }
-    return tokens;
-  }
 }
 
-export const LANGUAGE_KEYWORDS = Object.freeze([...new Set([...ENGLISH, ...KEYWORDS.keys(), ...PHRASES.map(([words]) => words.join(' ')), ...BUILTIN_PHRASES.map(([words]) => words.join(' '))])]);
+export const LANGUAGE_KEYWORDS = Object.freeze([...ENGLISH]);
 
 export function lex(source, filename = '<string>') {
   if (typeof source !== 'string') throw new TypeError('Mã nguồn phải là chuỗi.');

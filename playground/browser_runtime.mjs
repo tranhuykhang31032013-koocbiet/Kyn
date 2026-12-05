@@ -3,6 +3,7 @@ import { instantiateWasm } from '../engine/wasm_emitter.mjs';
 import { parse } from '../engine/parser.mjs';
 import { compile, disassemble } from '../engine/compiler.mjs';
 import { VirtualMachine } from '../engine/vm.mjs';
+import { Snapshot } from '../engine/snapshot.mjs';
 import { optimizeBytecode } from '../engine/optimizer.mjs';
 import { formatDiagnostic, KynError } from '../engine/diagnostics.mjs';
 import { VERSION, BYTECODE_VERSION } from '../engine/protocol.mjs';
@@ -14,33 +15,34 @@ import {
 
 const native = (name, fn) => new NativeFunction(name, fn);
 const fail = (type, message) => { throw new KynException(type, message); };
+const utf8Bytes = (str) => new TextEncoder().encode(str).length;
 
 function count(args, min, max = min, kwargs = new Map()) {
   if (args.length < min || args.length > max) {
-    fail('TypeError', `Cần ${min === max ? min : `${min}..${max}`} đối số; nhận ${args.length}.`);
+    fail('TypeError', `Expected ${min === max ? min : `${min}..${max}`} argument(s); got ${args.length}.`);
   }
-  if (kwargs.size) fail('TypeError', `Đối số có tên không được hỗ trợ: ${[...kwargs.keys()].join(', ')}.`);
+  if (kwargs.size) fail('TypeError', `Unexpected keyword argument(s): ${[...kwargs.keys()].join(', ')}.`);
 }
 
 function asNumber(value) {
   if (value instanceof KynNaN || ['bigint', 'number', 'boolean'].includes(typeof value)) {
     const num = Number(value);
-    if (typeof value === 'bigint' && !Number.isFinite(num)) fail('OverflowError', 'Số nguyên quá lớn.');
+    if (typeof value === 'bigint' && !Number.isFinite(num)) fail('OverflowError', 'Integer too large to convert to float.');
     return num;
   }
-  fail('TypeError', 'Giá trị phải là số.');
+  fail('TypeError', 'Value must be a number.');
 }
 
 function asInteger(value) {
   if (typeof value === 'bigint') return value;
   if (typeof value === 'boolean') return value ? 1n : 0n;
-  fail('TypeError', 'Giá trị phải là số nguyên.');
+  fail('TypeError', 'Value must be an integer.');
 }
 
 function collect(value) {
   const out = [];
   for (const item of iterate(value)) {
-    if (out.length >= 200_000) fail('RuntimeError', 'Vượt giới hạn phần tử trong trình duyệt.');
+    if (out.length >= 200_000) fail('RuntimeError', 'Browser element limit exceeded.');
     out.push(item);
   }
   return out;
@@ -70,7 +72,7 @@ export function createBrowserBuiltins(stdoutFn = () => {}) {
     if (typeof v === 'bigint') return v;
     if (typeof v === 'boolean') return v ? 1n : 0n;
     if (typeof v === 'number') {
-      if (!Number.isFinite(v)) fail('OverflowError', 'Không thể chuyển NaN/Infinity sang int.');
+      if (!Number.isFinite(v)) fail('OverflowError', 'Cannot convert NaN/Infinity to int.');
       return BigInt(Math.trunc(v));
     }
     if (typeof v === 'string') {
@@ -78,10 +80,10 @@ export function createBrowserBuiltins(stdoutFn = () => {}) {
       const trimmed = v.trim();
       if (base === 10 && /^[+-]?[0-9]+$/u.test(trimmed)) return BigInt(trimmed);
       const parsed = Number.parseInt(trimmed, base);
-      if (Number.isNaN(parsed)) fail('ValueError', `Chuỗi không hợp lệ cho int(): ${v}`);
+      if (Number.isNaN(parsed)) fail('ValueError', `Invalid literal for int(): ${v}`);
       return BigInt(parsed);
     }
-    fail('TypeError', 'Không thể chuyển sang int.');
+    fail('TypeError', 'Cannot convert value to int.');
   });
 
   const floatFn = native('float', (args, kwargs) => {
@@ -96,10 +98,10 @@ export function createBrowserBuiltins(stdoutFn = () => {}) {
       if (s === 'inf' || s === '+inf' || s === 'infinity') return Infinity;
       if (s === '-inf' || s === '-infinity') return -Infinity;
       const n = Number(s);
-      if (!s || Number.isNaN(n)) fail('ValueError', `Không thể chuyển sang float(): ${v}`);
+      if (!s || Number.isNaN(n)) fail('ValueError', `Could not convert string to float: ${v}`);
       return n;
     }
-    fail('TypeError', 'Không thể chuyển sang float.');
+    fail('TypeError', 'Cannot convert value to float.');
   });
 
   const strFn = native('str', (args, kwargs) => { count(args, 0, 1, kwargs); return args.length ? strValue(args[0]) : ''; });
@@ -121,7 +123,7 @@ export function createBrowserBuiltins(stdoutFn = () => {}) {
       if (args[0] instanceof Map) for (const [k, v] of args[0]) dictSet(m, k, v);
       else for (const pair of iterate(args[0])) {
         const items = collect(pair);
-        if (items.length !== 2) fail('ValueError', 'dict() cần cặp (key, value).');
+        if (items.length !== 2) fail('ValueError', 'dict() requires (key, value) pairs.');
         dictSet(m, items[0], items[1]);
       }
     }
@@ -138,14 +140,14 @@ export function createBrowserBuiltins(stdoutFn = () => {}) {
     }
     return acc;
   });
-  const minFn = native('min', (args, kwargs) => {
+  const minFn = native('min', (args) => {
     const items = args.length === 1 ? collect(args[0]) : args;
     if (!items.length) fail('ValueError', 'min() arg is an empty sequence');
     let best = items[0];
     for (let i = 1; i < items.length; i++) if (compare(items[i], best, '<')) best = items[i];
     return best;
   });
-  const maxFn = native('max', (args, kwargs) => {
+  const maxFn = native('max', (args) => {
     const items = args.length === 1 ? collect(args[0]) : args;
     if (!items.length) fail('ValueError', 'max() arg is an empty sequence');
     let best = items[0];
@@ -158,7 +160,7 @@ export function createBrowserBuiltins(stdoutFn = () => {}) {
     if (typeof v === 'bigint') return v < 0n ? -v : v;
     if (typeof v === 'number') return Math.abs(v);
     if (v instanceof KynNaN) return v;
-    fail('TypeError', 'abs() cần số.');
+    fail('TypeError', 'abs() requires a number.');
   });
   const roundFn = native('round', (args, kwargs) => {
     count(args, 1, 2, kwargs);
@@ -191,7 +193,7 @@ export function createBrowserBuiltins(stdoutFn = () => {}) {
       return { done: false, value: new KynTuple([idx++, step.value]) };
     });
   });
-  const zipFn = native('zip', (args, kwargs) => {
+  const zipFn = native('zip', (args) => {
     const iters = args.map((a) => iterate(a)[Symbol.iterator]());
     return new KynIterator(() => {
       if (!iters.length) return { done: true };
@@ -275,41 +277,56 @@ export function createBrowserBuiltins(stdoutFn = () => {}) {
     if (typeof globalThis.prompt === 'function') return globalThis.prompt(promptText) ?? '';
     return '';
   });
+  const suspendFn = native('suspend', (args, kwargs, vm) => {
+    count(args, 0, 1, kwargs);
+    if (!vm || typeof vm.suspend !== 'function') {
+      fail('RuntimeError', 'suspend() is not supported by this VM instance.');
+    }
+    return vm.suspend(args.length ? args[0] : null);
+  });
+  const kernelDecorator = native('kernel', (args) => { count(args, 1, 1); return args[0]; });
 
   return {
-    print: printFn, in: printFn, in_ra: printFn,
-    range: rangeFn, phạm_vi: rangeFn,
-    int: intFn, số_nguyên: intFn,
-    float: floatFn, số_thực: floatFn,
-    str: strFn, chuỗi: strFn,
+    print: printFn,
+    range: rangeFn,
+    int: intFn,
+    float: floatFn,
+    str: strFn,
     repr: reprFn,
-    bool: boolFn, đúng_sai: boolFn,
-    len: lenFn, độ_dài: lenFn,
-    list: listFn, danh_sách: listFn,
-    tuple: tupleFn, bộ: tupleFn,
-    set: setFn, tập_hợp: setFn,
-    dict: dictFn, từ_điển: dictFn,
-    sum: sumFn, tổng: sumFn,
-    min: minFn, max: maxFn,
-    abs: absFn, trị_tuyệt_đối: absFn,
-    round: roundFn, làm_tròn: roundFn,
-    sorted: sortedFn, sắp_xếp: sortedFn,
-    reversed: reversedFn, đảo_ngược: reversedFn,
-    enumerate: enumerateFn, liệt_kê: enumerateFn,
-    zip: zipFn, ghép: zipFn,
-    map: mapFn, ánh_xạ: mapFn,
-    filter: filterFn, lọc: filterFn,
-    any: anyFn, bất_kỳ: anyFn,
-    all: allFn, tất_cả: allFn,
-    type: typeFn, kiểu: typeFn,
-    isinstance: isinstanceFn, là_đối_tượng: isinstanceFn,
-    callable: callableFn, gọi_được: callableFn,
-    chr: chrFn, ord: ordFn, bin: binFn, hex: hexFn, oct: octFn,
-    input: inputFn, nhập_liệu: inputFn,
-    wasm: native('wasm', (args) => { count(args, 1, 1); return args[0]; }),
-    True: true, Đúng: true,
-    False: false, Sai: false,
-    None: null, Không: null,
+    bool: boolFn,
+    len: lenFn,
+    list: listFn,
+    tuple: tupleFn,
+    set: setFn,
+    dict: dictFn,
+    sum: sumFn,
+    min: minFn,
+    max: maxFn,
+    abs: absFn,
+    round: roundFn,
+    sorted: sortedFn,
+    reversed: reversedFn,
+    enumerate: enumerateFn,
+    zip: zipFn,
+    map: mapFn,
+    filter: filterFn,
+    any: anyFn,
+    all: allFn,
+    type: typeFn,
+    isinstance: isinstanceFn,
+    callable: callableFn,
+    chr: chrFn,
+    ord: ordFn,
+    bin: binFn,
+    hex: hexFn,
+    oct: octFn,
+    input: inputFn,
+    suspend: suspendFn,
+    kernel: kernelDecorator,
+    wasm: kernelDecorator,
+    True: true,
+    False: false,
+    None: null,
   };
 }
 
@@ -397,11 +414,31 @@ export function createBrowserModules() {
   ]));
 
   return new Map([
-    ['math', mathMod], ['toán', mathMod],
+    ['math', mathMod],
     ['json', jsonMod],
     ['itertools', itertoolsMod],
-    ['time', timeMod], ['thời_gian', timeMod],
+    ['time', timeMod],
   ]);
+}
+
+function createBrowserVM({ stdout, maxSteps, maxMemoryBytes, maxWallTimeMs, wasmOffload, trace, traceLimit, autoPreempt }) {
+  const modules = createBrowserModules();
+  const vm = new VirtualMachine({
+    maxSteps,
+    maxMemoryBytes,
+    maxWallTimeMs,
+    wasmOffload,
+    autoPreempt,
+    trace,
+    traceLimit,
+    stdout,
+    builtins: createBrowserBuiltins(stdout),
+    moduleLoader: (name) => {
+      if (modules.has(name)) return modules.get(name);
+      throw new KynException('ModuleNotFoundError', `Module '${name}' is not available in Browser Playground.`);
+    },
+  });
+  return vm;
 }
 
 export function compileKynSource(source, { optimize = false, filename = '<playground>' } = {}) {
@@ -446,7 +483,6 @@ export function runKynSource(
     let chunk = compile(source, filename);
     if (optimize) chunk = optimizeBytecode(chunk).code;
     const disassembly = disassemble(chunk);
-    const modules = createBrowserModules();
     const emitOut = (text) => {
       const s = String(text);
       stdout += s;
@@ -454,24 +490,12 @@ export function runKynSource(
         vm._recordTrace({ step: vm.steps, line: vm._span?.line ?? null, stdout: s, memoryBytes: vm.memoryBytes });
       }
     };
-    vm = new VirtualMachine({
-      maxSteps,
-      maxMemoryBytes,
-      maxWallTimeMs,
-      wasmOffload,
-      trace,
-      traceLimit,
-      stdout: emitOut,
-      builtins: createBrowserBuiltins(emitOut),
-      moduleLoader: (name) => {
-        if (modules.has(name)) return modules.get(name);
-        throw new KynException('ModuleNotFoundError', `Module '${name}' không khả dụng trên Browser Playground.`);
-      },
-    });
+    vm = createBrowserVM({ stdout: emitOut, maxSteps, maxMemoryBytes, maxWallTimeMs, wasmOffload, trace, traceLimit, autoPreempt: false });
     vm.run(chunk, new Environment(vm.builtins));
     const stats = vm.getStats();
     return {
       ok: true,
+      status: vm.isSuspended ? 'suspended' : 'completed',
       stdout,
       steps: stats.steps,
       stats,
@@ -485,12 +509,204 @@ export function runKynSource(
     const stats = vm ? vm.getStats() : { steps: 0, memoryBytes: 0, wasmHits: 0, wallTimeMs: 0 };
     return {
       ok: false,
+      status: 'error',
       stdout,
       steps: stats.steps,
       stats,
       trace: vm ? vm.getTrace() : [],
       durationMs: Number((performance.now() - t0).toFixed(2)),
       disassembly: '',
+      error: message,
+    };
+  }
+}
+
+export function freezeKynSource(
+  source,
+  {
+    optimize = false,
+    wasmOffload = false,
+    trace = false,
+    traceLimit = 200,
+    maxSteps = 1_000_000,
+    maxMemoryBytes = 32 * 1024 * 1024,
+    maxWallTimeMs = 5000,
+    autoPreempt = false,
+    includeChunks = false,
+    filename = '<playground>',
+  } = {},
+) {
+  let stdout = '';
+  const t0 = performance.now();
+  let vm = null;
+  try {
+    let chunk = compile(source, filename);
+    if (optimize) chunk = optimizeBytecode(chunk).code;
+    const disassembly = disassemble(chunk);
+    const emitOut = (text) => {
+      const s = String(text);
+      stdout += s;
+      if (vm && vm.traceEnabled) {
+        vm._recordTrace({ step: vm.steps, line: vm._span?.line ?? null, stdout: s, memoryBytes: vm.memoryBytes });
+      }
+    };
+    vm = createBrowserVM({ stdout: emitOut, maxSteps, maxMemoryBytes, maxWallTimeMs, wasmOffload, trace, traceLimit, autoPreempt });
+    let snap = null;
+    if (autoPreempt) {
+      const state = vm.runWithPreemption(chunk, new Environment(vm.builtins), { includeChunks });
+      if (state.status === 'suspended') snap = state.snapshot;
+    } else {
+      vm.run(chunk, new Environment(vm.builtins));
+      if (vm.isSuspended) snap = vm.freeze({ includeChunks });
+    }
+    const stats = vm.getStats();
+    if (snap) {
+      const snapshotJson = snap.serialize();
+      const fullJson = vm.freeze({ includeChunks: true }).serialize();
+      return {
+        ok: true,
+        status: 'suspended',
+        reason: snap.reason,
+        suspendValue: snap.suspendValue,
+        snapshotJson,
+        ksnapBytes: utf8Bytes(snapshotJson),
+        fullBytes: utf8Bytes(fullJson),
+        bytecodeHash: snap.bytecodeHash,
+        chunk,
+        stdout,
+        steps: stats.steps,
+        stats,
+        trace: vm.getTrace(),
+        durationMs: Number((performance.now() - t0).toFixed(2)),
+        disassembly,
+        error: null,
+      };
+    }
+    return {
+      ok: true,
+      status: 'completed',
+      reason: null,
+      suspendValue: null,
+      snapshotJson: null,
+      ksnapBytes: 0,
+      fullBytes: 0,
+      bytecodeHash: null,
+      chunk,
+      stdout,
+      steps: stats.steps,
+      stats,
+      trace: vm.getTrace(),
+      durationMs: Number((performance.now() - t0).toFixed(2)),
+      disassembly,
+      error: null,
+    };
+  } catch (err) {
+    const message = err instanceof KynError ? formatDiagnostic(err, source, filename, { color: false }) : (err?.message || String(err));
+    const stats = vm ? vm.getStats() : { steps: 0, memoryBytes: 0, wasmHits: 0, wallTimeMs: 0 };
+    return {
+      ok: false,
+      status: 'error',
+      reason: null,
+      suspendValue: null,
+      snapshotJson: null,
+      ksnapBytes: 0,
+      fullBytes: 0,
+      bytecodeHash: null,
+      chunk: null,
+      stdout,
+      steps: stats.steps,
+      stats,
+      trace: vm ? vm.getTrace() : [],
+      durationMs: Number((performance.now() - t0).toFixed(2)),
+      disassembly: '',
+      error: message,
+    };
+  }
+}
+
+export function forkKynSnapshot(snapshotJson) {
+  const forked = Snapshot.deserialize(snapshotJson).fork();
+  const forkedJson = forked.serialize();
+  return {
+    ok: true,
+    snapshotJson: forkedJson,
+    ksnapBytes: utf8Bytes(forkedJson),
+    bytecodeHash: forked.bytecodeHash,
+  };
+}
+
+export function resumeKynSnapshot(
+  snapshotJson,
+  resumeValue = null,
+  {
+    source = null,
+    chunk = null,
+    optimize = false,
+    maxSteps = 1_000_000,
+    maxMemoryBytes = 32 * 1024 * 1024,
+    maxWallTimeMs = 5000,
+    autoPreempt = false,
+    includeChunks = false,
+    filename = '<playground>',
+  } = {},
+) {
+  let stdout = '';
+  const t0 = performance.now();
+  let vm = null;
+  try {
+    let targetChunk = chunk;
+    if (!targetChunk && typeof source === 'string') {
+      targetChunk = compile(source, filename);
+      if (optimize) targetChunk = optimizeBytecode(targetChunk).code;
+    }
+    const emitOut = (text) => { stdout += String(text); };
+    vm = createBrowserVM({ stdout: emitOut, maxSteps, maxMemoryBytes, maxWallTimeMs, wasmOffload: false, trace: false, traceLimit: 0, autoPreempt });
+    const snap = Snapshot.deserialize(snapshotJson);
+    const res = vm.resume(snap, resumeValue, { chunk: targetChunk, autoPreempt, includeChunks });
+    const stats = vm.getStats();
+    if (res.status === 'suspended') {
+      const nextJson = res.snapshot.serialize();
+      return {
+        ok: true,
+        status: 'suspended',
+        reason: res.reason,
+        suspendValue: res.snapshot.suspendValue,
+        snapshotJson: nextJson,
+        ksnapBytes: utf8Bytes(nextJson),
+        stdout,
+        steps: stats.steps,
+        stats,
+        durationMs: Number((performance.now() - t0).toFixed(2)),
+        error: null,
+      };
+    }
+    return {
+      ok: true,
+      status: 'completed',
+      reason: null,
+      suspendValue: null,
+      snapshotJson: null,
+      ksnapBytes: 0,
+      stdout,
+      steps: stats.steps,
+      stats,
+      durationMs: Number((performance.now() - t0).toFixed(2)),
+      error: null,
+    };
+  } catch (err) {
+    const message = err instanceof KynError ? formatDiagnostic(err, source || '', filename, { color: false }) : (err?.message || String(err));
+    const stats = vm ? vm.getStats() : { steps: 0, memoryBytes: 0, wasmHits: 0, wallTimeMs: 0 };
+    return {
+      ok: false,
+      status: 'error',
+      reason: null,
+      suspendValue: null,
+      snapshotJson: null,
+      ksnapBytes: 0,
+      stdout,
+      steps: stats.steps,
+      stats,
+      durationMs: Number((performance.now() - t0).toFixed(2)),
       error: message,
     };
   }
