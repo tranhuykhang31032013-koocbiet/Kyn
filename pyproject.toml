@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kyn-lang"
+version = "1.0.1001"
+description = "Kyn — Sandboxed, polyglot programming language with standalone Node/WASM runtime, LSP, and optional Python 3.10+ & ML bridge."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MPL-2.0"}
+authors = [{name = "Khang", email = "tranhuykhang31032013@gmail.com"}]
+keywords = ["kyn", "programming-language", "polyglot", "wasm", "compiler", "bytecode-vm", "lsp", "ml", "vietnamese"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+    "Natural Language :: Vietnamese",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Interpreters",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/tranhuykhang31032013-koocbiet/Kyn"
+Repository = "https://github.com/tranhuykhang31032013-koocbiet/Kyn"
+Documentation = "https://github.com/tranhuykhang31032013-koocbiet/Kyn/blob/main/README.md"
+Changelog = "https://github.com/tranhuykhang31032013-koocbiet/Kyn/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/tranhuykhang31032013-koocbiet/Kyn/issues"
+
+[project.optional-dependencies]
+numpy = ["numpy>=1.26"]
+# Dev/test tooling (không dùng khi chạy runtime; CI cài chúng để kiểm thử)
+dev = ["pytest>=8.0", "hypothesis>=6.0", "ruff>=0.4", "mypy>=1.10"]
+test = ["pytest>=8.0", "hypothesis>=6.0", "numpy>=1.26"]
+
+[project.scripts]
+kyn = "kyn.cli:main"
+ky = "kyn.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kyn*"]
+
+[tool.setuptools.package-data]
+kyn = ["lexicon_data.json", "lexicon_data.toml", "lexicon_files/*.json", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::SyntaxWarning",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+exclude = ["kyn_single.py", "kyn_single_ml.pyz", ".kyn_cache", "*/__pycache__/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+exclude = ["kyn_single.py"]

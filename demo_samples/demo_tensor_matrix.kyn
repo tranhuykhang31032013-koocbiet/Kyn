@@ -1,0 +1,37 @@
+# -*- coding: utf-8 -*-
+# Demo 5: Đại Số Tuyến Tính, Ma Trận & Hàm Kích Hoạt AI (Tensor Engine)
+
+in_ra("=== TÍNH TOÁN MA TRẬN & ĐẠI SỐ TUYẾN TÍNH THUẦN ===")
+
+# Khởi tạo ma trận
+A = MaTrận([
+    [1.0, 2.0, 3.0],
+    [0.0, 1.0, 4.0],
+    [5.0, 6.0, 0.0]
+])
+
+B = MaTrận([
+    [2.0, 0.0, -1.0],
+    [1.0, 3.0, 2.0],
+    [0.0, -1.0, 1.0]
+])
+
+in_ra("Ma trận A:")
+in_ra(A)
+
+in_ra("\nMa trận chuyển vị A^T:")
+in_ra(A.chuyển_vị())
+
+in_ra(f"\nĐịnh thức det(A) = {A.định_thức():.2f}")
+
+# Nạp chồng toán tử nhân ma trận @
+C = A @ B
+in_ra("\nTích hai ma trận (A @ B):")
+in_ra(C)
+
+# Vector & Hàm kích hoạt
+v = MảngSố([1.0, 2.0, 3.0, 4.0])
+in_ra(f"\nVector v: {v}")
+in_ra(f"Vector chuẩn hóa L2: {v.chuẩn_hóa()}")
+in_ra(f"Sigmoid(v): {sigmoid(v)}")
+in_ra(f"Softmax(v): {softmax(v)}")

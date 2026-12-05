@@ -1,0 +1,475 @@
+{
+  "_meta": {
+    "topic": "operators",
+    "version": "5.2.0",
+    "description": "Toán tử số học, so sánh, logic và bitwise bằng lời tiếng Việt",
+    "entry_count": 30
+  },
+  "entries": [
+    {
+      "target": "and",
+      "category": "operator",
+      "variants": [
+        "đồng thời",
+        "và"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "or",
+      "category": "operator",
+      "variants": [
+        "hoặc là",
+        "hay là",
+        "hoặc"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "not",
+      "category": "operator",
+      "variants": [
+        "không phải",
+        "phủ định"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "in",
+      "category": "operator",
+      "variants": [
+        "nằm trong",
+        "thuộc trong",
+        "bên trong",
+        "trong"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "not in",
+      "category": "operator",
+      "variants": [
+        "không nằm trong",
+        "không thuộc",
+        "không có trong",
+        "không trong"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "is not",
+      "category": "operator",
+      "variants": [
+        "không phải là cùng",
+        "không là"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "is",
+      "category": "operator",
+      "variants": [
+        "chính là",
+        "là cùng đối tượng",
+        "là"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "+",
+      "category": "operator",
+      "variants": [
+        "cộng với",
+        "cộng thêm",
+        "cộng"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "-",
+      "category": "operator",
+      "variants": [
+        "trừ đi",
+        "trừ cho",
+        "trừ"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "*",
+      "category": "operator",
+      "variants": [
+        "nhân với",
+        "nhân cho",
+        "nhân"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "/",
+      "category": "operator",
+      "variants": [
+        "chia thực cho",
+        "chia cho",
+        "chia"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "//",
+      "category": "operator",
+      "variants": [
+        "chia lấy nguyên",
+        "chia nguyên cho",
+        "chia nguyên"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "%",
+      "category": "operator",
+      "variants": [
+        "chia lấy dư",
+        "chia dư cho",
+        "phần dư của",
+        "chia dư"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "**",
+      "category": "operator",
+      "variants": [
+        "lũy thừa",
+        "mũ"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "==",
+      "category": "operator",
+      "variants": [
+        "có bằng",
+        "bằng với",
+        "bằng"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "!=",
+      "category": "operator",
+      "variants": [
+        "không bằng",
+        "khác với",
+        "khác"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": ">=",
+      "category": "operator",
+      "variants": [
+        "lớn hơn hoặc bằng",
+        "từ giá trị trở lên"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "<=",
+      "category": "operator",
+      "variants": [
+        "nhỏ hơn hoặc bằng",
+        "bé hơn hoặc bằng",
+        "tối đa bằng"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": ">",
+      "category": "operator",
+      "variants": [
+        "lớn hơn"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "<",
+      "category": "operator",
+      "variants": [
+        "nhỏ hơn",
+        "bé hơn"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "&",
+      "category": "operator",
+      "variants": [
+        "và bit",
+        "phép và bit"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "|",
+      "category": "operator",
+      "variants": [
+        "hoặc bit",
+        "phép hoặc bit"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "^",
+      "category": "operator",
+      "variants": [
+        "xor bit",
+        "hoặc loại trừ bit"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "~",
+      "category": "operator",
+      "variants": [
+        "đảo bit",
+        "phủ định bit"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "<<",
+      "category": "operator",
+      "variants": [
+        "dịch trái bit",
+        "dịch trái"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": ">>",
+      "category": "operator",
+      "variants": [
+        "dịch phải bit",
+        "dịch phải"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "+=",
+      "category": "operator_aug",
+      "variants": [
+        "cộng bằng",
+        "tăng thêm"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "-=",
+      "category": "operator_aug",
+      "variants": [
+        "trừ bằng",
+        "giảm đi"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "*=",
+      "category": "operator_aug",
+      "variants": [
+        "nhân bằng",
+        "gấp lên"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "/=",
+      "category": "operator_aug",
+      "variants": [
+        "chia bằng",
+        "giảm chia"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": true
+      },
+      "version": "5.2.0"
+    }
+  ]
+}

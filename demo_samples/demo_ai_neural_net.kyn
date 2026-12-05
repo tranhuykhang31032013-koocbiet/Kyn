@@ -1,0 +1,29 @@
+# -*- coding: utf-8 -*-
+# Demo 2: Mạng Nơ-ron Nhân Tạo Học Máy (AI Neural Network MLP) Giải Bài Toán XOR
+
+in_ra("=== HUẤN LUYỆN MẠNG NƠ-RON AI GIẢI BÀI TOÁN LOGIC XOR ===")
+
+# Dữ liệu bảng chân trị cổng XOR:
+# 0 XOR 0 = 0
+# 0 XOR 1 = 1
+# 1 XOR 0 = 1
+# 1 XOR 1 = 0
+tập_huấn_luyện = [
+    ([0.0, 0.0], [0.0]),
+    ([0.0, 1.0], [1.0]),
+    ([1.0, 0.0], [1.0]),
+    ([1.0, 1.0], [0.0]),
+]
+
+# Khởi tạo mạng 2 đầu vào -> 4 nơ-ron lớp ẩn -> 1 đầu ra
+mạng = MạngNơRon([2, 4, 1], hạt_giống=42)
+
+in_ra("Bắt đầu huấn luyện qua 1,000 kỷ nguyên...")
+mất_mát = mạng.huấn_luyện(tập_huấn_luyện, số_kỷ_nguyên=1000, tốc_độ_học=1.0, in_tiến_trình=Đúng)
+
+in_ra(f"\nHuấn luyện hoàn tất! Sai số MSE cuối: {mất_mát:.6f}\n")
+in_ra("--- KẾT QUẢ DỰ ĐOÁN CỦA AI ---")
+cho đầu_vào, kỳ_vọng trong tập_huấn_luyện:
+    kết_quả = mạng.dự_đoán(đầu_vào)[0]
+    nhãn_dự_đoán = 1 nếu kết_quả >= 0.5 không_thì 0
+    in_ra(f"Đầu vào: {đầu_vào} -> AI đoán xác suất: {kết_quả:.4f} -> Kết luận: {nhãn_dự_đoán} (Kỳ vọng: {kỳ_vọng[0]})")

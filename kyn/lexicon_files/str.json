@@ -1,0 +1,727 @@
+{
+  "_meta": {
+    "topic": "str",
+    "version": "5.2.0",
+    "description": "Toàn bộ 47 phương thức public của kiểu chuỗi ký tự (str)",
+    "entry_count": 47
+  },
+  "entries": [
+    {
+      "target": "upper",
+      "category": "str_method",
+      "variants": [
+        "viết hoa toàn bộ",
+        "viết hoa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "lower",
+      "category": "str_method",
+      "variants": [
+        "viết thường toàn bộ",
+        "viết thường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "title",
+      "category": "str_method",
+      "variants": [
+        "viết hoa đầu từ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "capitalize",
+      "category": "str_method",
+      "variants": [
+        "viết hoa đầu câu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "strip",
+      "category": "str_method",
+      "variants": [
+        "cắt khoảng trắng",
+        "xóa khoảng trắng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "lstrip",
+      "category": "str_method",
+      "variants": [
+        "cắt khoảng trắng trái",
+        "xóa khoảng trắng trái"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "rstrip",
+      "category": "str_method",
+      "variants": [
+        "cắt khoảng trắng phải",
+        "xóa khoảng trắng phải"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "split",
+      "category": "str_method",
+      "variants": [
+        "tách chuỗi",
+        "chia chuỗi",
+        "cắt chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "join",
+      "category": "str_method",
+      "variants": [
+        "nối chuỗi",
+        "ghép chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "replace",
+      "category": "str_method",
+      "variants": [
+        "thay thế chuỗi",
+        "thay thế"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "find",
+      "category": "str_method",
+      "variants": [
+        "tìm vị trí",
+        "tìm chuỗi con"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "startswith",
+      "category": "str_method",
+      "variants": [
+        "bắt đầu bằng",
+        "mở đầu bằng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "endswith",
+      "category": "str_method",
+      "variants": [
+        "kết thúc bằng",
+        "tận cùng bằng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "isdigit",
+      "category": "str_method",
+      "variants": [
+        "là chữ số",
+        "toàn chữ số"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "isalpha",
+      "category": "str_method",
+      "variants": [
+        "là chữ cái",
+        "toàn chữ cái"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "casefold",
+      "category": "str_method",
+      "variants": [
+        "hạ chữ toàn diện",
+        "chuẩn hóa chữ thường",
+        "đổi chữ thường tuyệt đối"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "center",
+      "category": "str_method",
+      "variants": [
+        "căn giữa chuỗi",
+        "canh giữa chuỗi",
+        "căn giữa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "encode",
+      "category": "str_method",
+      "variants": [
+        "mã hóa byte",
+        "mã hóa chuỗi",
+        "chuyển sang byte"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "expandtabs",
+      "category": "str_method",
+      "variants": [
+        "mở rộng ký tự tab",
+        "đổi tab thành khoảng trắng",
+        "bung tab"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "format",
+      "category": "str_method",
+      "variants": [
+        "định dạng chuỗi",
+        "định dạng",
+        "khuôn dạng chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "format_map",
+      "category": "str_method",
+      "variants": [
+        "định dạng theo từ điển",
+        "định dạng ánh xạ",
+        "khuôn dạng từ điển"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isalnum",
+      "category": "str_method",
+      "variants": [
+        "là chữ hoặc số",
+        "toàn chữ và số"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isascii",
+      "category": "str_method",
+      "variants": [
+        "là ký tự ascii",
+        "thuộc bảng ascii"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isdecimal",
+      "category": "str_method",
+      "variants": [
+        "là số thập phân",
+        "toàn chữ số thập phân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isidentifier",
+      "category": "str_method",
+      "variants": [
+        "là tên định danh",
+        "hợp lệ làm tên biến"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "islower",
+      "category": "str_method",
+      "variants": [
+        "là chữ thường",
+        "toàn chữ thường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isnumeric",
+      "category": "str_method",
+      "variants": [
+        "là dạng số",
+        "toàn ký tự số"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isprintable",
+      "category": "str_method",
+      "variants": [
+        "có thể in được",
+        "là ký tự in được"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isspace",
+      "category": "str_method",
+      "variants": [
+        "là khoảng trắng",
+        "toàn khoảng trắng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "istitle",
+      "category": "str_method",
+      "variants": [
+        "là chữ hoa đầu từ",
+        "đúng chuẩn tiêu đề"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isupper",
+      "category": "str_method",
+      "variants": [
+        "là chữ hoa",
+        "toàn chữ in hoa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ljust",
+      "category": "str_method",
+      "variants": [
+        "căn lề trái",
+        "canh lề trái",
+        "căn trái chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "maketrans",
+      "category": "str_method",
+      "variants": [
+        "tạo bảng dịch ký tự",
+        "lập bảng ánh xạ ký tự"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "partition",
+      "category": "str_method",
+      "variants": [
+        "vách ngăn chuỗi",
+        "chia ba phần theo mẫu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "removeprefix",
+      "category": "str_method",
+      "variants": [
+        "xóa tiền tố",
+        "bỏ phần đầu",
+        "cắt bỏ tiền tố"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "removesuffix",
+      "category": "str_method",
+      "variants": [
+        "xóa hậu tố",
+        "bỏ phần đuôi",
+        "cắt bỏ hậu tố"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "rfind",
+      "category": "str_method",
+      "variants": [
+        "tìm từ bên phải",
+        "tìm vị trí cuối",
+        "tìm ngược từ cuối"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "rindex",
+      "category": "str_method",
+      "variants": [
+        "chỉ mục từ bên phải",
+        "vị trí cuối bắt buộc"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "rjust",
+      "category": "str_method",
+      "variants": [
+        "căn lề phải",
+        "canh lề phải",
+        "căn phải chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "rpartition",
+      "category": "str_method",
+      "variants": [
+        "vách ngăn chuỗi từ phải",
+        "chia ba phần từ cuối"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "rsplit",
+      "category": "str_method",
+      "variants": [
+        "tách chuỗi từ phải",
+        "cắt chuỗi từ cuối"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "splitlines",
+      "category": "str_method",
+      "variants": [
+        "tách thành từng dòng",
+        "chia các dòng",
+        "tách dòng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "swapcase",
+      "category": "str_method",
+      "variants": [
+        "đảo hoa thường",
+        "đổi ngược hoa thường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "translate",
+      "category": "str_method",
+      "variants": [
+        "dịch ký tự theo bảng",
+        "ánh xạ bảng ký tự"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "zfill",
+      "category": "str_method",
+      "variants": [
+        "đệm số không đầu",
+        "lấp đầy số 0 trái",
+        "đệm không"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "find",
+      "category": "str_method_short",
+      "variants": [
+        "tìm",
+        "tìm vị trí chuỗi con"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": true,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "in_hoa_toàn_bộ",
+      "category": "str_func",
+      "variants": [
+        "in hoa toàn bộ",
+        "viết hoa toàn bộ"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": true,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    }
+  ]
+}

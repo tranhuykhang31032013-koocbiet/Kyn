@@ -1,0 +1,28 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:def|hàm|class|lớp|if|nếu|elif|nếu_khác|else|không_thì|for|cho|while|trong_khi|try|thử|except|bắt|finally|cuối_cùng|with|với|match|khớp|case|trường_hợp)\\b.*:\\s*(?:#.*)?$",
+    "decreaseIndentPattern": "^\\s*(?:elif|nếu_khác|else|không_thì|except|bắt|finally|cuối_cùng)\\b.*:\\s*$"
+  }
+}

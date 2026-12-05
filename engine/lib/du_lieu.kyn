@@ -1,0 +1,74 @@
+nhập json
+
+hàm trung_bình(dãy):
+    khẳng định len(dãy) > 0, "Không thể tính trung bình dãy rỗng"
+    trả về sum(dãy) / len(dãy)
+
+hàm trung_vị(dãy):
+    khẳng định len(dãy) > 0, "Không thể tính trung vị dãy rỗng"
+    s = sorted(dãy)
+    n = len(s)
+    nếu n % 2:
+        trả về s[n // 2]
+    trả về (s[n // 2 - 1] + s[n // 2]) / 2
+
+hàm phương_sai(dãy, mẫu=Sai):
+    n = len(dãy)
+    khẳng định n > (1 nếu mẫu nếu không 0), "Không đủ dữ liệu tính phương sai"
+    tb = trung_bình(dãy)
+    trả về sum([(x - tb) ** 2 cho x trong dãy]) / (n - (1 nếu mẫu nếu không 0))
+
+lớp KhungDữLiệu:
+    hàm __init__(self, hàng):
+        self.hàng = [dict(h) cho h trong hàng]
+
+    hàm __len__(self):
+        trả về len(self.hàng)
+
+    hàm __getitem__(self, chỉ_số):
+        nếu isinstance(chỉ_số, str):
+            trả về self.cột(chỉ_số)
+        trả về self.hàng[chỉ_số]
+
+    hàm __repr__(self):
+        trả về "KhungDữLiệu(" + repr(self.hàng) + ")"
+
+    hàm cột(self, tên):
+        trả về [h[tên] cho h trong self.hàng]
+
+    hàm lọc(self, điều_kiện):
+        trả về KhungDữLiệu([h cho h trong self.hàng nếu điều_kiện(h)])
+
+    hàm sắp_xếp_theo(self, tên, tăng_dần=Đúng):
+        trả về KhungDữLiệu(sorted(self.hàng, key=lambda h: h[tên], reverse=không tăng_dần))
+
+    hàm tổng_theo_nhóm(self, nhóm, giá_trị):
+        kết_quả = {}
+        cho hàng trong self.hàng:
+            khóa = hàng[nhóm]
+            kết_quả[khóa] = kết_quả.get(khóa, 0) + hàng[giá_trị]
+        trả về kết_quả
+
+    hàm điền_rỗng(self, giá_trị):
+        trả về KhungDữLiệu([{k: (giá_trị nếu v là Không nếu không v) cho k, v trong h.items()} cho h trong self.hàng])
+
+    hàm nối_bảng(self, khác, khóa, kiểu="inner"):
+        khẳng định kiểu == "inner" hoặc kiểu == "left", "Hỗ trợ kiểu nối inner hoặc left"
+        kết_quả = []
+        cho trái trong self.hàng:
+            đã_nối = Sai
+            cho phải trong khác.hàng:
+                nếu trái[khóa] == phải[khóa]:
+                    hàng = dict(trái)
+                    hàng.update(phải)
+                    kết_quả.append(hàng)
+                    đã_nối = Đúng
+            nếu không đã_nối và kiểu == "left":
+                kết_quả.append(dict(trái))
+        trả về KhungDữLiệu(kết_quả)
+
+    hàm thành_json(self):
+        trả về json.dumps(self.hàng, ensure_ascii=Sai)
+
+hàm từ_json(văn_bản):
+    trả về KhungDữLiệu(json.loads(văn_bản))

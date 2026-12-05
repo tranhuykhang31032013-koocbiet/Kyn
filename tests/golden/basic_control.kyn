@@ -1,0 +1,8 @@
+hàm tính_tổng_chẵn(n):
+    kết_quả = 0
+    lặp với i trong dãy số(n):
+        nếu i chia lấy dư 2 bằng 0:
+            kết_quả += i
+        nếu không:
+            bỏ qua
+    trả về kết_quả

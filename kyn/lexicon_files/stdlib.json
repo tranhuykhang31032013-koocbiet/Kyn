@@ -1,0 +1,6461 @@
+{
+  "_meta": {
+    "topic": "stdlib",
+    "version": "5.2.0",
+    "description": "Từ vựng các thư viện chuẩn: random, statistics, json, re, os.path, itertools, functools, collections, datetime, time",
+    "entry_count": 430
+  },
+  "entries": [
+    {
+      "target": "math",
+      "category": "stdlib_module",
+      "variants": [
+        "toán học",
+        "thư viện toán"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "random",
+      "category": "stdlib_module",
+      "variants": [
+        "ngẫu nhiên",
+        "thư viện ngẫu nhiên"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "datetime",
+      "category": "stdlib_module",
+      "variants": [
+        "ngày giờ",
+        "thời gian ngày giờ"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "time",
+      "category": "stdlib_module",
+      "variants": [
+        "thời gian",
+        "đồng hồ thời gian"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "os",
+      "category": "stdlib_module",
+      "variants": [
+        "hệ điều hành",
+        "giao tiếp hệ điều hành"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "sys",
+      "category": "stdlib_module",
+      "variants": [
+        "hệ thống",
+        "tham số hệ thống"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "json",
+      "category": "stdlib_module",
+      "variants": [
+        "dữ liệu json",
+        "định dạng json"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "re",
+      "category": "stdlib_module",
+      "variants": [
+        "biểu thức chính quy",
+        "mẫu chính quy"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "pathlib",
+      "category": "stdlib_module",
+      "variants": [
+        "đường dẫn hệ thống",
+        "đường dẫn"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "itertools",
+      "category": "stdlib_module",
+      "variants": [
+        "công cụ lặp",
+        "tiện ích lặp"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "functools",
+      "category": "stdlib_module",
+      "variants": [
+        "công cụ hàm",
+        "tiện ích hàm"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "collections",
+      "category": "stdlib_module",
+      "variants": [
+        "cấu trúc dữ liệu",
+        "bộ sưu tập"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "randint",
+      "category": "stdlib_dot",
+      "variants": [
+        "số nguyên ngẫu nhiên",
+        "ngẫu nhiên nguyên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "choice",
+      "category": "stdlib_dot",
+      "variants": [
+        "chọn ngẫu nhiên",
+        "lấy ngẫu nhiên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "shuffle",
+      "category": "stdlib_dot",
+      "variants": [
+        "xáo trộn ngẫu nhiên",
+        "xáo trộn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "loads",
+      "category": "stdlib_dot",
+      "variants": [
+        "đọc chuỗi json",
+        "phân tích chuỗi json"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "dumps",
+      "category": "stdlib_dot",
+      "variants": [
+        "chuyển thành chuỗi json",
+        "xuất chuỗi json"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "search",
+      "category": "stdlib_dot",
+      "variants": [
+        "tìm kiếm mẫu",
+        "quét tìm mẫu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "match",
+      "category": "stdlib_dot",
+      "variants": [
+        "khớp đầu chuỗi",
+        "so khớp đầu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "findall",
+      "category": "stdlib_dot",
+      "variants": [
+        "tìm tất cả mẫu",
+        "lấy mọi kết quả khớp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "Path",
+      "category": "stdlib_dot",
+      "variants": [
+        "Đường Dẫn",
+        "Lớp Đường Dẫn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "exists",
+      "category": "stdlib_dot",
+      "variants": [
+        "tồn tại",
+        "kiểm tra tồn tại"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "join",
+      "category": "stdlib_dot",
+      "variants": [
+        "nối đường dẫn",
+        "ghép đường dẫn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "isfile",
+      "category": "stdlib_dot",
+      "variants": [
+        "là tập tin",
+        "kiểm tra tập tin"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "isdir",
+      "category": "stdlib_dot",
+      "variants": [
+        "là thư mục",
+        "kiểm tra thư mục"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "chain",
+      "category": "stdlib_dot",
+      "variants": [
+        "nối chuỗi lặp",
+        "ghép nối tiếp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "combinations",
+      "category": "stdlib_dot",
+      "variants": [
+        "tổ hợp chập",
+        "tạo tổ hợp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "permutations",
+      "category": "stdlib_dot",
+      "variants": [
+        "hoán vị",
+        "tạo hoán vị"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "product",
+      "category": "stdlib_dot",
+      "variants": [
+        "tích đề các",
+        "nhân đề các"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "islice",
+      "category": "stdlib_dot",
+      "variants": [
+        "cắt bộ lặp",
+        "lát cắt bộ lặp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "date",
+      "category": "stdlib_dot",
+      "variants": [
+        "ngày tháng",
+        "đối tượng ngày"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "sleep",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạm dừng",
+        "ngủ chờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.1.0"
+    },
+    {
+      "target": "betavariate",
+      "category": "random_func",
+      "variants": [
+        "phân phối beta",
+        "ngẫu nhiên beta"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "choices",
+      "category": "random_func",
+      "variants": [
+        "chọn nhiều có hoàn lại",
+        "lấy mẫu có trọng số"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "expovariate",
+      "category": "random_func",
+      "variants": [
+        "phân phối mũ",
+        "ngẫu nhiên mũ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "gammavariate",
+      "category": "random_func",
+      "variants": [
+        "phân phối gamma",
+        "ngẫu nhiên gamma"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "gauss",
+      "category": "random_func",
+      "variants": [
+        "phân phối gauss",
+        "ngẫu nhiên gauss"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getrandbits",
+      "category": "random_func",
+      "variants": [
+        "sinh bit ngẫu nhiên",
+        "lấy các bit ngẫu nhiên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getstate",
+      "category": "random_func",
+      "variants": [
+        "lấy trạng thái ngẫu nhiên",
+        "trạng thái bộ sinh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "lognormvariate",
+      "category": "random_func",
+      "variants": [
+        "phân phối log chuẩn",
+        "ngẫu nhiên log chuẩn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "normalvariate",
+      "category": "random_func",
+      "variants": [
+        "phân phối chuẩn",
+        "ngẫu nhiên chuẩn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "paretovariate",
+      "category": "random_func",
+      "variants": [
+        "phân phối pareto",
+        "ngẫu nhiên pareto"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "randbytes",
+      "category": "random_func",
+      "variants": [
+        "sinh dãy byte ngẫu nhiên",
+        "tạo byte ngẫu nhiên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "random",
+      "category": "random_func",
+      "variants": [
+        "số thực ngẫu nhiên",
+        "ngẫu nhiên từ 0 đến 1"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "randrange",
+      "category": "random_func",
+      "variants": [
+        "ngẫu nhiên theo khoảng",
+        "số ngẫu nhiên bước nhảy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "sample",
+      "category": "random_func",
+      "variants": [
+        "lấy mẫu không lặp",
+        "chọn mẫu ngẫu nhiên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "seed",
+      "category": "random_func",
+      "variants": [
+        "khởi tạo hạt giống",
+        "đặt mầm ngẫu nhiên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "setstate",
+      "category": "random_func",
+      "variants": [
+        "khôi phục trạng thái ngẫu nhiên",
+        "đặt trạng thái bộ sinh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "triangular",
+      "category": "random_func",
+      "variants": [
+        "phân phối tam giác",
+        "ngẫu nhiên tam giác"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "uniform",
+      "category": "random_func",
+      "variants": [
+        "phân phối đều",
+        "số thực ngẫu nhiên đoạn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "vonmisesvariate",
+      "category": "random_func",
+      "variants": [
+        "phân phối vonmises",
+        "ngẫu nhiên góc tuần hoàn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "weibullvariate",
+      "category": "random_func",
+      "variants": [
+        "phân phối weibull",
+        "ngẫu nhiên weibull"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "statistics",
+      "category": "stdlib_module",
+      "variants": [
+        "thư viện thống kê",
+        "thống kê"
+      ],
+      "flags": {
+        "dot_only": false,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "NormalDist",
+      "category": "statistics_class",
+      "variants": [
+        "Lớp Phân Phối Chuẩn",
+        "Đối Tượng Phân Phối Chuẩn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "StatisticsError",
+      "category": "statistics_exc",
+      "variants": [
+        "Lỗi Thống Kê",
+        "Ngoại Lệ Thống Kê"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "correlation",
+      "category": "statistics_func",
+      "variants": [
+        "hệ số tương quan",
+        "tính tương quan"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "covariance",
+      "category": "statistics_func",
+      "variants": [
+        "hiệp phương sai",
+        "tính hiệp phương sai"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "fmean",
+      "category": "statistics_func",
+      "variants": [
+        "trung bình cộng số thực",
+        "trung bình nhanh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "geometric_mean",
+      "category": "statistics_func",
+      "variants": [
+        "trung bình nhân",
+        "tính trung bình hình học"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "harmonic_mean",
+      "category": "statistics_func",
+      "variants": [
+        "trung bình điều hòa",
+        "tính trung bình điều hòa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "linear_regression",
+      "category": "statistics_func",
+      "variants": [
+        "hồi quy tuyến tính",
+        "tính đường hồi quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "mean",
+      "category": "statistics_func",
+      "variants": [
+        "trung bình cộng",
+        "giá trị trung bình"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "median",
+      "category": "statistics_func",
+      "variants": [
+        "trung vị",
+        "tính số trung vị"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "median_grouped",
+      "category": "statistics_func",
+      "variants": [
+        "trung vị nhóm",
+        "trung vị dữ liệu ghép nhóm"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "median_high",
+      "category": "statistics_func",
+      "variants": [
+        "trung vị trên",
+        "trung vị cao"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "median_low",
+      "category": "statistics_func",
+      "variants": [
+        "trung vị dưới",
+        "trung vị thấp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "mode",
+      "category": "statistics_func",
+      "variants": [
+        "yếu vị",
+        "giá trị xuất hiện nhiều nhất"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "multimode",
+      "category": "statistics_func",
+      "variants": [
+        "danh sách yếu vị",
+        "đa yếu vị"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "pstdev",
+      "category": "statistics_func",
+      "variants": [
+        "độ lệch chuẩn tổng thể",
+        "lệch chuẩn quần thể"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "pvariance",
+      "category": "statistics_func",
+      "variants": [
+        "phương sai tổng thể",
+        "phương sai quần thể"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "quantiles",
+      "category": "statistics_func",
+      "variants": [
+        "phân vị",
+        "chia điểm phân vị"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "stdev",
+      "category": "statistics_func",
+      "variants": [
+        "độ lệch chuẩn mẫu",
+        "độ lệch chuẩn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "variance",
+      "category": "statistics_func",
+      "variants": [
+        "phương sai mẫu",
+        "tính phương sai"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "dump",
+      "category": "json_func",
+      "variants": [
+        "ghi json vào tệp",
+        "xuất json ra file"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "load",
+      "category": "json_func",
+      "variants": [
+        "đọc json từ tệp",
+        "nạp json từ file"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "JSONDecoder",
+      "category": "json_class",
+      "variants": [
+        "Bộ Giải Mã Json",
+        "Trình Đọc Json"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "JSONEncoder",
+      "category": "json_class",
+      "variants": [
+        "Bộ Mã Hóa Json",
+        "Trình Ghi Json"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "JSONDecodeError",
+      "category": "json_exc",
+      "variants": [
+        "Lỗi Giải Mã Json",
+        "Lỗi Đọc Chuỗi Json"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "compile",
+      "category": "re_func",
+      "variants": [
+        "biên dịch mẫu",
+        "tạo biểu thức chính quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "escape",
+      "category": "re_func",
+      "variants": [
+        "thoát ký tự đặc biệt",
+        "bọc ký tự chính quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "finditer",
+      "category": "re_func",
+      "variants": [
+        "lặp qua các kết quả khớp",
+        "duyệt mẫu khớp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "fullmatch",
+      "category": "re_func",
+      "variants": [
+        "khớp toàn bộ chuỗi",
+        "so khớp trọn vẹn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "purge",
+      "category": "re_func",
+      "variants": [
+        "xóa bộ đệm chính quy",
+        "dọn đệm mẫu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "sub",
+      "category": "re_func",
+      "variants": [
+        "thay thế theo mẫu",
+        "thay thế chính quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "subn",
+      "category": "re_func",
+      "variants": [
+        "thay thế kèm số lần",
+        "thay thế và đếm"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "template",
+      "category": "re_func",
+      "variants": [
+        "tạo mẫu biên dịch",
+        "khuôn mẫu chính quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "error",
+      "category": "re_exc",
+      "variants": [
+        "Lỗi Biểu Thức Chính Quy",
+        "Lỗi Mẫu Regex"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Pattern",
+      "category": "re_class",
+      "variants": [
+        "Mẫu Chính Quy",
+        "Kiểu Mẫu Regex"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Match",
+      "category": "re_class",
+      "variants": [
+        "Kết Quả Khớp",
+        "Đối Tượng Khớp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "RegexFlag",
+      "category": "re_class",
+      "variants": [
+        "Cờ Chính Quy",
+        "Cờ Biểu Thức Chính Quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "IGNORECASE",
+      "category": "re_const",
+      "variants": [
+        "Cờ Không Phân Biệt Hoa Thường",
+        "Bỏ Qua Hoa Thường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "MULTILINE",
+      "category": "re_const",
+      "variants": [
+        "Cờ Đa Dòng",
+        "Khớp Nhiều Dòng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "DOTALL",
+      "category": "re_const",
+      "variants": [
+        "Cờ Dấu Chấm Khớp Tất Cả",
+        "Chấm Khớp Cả Xuống Dòng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "VERBOSE",
+      "category": "re_const",
+      "variants": [
+        "Cờ Chú Thích Chi Tiết",
+        "Mẫu Có Chú Thích"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ASCII",
+      "category": "re_const",
+      "variants": [
+        "Cờ Chỉ Khớp Ascii",
+        "Chế Độ Ascii"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "LOCALE",
+      "category": "re_const",
+      "variants": [
+        "Cờ Theo Ngôn Ngữ Vùng",
+        "Chế Độ Cục Bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "UNICODE",
+      "category": "re_const",
+      "variants": [
+        "Cờ Chuẩn Unicode",
+        "Chế Độ Unicode"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "NOFLAG",
+      "category": "re_const",
+      "variants": [
+        "Không Dùng Cờ",
+        "Cờ Mặc Định"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "abspath",
+      "category": "os_path_func",
+      "variants": [
+        "đường dẫn tuyệt đối",
+        "lấy đường dẫn đầy đủ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "basename",
+      "category": "os_path_func",
+      "variants": [
+        "tên tập tin cuối",
+        "lấy tên tệp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "commonpath",
+      "category": "os_path_func",
+      "variants": [
+        "đường dẫn chung dài nhất",
+        "nhánh thư mục chung"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "commonprefix",
+      "category": "os_path_func",
+      "variants": [
+        "tiền tố đường dẫn chung",
+        "phần đầu chung"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "dirname",
+      "category": "os_path_func",
+      "variants": [
+        "tên thư mục chứa",
+        "lấy thư mục cha"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "expanduser",
+      "category": "os_path_func",
+      "variants": [
+        "mở rộng thư mục người dùng",
+        "bung ký hiệu ngã"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "expandvars",
+      "category": "os_path_func",
+      "variants": [
+        "mở rộng biến môi trường",
+        "thay biến môi trường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getatime",
+      "category": "os_path_func",
+      "variants": [
+        "thời điểm truy cập cuối",
+        "lấy giờ truy cập"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getctime",
+      "category": "os_path_func",
+      "variants": [
+        "thời điểm tạo tệp",
+        "lấy giờ thay đổi siêu dữ liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getmtime",
+      "category": "os_path_func",
+      "variants": [
+        "thời điểm sửa đổi cuối",
+        "lấy giờ cập nhật tệp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getsize",
+      "category": "os_path_func",
+      "variants": [
+        "kích thước tập tin",
+        "lấy dung lượng tệp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isabs",
+      "category": "os_path_func",
+      "variants": [
+        "là đường dẫn tuyệt đối",
+        "kiểm tra tuyệt đối"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "islink",
+      "category": "os_path_func",
+      "variants": [
+        "là liên kết tượng trưng",
+        "kiểm tra symlink"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ismount",
+      "category": "os_path_func",
+      "variants": [
+        "là điểm gắn kết",
+        "kiểm tra ổ gắn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "lexists",
+      "category": "os_path_func",
+      "variants": [
+        "tồn tại kể cả liên kết",
+        "kiểm tra đường dẫn tồn tại"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "normcase",
+      "category": "os_path_func",
+      "variants": [
+        "chuẩn hóa hoa thường đường dẫn",
+        "đồng nhất chữ đường dẫn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "normpath",
+      "category": "os_path_func",
+      "variants": [
+        "chuẩn hóa đường dẫn",
+        "rút gọn đường dẫn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "realpath",
+      "category": "os_path_func",
+      "variants": [
+        "đường dẫn thực tế",
+        "giải liên kết đường dẫn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "relpath",
+      "category": "os_path_func",
+      "variants": [
+        "đường dẫn tương đối",
+        "tính đường dẫn tương đối"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "samefile",
+      "category": "os_path_func",
+      "variants": [
+        "cùng một tập tin",
+        "kiểm tra trùng tệp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "sameopenfile",
+      "category": "os_path_func",
+      "variants": [
+        "cùng bộ mô tả tệp",
+        "trùng tệp đang mở"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "samestat",
+      "category": "os_path_func",
+      "variants": [
+        "cùng trạng thái hệ thống tệp",
+        "trùng thông tin stat"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "splitdrive",
+      "category": "os_path_func",
+      "variants": [
+        "tách ổ đĩa",
+        "chia tên ổ và đường dẫn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "splitext",
+      "category": "os_path_func",
+      "variants": [
+        "tách phần mở rộng",
+        "chia tên và đuôi tệp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "accumulate",
+      "category": "itertools_func",
+      "variants": [
+        "tích lũy tuần tự",
+        "cộng dồn chuỗi lặp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "combinations_with_replacement",
+      "category": "itertools_func",
+      "variants": [
+        "tổ hợp lặp",
+        "tổ hợp có hoàn lại"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "compress",
+      "category": "itertools_func",
+      "variants": [
+        "nén lọc theo mặt nạ",
+        "lọc theo dãy logic"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "cycle",
+      "category": "itertools_func",
+      "variants": [
+        "lặp vòng vô tận",
+        "xoay vòng phần tử"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "dropwhile",
+      "category": "itertools_func",
+      "variants": [
+        "bỏ qua khi còn thỏa",
+        "cắt đầu khi đúng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "filterfalse",
+      "category": "itertools_func",
+      "variants": [
+        "lọc phần tử sai",
+        "giữ lại khi sai"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "groupby",
+      "category": "itertools_func",
+      "variants": [
+        "nhóm các phần tử kề",
+        "gom nhóm theo khóa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "pairwise",
+      "category": "itertools_func",
+      "variants": [
+        "ghép cặp liền kề",
+        "từng cặp kế tiếp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "repeat",
+      "category": "itertools_func",
+      "variants": [
+        "lặp lại phần tử",
+        "nhân bản giá trị lặp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "starmap",
+      "category": "itertools_func",
+      "variants": [
+        "ánh xạ giải nén đối số",
+        "trải đối số qua hàm"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "takewhile",
+      "category": "itertools_func",
+      "variants": [
+        "lấy khi còn thỏa",
+        "giữ đầu khi đúng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "tee",
+      "category": "itertools_func",
+      "variants": [
+        "nhân bản luồng lặp",
+        "tách nhánh bộ lặp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "zip_longest",
+      "category": "itertools_func",
+      "variants": [
+        "ghép cặp theo dãy dài nhất",
+        "ghép song song đủ phần tử"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "cache",
+      "category": "functools_func",
+      "variants": [
+        "nhớ đệm không giới hạn",
+        "lưu đệm toàn bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "cached_property",
+      "category": "functools_func",
+      "variants": [
+        "thuộc tính nhớ đệm",
+        "thuộc tính tính một lần"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "cmp_to_key",
+      "category": "functools_func",
+      "variants": [
+        "đổi hàm so sánh sang khóa",
+        "chuyển hàm so sánh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "lru_cache",
+      "category": "functools_func",
+      "variants": [
+        "nhớ đệm ít dùng nhất",
+        "đệm lru"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "partial",
+      "category": "functools_func",
+      "variants": [
+        "tạo hàm cố định đối số",
+        "áp dụng một phần"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "partialmethod",
+      "category": "functools_func",
+      "variants": [
+        "phương thức cố định đối số",
+        "phương thức một phần"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "reduce",
+      "category": "functools_func",
+      "variants": [
+        "thu gọn dãy",
+        "gộp tuần tự"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "singledispatch",
+      "category": "functools_func",
+      "variants": [
+        "đa hình theo đối số đầu",
+        "phân phối đơn kiểu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "singledispatchmethod",
+      "category": "functools_func",
+      "variants": [
+        "phương thức đa hình đơn kiểu",
+        "phân phối phương thức"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "total_ordering",
+      "category": "functools_func",
+      "variants": [
+        "tự sinh đủ phép so sánh",
+        "bổ sung thứ tự toàn phần"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "update_wrapper",
+      "category": "functools_func",
+      "variants": [
+        "cập nhật siêu dữ liệu hàm bọc",
+        "sao chép thông tin hàm gốc"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "wraps",
+      "category": "functools_func",
+      "variants": [
+        "giữ thông tin hàm gốc",
+        "bọc bảo toàn chữ ký"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ChainMap",
+      "category": "collections_class",
+      "variants": [
+        "Chuỗi Từ Điển",
+        "Ghép Nhiều Từ Điển"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Counter",
+      "category": "collections_class",
+      "variants": [
+        "Bộ Đếm Tần Suất",
+        "Bảng Đếm Phần Tử"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "OrderedDict",
+      "category": "collections_class",
+      "variants": [
+        "Từ Điển Có Thứ Tự",
+        "Bảng Ánh Xạ Thứ Tự"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "UserDict",
+      "category": "collections_class",
+      "variants": [
+        "Khung Từ Điển Tự Định Nghĩa",
+        "Từ Điển Cơ Sở Mở Rộng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "UserList",
+      "category": "collections_class",
+      "variants": [
+        "Khung Danh Sách Tự Định Nghĩa",
+        "Danh Sách Cơ Sở Mở Rộng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "UserString",
+      "category": "collections_class",
+      "variants": [
+        "Khung Chuỗi Tự Định Nghĩa",
+        "Chuỗi Cơ Sở Mở Rộng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "defaultdict",
+      "category": "collections_class",
+      "variants": [
+        "Từ Điển Khởi Tạo Mặc Định",
+        "Ánh Xạ Có Mặc Định"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "deque",
+      "category": "collections_class",
+      "variants": [
+        "Hàng Đợi Hai Đầu",
+        "Danh Sách Hai Đầu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "namedtuple",
+      "category": "collections_func",
+      "variants": [
+        "tạo kiểu bộ có tên",
+        "khởi tạo bộ đặt tên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "datetime",
+      "category": "datetime_class",
+      "variants": [
+        "ngày và giờ",
+        "thời điểm ngày giờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "time",
+      "category": "datetime_class",
+      "variants": [
+        "thời gian trong ngày",
+        "giờ phút giây"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "timedelta",
+      "category": "datetime_class",
+      "variants": [
+        "khoảng chênh lệch thời gian",
+        "độ lệch ngày giờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "timezone",
+      "category": "datetime_class",
+      "variants": [
+        "múi giờ cố định",
+        "đối tượng múi giờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "tzinfo",
+      "category": "datetime_class",
+      "variants": [
+        "lớp thông tin múi giờ",
+        "cơ sở múi giờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "UTC",
+      "category": "datetime_const",
+      "variants": [
+        "múi giờ quốc tế utc",
+        "chuẩn giờ utc"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "MINYEAR",
+      "category": "datetime_const",
+      "variants": [
+        "năm nhỏ nhất",
+        "giới hạn năm dưới"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "MAXYEAR",
+      "category": "datetime_const",
+      "variants": [
+        "năm lớn nhất",
+        "giới hạn năm trên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "asctime",
+      "category": "time_func",
+      "variants": [
+        "chuỗi thời gian chuẩn",
+        "đổi bộ giờ sang chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "clock_getres",
+      "category": "time_func",
+      "variants": [
+        "độ phân giải đồng hồ",
+        "bước nhảy đồng hồ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "clock_gettime",
+      "category": "time_func",
+      "variants": [
+        "đọc đồng hồ hệ thống",
+        "lấy giờ đồng hồ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "clock_gettime_ns",
+      "category": "time_func",
+      "variants": [
+        "đọc đồng hồ nano giây",
+        "lấy giờ nano giây"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "clock_settime",
+      "category": "time_func",
+      "variants": [
+        "đặt giờ đồng hồ hệ thống",
+        "cập nhật đồng hồ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "clock_settime_ns",
+      "category": "time_func",
+      "variants": [
+        "đặt đồng hồ nano giây",
+        "cập nhật giờ nano"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ctime",
+      "category": "time_func",
+      "variants": [
+        "đổi số giây sang chuỗi giờ",
+        "chuỗi thời gian từ giây"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "get_clock_info",
+      "category": "time_func",
+      "variants": [
+        "thông tin bộ đếm thời gian",
+        "chi tiết đồng hồ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "gmtime",
+      "category": "time_func",
+      "variants": [
+        "giờ quốc tế gmt",
+        "đổi sang giờ utc"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "localtime",
+      "category": "time_func",
+      "variants": [
+        "giờ địa phương",
+        "đổi sang giờ nội địa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "mktime",
+      "category": "time_func",
+      "variants": [
+        "đổi bộ giờ sang số giây",
+        "tính giây từ giờ địa phương"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "monotonic",
+      "category": "time_func",
+      "variants": [
+        "đồng hồ đơn điệu",
+        "thời gian chỉ tăng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "monotonic_ns",
+      "category": "time_func",
+      "variants": [
+        "đồng hồ đơn điệu nano giây",
+        "giờ đơn điệu nano"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "perf_counter",
+      "category": "time_func",
+      "variants": [
+        "bộ đếm hiệu năng",
+        "đồng hồ đo hiệu năng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "perf_counter_ns",
+      "category": "time_func",
+      "variants": [
+        "bộ đếm hiệu năng nano giây",
+        "đo hiệu năng nano"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "process_time",
+      "category": "time_func",
+      "variants": [
+        "thời gian cpu tiến trình",
+        "giờ xử lý tiến trình"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "process_time_ns",
+      "category": "time_func",
+      "variants": [
+        "thời gian tiến trình nano giây",
+        "giờ cpu tiến trình nano"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "pthread_getcpuclockid",
+      "category": "time_func",
+      "variants": [
+        "mã đồng hồ cpu của luồng",
+        "lấy đồng hồ luồng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "strftime",
+      "category": "time_func",
+      "variants": [
+        "định dạng chuỗi thời gian",
+        "xuất chuỗi ngày giờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "strptime",
+      "category": "time_func",
+      "variants": [
+        "phân tích chuỗi thời gian",
+        "đọc chuỗi ngày giờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "struct_time",
+      "category": "time_class",
+      "variants": [
+        "cấu trúc thời gian",
+        "bộ chín thành phần giờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "thread_time",
+      "category": "time_func",
+      "variants": [
+        "thời gian cpu của luồng",
+        "giờ xử lý luồng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "thread_time_ns",
+      "category": "time_func",
+      "variants": [
+        "thời gian luồng nano giây",
+        "giờ cpu luồng nano"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "time_ns",
+      "category": "time_func",
+      "variants": [
+        "thời gian thực nano giây",
+        "số nano giây từ mốc epoch"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "tzset",
+      "category": "time_func",
+      "variants": [
+        "khởi tạo lại múi giờ",
+        "cập nhật múi giờ hệ thống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "binomialvariate",
+      "category": "random_func",
+      "variants": [
+        "ngẫu nhiên nhị thức",
+        "phân phối nhị thức",
+        "số ngẫu nhiên nhị thức"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "kde",
+      "category": "statistics_func",
+      "variants": [
+        "ước lượng mật độ hạt nhân",
+        "mật độ hạt nhân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "kde_random",
+      "category": "statistics_func",
+      "variants": [
+        "mật độ hạt nhân ngẫu nhiên",
+        "ước lượng mật độ ngẫu nhiên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "PatternError",
+      "category": "re_exc",
+      "variants": [
+        "lỗi biểu thức mẫu",
+        "lỗi mẫu biểu thức"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isjunction",
+      "category": "os_path_func",
+      "variants": [
+        "là điểm nối thư mục",
+        "là liên kết junction"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "splitroot",
+      "category": "os_path_func",
+      "variants": [
+        "tách gốc ổ đĩa",
+        "tách gốc đường dẫn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isdevdrive",
+      "category": "os_path_func",
+      "variants": [
+        "là ổ phát triển",
+        "là ổ dev drive"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "isreserved",
+      "category": "os_path_func",
+      "variants": [
+        "là tên dành riêng",
+        "tên bị hệ thống giữ riêng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "batched",
+      "category": "itertools_func",
+      "variants": [
+        "chia thành lô",
+        "chia nhóm theo lô"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Placeholder",
+      "category": "functools_func",
+      "variants": [
+        "chỗ giữ tham số",
+        "vật giữ chỗ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "run",
+      "category": "stdlib_dot",
+      "variants": [
+        "chạy tác vụ bất đồng bộ",
+        "chạy vòng lặp sự kiện"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "gather",
+      "category": "stdlib_dot",
+      "variants": [
+        "gom tác vụ",
+        "chờ gom tác vụ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "sleep",
+      "category": "stdlib_dot",
+      "variants": [
+        "ngủ bất đồng bộ",
+        "tạm dừng bất đồng bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "create_task",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo tác vụ nền",
+        "lên lịch tác vụ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "wait_for",
+      "category": "stdlib_dot",
+      "variants": [
+        "chờ có thời hạn",
+        "chờ tối đa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "to_thread",
+      "category": "stdlib_dot",
+      "variants": [
+        "chạy trong luồng riêng",
+        "thực thi trong luồng riêng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TaskGroup",
+      "category": "stdlib_dot",
+      "variants": [
+        "nhóm tác vụ",
+        "nhóm tác vụ bất đồng bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "timeout",
+      "category": "stdlib_dot",
+      "variants": [
+        "giới hạn thời gian chờ",
+        "hạn chờ tác vụ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Queue",
+      "category": "stdlib_dot",
+      "variants": [
+        "hàng đợi bất đồng bộ",
+        "hàng đợi tác vụ bất đồng bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Lock",
+      "category": "stdlib_dot",
+      "variants": [
+        "khóa bất đồng bộ",
+        "khóa loại trừ bất đồng bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Event",
+      "category": "stdlib_dot",
+      "variants": [
+        "sự kiện bất đồng bộ",
+        "cờ sự kiện bất đồng bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Semaphore",
+      "category": "stdlib_dot",
+      "variants": [
+        "cổng đếm bất đồng bộ",
+        "đèn báo đếm bất đồng bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "get_running_loop",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy vòng lặp đang chạy",
+        "vòng lặp bất đồng bộ đang chạy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "new_event_loop",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo vòng lặp sự kiện",
+        "tạo vòng lặp sự kiện mới"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "dataclass",
+      "category": "stdlib_dot",
+      "variants": [
+        "trang trí lớp dữ liệu",
+        "tạo lớp dữ liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "field",
+      "category": "stdlib_dot",
+      "variants": [
+        "trường dữ liệu",
+        "khai báo trường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "fields",
+      "category": "stdlib_dot",
+      "variants": [
+        "danh sách trường",
+        "liệt kê trường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "asdict",
+      "category": "stdlib_dot",
+      "variants": [
+        "thành từ điển",
+        "đổi thành từ điển"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "astuple",
+      "category": "stdlib_dot",
+      "variants": [
+        "thành bộ giá trị",
+        "chuyển thành bộ giá trị"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "replace",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo bản sao thay thế",
+        "thay thế trường dữ liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "make_dataclass",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo lớp dữ liệu động",
+        "sinh lớp dữ liệu động"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Enum",
+      "category": "stdlib_dot",
+      "variants": [
+        "Kiểu Liệt Kê",
+        "Lớp Liệt Kê"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "IntEnum",
+      "category": "stdlib_dot",
+      "variants": [
+        "Liệt Kê Số Nguyên",
+        "Kiểu Liệt Kê Số Nguyên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "StrEnum",
+      "category": "stdlib_dot",
+      "variants": [
+        "Liệt Kê Chuỗi",
+        "Kiểu Liệt Kê Chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Flag",
+      "category": "stdlib_dot",
+      "variants": [
+        "Cờ Bit",
+        "Cờ Nhị Phân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "IntFlag",
+      "category": "stdlib_dot",
+      "variants": [
+        "Cờ Số Nguyên",
+        "Kiểu Cờ Số Nguyên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "auto",
+      "category": "stdlib_dot",
+      "variants": [
+        "Tự Động Gán Giá Trị",
+        "Tự Sinh Giá Trị"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "unique",
+      "category": "stdlib_dot",
+      "variants": [
+        "kiểm tra duy nhất",
+        "đảm bảo giá trị duy nhất"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Decimal",
+      "category": "stdlib_dot",
+      "variants": [
+        "Số Thập Phân Chính Xác",
+        "Số Thập Phân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getcontext",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy ngữ cảnh số",
+        "lấy ngữ cảnh thập phân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "localcontext",
+      "category": "stdlib_dot",
+      "variants": [
+        "ngữ cảnh thập phân cục bộ",
+        "ngữ cảnh số thập phân cục bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Fraction",
+      "category": "stdlib_dot",
+      "variants": [
+        "Phân Số Hữu Tỉ",
+        "Kiểu Phân Số"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "heappush",
+      "category": "stdlib_dot",
+      "variants": [
+        "đẩy vào đống",
+        "thêm vào hàng đợi ưu tiên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "heappop",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy phần tử nhỏ nhất",
+        "lấy đỉnh đống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "heapify",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo cấu trúc đống",
+        "chuyển dãy thành đống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "heapreplace",
+      "category": "stdlib_dot",
+      "variants": [
+        "thay thế đỉnh đống",
+        "thay thế phần tử đỉnh đống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "heappushpop",
+      "category": "stdlib_dot",
+      "variants": [
+        "đẩy rồi lấy đỉnh đống",
+        "thêm rồi lấy đỉnh đống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "nlargest",
+      "category": "stdlib_dot",
+      "variants": [
+        "n phần tử lớn nhất",
+        "lấy n phần tử lớn nhất"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "nsmallest",
+      "category": "stdlib_dot",
+      "variants": [
+        "n phần tử nhỏ nhất",
+        "lấy n phần tử nhỏ nhất"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "bisect_left",
+      "category": "stdlib_dot",
+      "variants": [
+        "vị trí chèn bên trái",
+        "chèn nhị phân bên trái"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "bisect_right",
+      "category": "stdlib_dot",
+      "variants": [
+        "vị trí chèn bên phải",
+        "chèn nhị phân bên phải"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "bisect",
+      "category": "stdlib_dot",
+      "variants": [
+        "vị trí chèn nhị phân",
+        "tìm vị trí chèn nhị phân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "insort",
+      "category": "stdlib_dot",
+      "variants": [
+        "chèn giữ thứ tự",
+        "chèn vào giữ nguyên thứ tự"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "insort_left",
+      "category": "stdlib_dot",
+      "variants": [
+        "chèn giữ thứ tự bên trái",
+        "chèn giữ thứ tự phía trái"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "insort_right",
+      "category": "stdlib_dot",
+      "variants": [
+        "chèn giữ thứ tự bên phải",
+        "chèn giữ thứ tự phía phải"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "suppress",
+      "category": "stdlib_dot",
+      "variants": [
+        "bỏ qua ngoại lệ",
+        "che lỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "contextmanager",
+      "category": "stdlib_dot",
+      "variants": [
+        "trình quản lý ngữ cảnh",
+        "bộ quản lý ngữ cảnh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "asynccontextmanager",
+      "category": "stdlib_dot",
+      "variants": [
+        "trình quản lý ngữ cảnh bất đồng bộ",
+        "bộ quản lý ngữ cảnh bất đồng bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ExitStack",
+      "category": "stdlib_dot",
+      "variants": [
+        "ngăn xếp ngữ cảnh",
+        "chồng ngữ cảnh thoát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "redirect_stdout",
+      "category": "stdlib_dot",
+      "variants": [
+        "chuyển hướng đầu ra",
+        "chuyển hướng luồng ra"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "redirect_stderr",
+      "category": "stdlib_dot",
+      "variants": [
+        "chuyển hướng lỗi ra",
+        "chuyển hướng luồng lỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "closing",
+      "category": "stdlib_dot",
+      "variants": [
+        "đóng an toàn",
+        "đóng tài nguyên an toàn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "nullcontext",
+      "category": "stdlib_dot",
+      "variants": [
+        "ngữ cảnh rỗng",
+        "ngữ cảnh không làm gì"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "basicConfig",
+      "category": "stdlib_dot",
+      "variants": [
+        "cấu hình nhật ký",
+        "cấu hình ghi nhật ký cơ bản"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getLogger",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy bộ ghi nhật ký",
+        "lấy đối tượng ghi nhật ký"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "debug",
+      "category": "stdlib_dot",
+      "variants": [
+        "ghi gỡ lỗi",
+        "ghi mức gỡ lỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "info",
+      "category": "stdlib_dot",
+      "variants": [
+        "ghi thông tin",
+        "ghi mức thông tin"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "warning",
+      "category": "stdlib_dot",
+      "variants": [
+        "ghi cảnh báo",
+        "ghi mức cảnh báo"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "error",
+      "category": "stdlib_dot",
+      "variants": [
+        "ghi lỗi",
+        "ghi mức lỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "critical",
+      "category": "stdlib_dot",
+      "variants": [
+        "ghi lỗi nghiêm trọng",
+        "ghi nhật ký nghiêm trọng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "exception",
+      "category": "stdlib_dot",
+      "variants": [
+        "ghi ngoại lệ",
+        "ghi lỗi ngoại lệ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "shutdown",
+      "category": "stdlib_dot",
+      "variants": [
+        "kết thúc ghi nhật ký",
+        "đóng hệ thống nhật ký"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "INFO",
+      "category": "stdlib_dot",
+      "variants": [
+        "Mức Thông Tin",
+        "Cấp Thông Tin"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "DEBUG",
+      "category": "stdlib_dot",
+      "variants": [
+        "Mức Gỡ Lỗi",
+        "Cấp Gỡ Lỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "WARNING",
+      "category": "stdlib_dot",
+      "variants": [
+        "Mức Cảnh Báo",
+        "Cấp Cảnh Báo"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ERROR",
+      "category": "stdlib_dot",
+      "variants": [
+        "Mức Lỗi",
+        "Cấp Lỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "CRITICAL",
+      "category": "stdlib_dot",
+      "variants": [
+        "Mức Nghiêm Trọng",
+        "Cấp Nghiêm Trọng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Optional",
+      "category": "stdlib_dot",
+      "variants": [
+        "Có Thể Không Có",
+        "Kiểu Tùy Chọn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Any",
+      "category": "stdlib_dot",
+      "variants": [
+        "Kiểu Bất Kỳ",
+        "Kiểu Tùy Ý"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Union",
+      "category": "stdlib_dot",
+      "variants": [
+        "Hợp Nhất Kiểu",
+        "Kiểu Hợp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "List",
+      "category": "stdlib_dot",
+      "variants": [
+        "Danh Sách Kiểu",
+        "Danh Sách Tổng Quát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Dict",
+      "category": "stdlib_dot",
+      "variants": [
+        "Từ Điển Kiểu",
+        "Từ Điển Tổng Quát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Tuple",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Kiểu",
+        "Bộ Tổng Quát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Set",
+      "category": "stdlib_dot",
+      "variants": [
+        "Tập Kiểu",
+        "Tập Tổng Quát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Sequence",
+      "category": "stdlib_dot",
+      "variants": [
+        "Dãy Kiểu",
+        "Dãy Tổng Quát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Mapping",
+      "category": "stdlib_dot",
+      "variants": [
+        "Ánh Xạ Kiểu",
+        "Ánh Xạ Tổng Quát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Callable",
+      "category": "stdlib_dot",
+      "variants": [
+        "Kiểu Gọi Được",
+        "Kiểu Hàm Gọi Được"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TypeVar",
+      "category": "stdlib_dot",
+      "variants": [
+        "Biến Kiểu",
+        "Biến Kiểu Tổng Quát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Literal",
+      "category": "stdlib_dot",
+      "variants": [
+        "Kiểu Hằng Cụ Thể",
+        "Kiểu Hằng Số Cụ Thể"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Final",
+      "category": "stdlib_dot",
+      "variants": [
+        "Kiểu Chung Thủy",
+        "Kiểu Không Thể Ghi Đè"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TypeAlias",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bí Danh Kiểu",
+        "Bí Danh Kiểu Dữ Liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Protocol",
+      "category": "stdlib_dot",
+      "variants": [
+        "Giao Thức Kiểu",
+        "Giao Thức Kiểu Dữ Liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TypedDict",
+      "category": "stdlib_dot",
+      "variants": [
+        "Từ Điển Có Kiểu",
+        "Từ Điển Định Kiểu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "NamedTuple",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Có Tên Kiểu",
+        "Bộ Giá Trị Có Tên Kiểu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Iterator",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Lặp Kiểu",
+        "Kiểu Bộ Lặp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Iterable",
+      "category": "stdlib_dot",
+      "variants": [
+        "Khả Lặp Kiểu",
+        "Kiểu Khả Lặp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "overload",
+      "category": "stdlib_dot",
+      "variants": [
+        "nạp chồng kiểu",
+        "nạp chồng chữ ký hàm"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "cast",
+      "category": "stdlib_dot",
+      "variants": [
+        "ép kiểu tĩnh",
+        "ép kiểu cho trình kiểm tra"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "get_type_hints",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy chú thích kiểu",
+        "lấy gợi ý kiểu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TypeGuard",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bảo Vệ Kiểu",
+        "Bộ Bảo Vệ Kiểu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Never",
+      "category": "stdlib_dot",
+      "variants": [
+        "Kiểu Rỗng Tuyệt Đối",
+        "Kiểu Không Bao Giờ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "dataclass_transform",
+      "category": "stdlib_dot",
+      "variants": [
+        "biến đổi lớp dữ liệu",
+        "đánh dấu biến đổi lớp dữ liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "reader",
+      "category": "stdlib_dot",
+      "variants": [
+        "đọc bảng phân cách",
+        "bộ đọc bảng csv"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "writer",
+      "category": "stdlib_dot",
+      "variants": [
+        "ghi bảng phân cách",
+        "bộ ghi bảng csv"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "DictReader",
+      "category": "stdlib_dot",
+      "variants": [
+        "đọc bảng theo từ điển",
+        "bộ đọc bảng csv theo từ điển"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "DictWriter",
+      "category": "stdlib_dot",
+      "variants": [
+        "ghi bảng theo từ điển",
+        "bộ ghi bảng csv theo từ điển"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "sha256",
+      "category": "stdlib_dot",
+      "variants": [
+        "băm sha256",
+        "mã băm sha256"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "sha512",
+      "category": "stdlib_dot",
+      "variants": [
+        "băm sha512",
+        "mã băm sha512"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "sha1",
+      "category": "stdlib_dot",
+      "variants": [
+        "băm sha1",
+        "mã băm sha1"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "md5",
+      "category": "stdlib_dot",
+      "variants": [
+        "băm md5",
+        "mã băm md5"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "blake2b",
+      "category": "stdlib_dot",
+      "variants": [
+        "băm blake2b",
+        "mã băm blake2b"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "new",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo bộ băm",
+        "khởi tạo đối tượng băm"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "pbkdf2_hmac",
+      "category": "stdlib_dot",
+      "variants": [
+        "dẫn xuất khóa pbkdf2",
+        "sinh khóa pbkdf2"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "compare_digest",
+      "category": "stdlib_dot",
+      "variants": [
+        "so sánh an toàn chuỗi",
+        "so sánh chuỗi chống tấn công thời gian"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "b64encode",
+      "category": "stdlib_dot",
+      "variants": [
+        "mã hóa sang base64",
+        "mã hóa base64"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "b64decode",
+      "category": "stdlib_dot",
+      "variants": [
+        "giải mã base64",
+        "giải mã từ base64"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "urlsafe_b64encode",
+      "category": "stdlib_dot",
+      "variants": [
+        "mã hóa base64 an toàn url",
+        "mã hóa base64 dùng cho url"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "urlsafe_b64decode",
+      "category": "stdlib_dot",
+      "variants": [
+        "giải mã base64 an toàn url",
+        "giải mã base64 dùng cho url"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "b32encode",
+      "category": "stdlib_dot",
+      "variants": [
+        "mã hóa base32",
+        "mã hóa sang base32"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "a85encode",
+      "category": "stdlib_dot",
+      "variants": [
+        "mã hóa ascii85",
+        "mã hóa sang ascii85"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "wrap",
+      "category": "stdlib_dot",
+      "variants": [
+        "ngắt dòng đoạn văn",
+        "bọc đoạn văn theo độ rộng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "fill",
+      "category": "stdlib_dot",
+      "variants": [
+        "ngắt dòng thành chuỗi",
+        "tạo đoạn văn đã ngắt dòng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "dedent",
+      "category": "stdlib_dot",
+      "variants": [
+        "bỏ thụt lề chung",
+        "gỡ thụt lề chung"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "indent",
+      "category": "stdlib_dot",
+      "variants": [
+        "thêm thụt lề văn bản",
+        "thụt lề văn bản nhiều dòng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "shorten",
+      "category": "stdlib_dot",
+      "variants": [
+        "thu gọn đoạn văn",
+        "rút gọn đoạn văn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TextWrapper",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Ngắt Dòng",
+        "Lớp Ngắt Dòng Văn Bản"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "pprint",
+      "category": "stdlib_dot",
+      "variants": [
+        "in đẹp cấu trúc",
+        "in cấu trúc dễ đọc"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "pformat",
+      "category": "stdlib_dot",
+      "variants": [
+        "định dạng đẹp",
+        "định dạng dễ đọc"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "PrettyPrinter",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ In Đẹp",
+        "Lớp In Đẹp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "copy",
+      "category": "stdlib_dot",
+      "variants": [
+        "sao chép nông",
+        "nhân bản nông"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "deepcopy",
+      "category": "stdlib_dot",
+      "variants": [
+        "sao chép sâu",
+        "nhân bản sâu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "copy2",
+      "category": "stdlib_dot",
+      "variants": [
+        "sao chép giữ thuộc tính",
+        "sao chép kèm siêu dữ liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "copyfile",
+      "category": "stdlib_dot",
+      "variants": [
+        "sao chép nội dung tập tin",
+        "sao chép nội dung tệp"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "copytree",
+      "category": "stdlib_dot",
+      "variants": [
+        "sao chép cây thư mục",
+        "nhân bản cây thư mục"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "rmtree",
+      "category": "stdlib_dot",
+      "variants": [
+        "xóa cây thư mục",
+        "gỡ bỏ cây thư mục"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "move",
+      "category": "stdlib_dot",
+      "variants": [
+        "di chuyển tập tin",
+        "chuyển tập tin sang vị trí mới"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "make_archive",
+      "category": "stdlib_dot",
+      "variants": [
+        "nén thành tệp lưu trữ",
+        "tạo gói lưu trữ nén"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "unpack_archive",
+      "category": "stdlib_dot",
+      "variants": [
+        "giải nén tệp lưu trữ",
+        "giải nén gói lưu trữ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "disk_usage",
+      "category": "stdlib_dot",
+      "variants": [
+        "dung lượng ổ đĩa",
+        "thống kê dung lượng ổ đĩa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "which",
+      "category": "stdlib_dot",
+      "variants": [
+        "tìm đường dẫn chương trình",
+        "định vị chương trình thực thi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "NamedTemporaryFile",
+      "category": "stdlib_dot",
+      "variants": [
+        "tập tin tạm có tên",
+        "tệp tạm có tên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TemporaryDirectory",
+      "category": "stdlib_dot",
+      "variants": [
+        "thư mục tạm thời",
+        "thư mục tạm tự xóa"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TemporaryFile",
+      "category": "stdlib_dot",
+      "variants": [
+        "tập tin tạm ẩn",
+        "tệp tạm không tên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "mkstemp",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo tập tin tạm",
+        "tạo tệp tạm an toàn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "mkdtemp",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo thư mục tạm",
+        "tạo thư mục tạm an toàn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "gettempdir",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy thư mục tạm hệ thống",
+        "thư mục tạm mặc định của hệ thống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "uuid1",
+      "category": "stdlib_dot",
+      "variants": [
+        "định danh theo thời gian",
+        "định danh dựa trên thời gian"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "uuid4",
+      "category": "stdlib_dot",
+      "variants": [
+        "định danh ngẫu nhiên",
+        "định danh ngẫu nhiên hoàn toàn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "uuid3",
+      "category": "stdlib_dot",
+      "variants": [
+        "định danh theo tên md5",
+        "định danh từ tên bằng md5"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "uuid5",
+      "category": "stdlib_dot",
+      "variants": [
+        "định danh theo tên sha1",
+        "định danh từ tên bằng sha1"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "UUID",
+      "category": "stdlib_dot",
+      "variants": [
+        "Kiểu Định Danh",
+        "Lớp Định Danh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Thread",
+      "category": "stdlib_dot",
+      "variants": [
+        "Luồng Xử Lý",
+        "Lớp Luồng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "RLock",
+      "category": "stdlib_dot",
+      "variants": [
+        "Khóa Tái Nhập",
+        "Khóa Có Thể Tái Nhập"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Condition",
+      "category": "stdlib_dot",
+      "variants": [
+        "Điều Kiện Đồng Bộ",
+        "Biến Điều Kiện Đồng Bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Barrier",
+      "category": "stdlib_dot",
+      "variants": [
+        "Rào Chắn Đồng Bộ",
+        "Thanh Chắn Đồng Bộ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Timer",
+      "category": "stdlib_dot",
+      "variants": [
+        "Hẹn Giờ Chạy Luồng",
+        "Bộ Hẹn Giờ Chạy Luồng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "current_thread",
+      "category": "stdlib_dot",
+      "variants": [
+        "luồng hiện tại",
+        "lấy luồng hiện tại"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "active_count",
+      "category": "stdlib_dot",
+      "variants": [
+        "số luồng đang chạy",
+        "đếm số luồng đang sống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "get_ident",
+      "category": "stdlib_dot",
+      "variants": [
+        "mã định danh luồng",
+        "lấy mã định danh luồng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "main_thread",
+      "category": "stdlib_dot",
+      "variants": [
+        "luồng chính",
+        "lấy luồng chính"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "local",
+      "category": "stdlib_dot",
+      "variants": [
+        "Biến Cục Bộ Luồng",
+        "Lớp Biến Cục Bộ Luồng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "token_hex",
+      "category": "stdlib_dot",
+      "variants": [
+        "chuỗi hex an toàn",
+        "token hex bảo mật"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "token_bytes",
+      "category": "stdlib_dot",
+      "variants": [
+        "chuỗi byte an toàn",
+        "token byte bảo mật"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "token_urlsafe",
+      "category": "stdlib_dot",
+      "variants": [
+        "chuỗi an toàn url",
+        "token an toàn cho url"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "choice",
+      "category": "stdlib_dot",
+      "variants": [
+        "chọn an toàn",
+        "chọn ngẫu nhiên bảo mật"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "randbelow",
+      "category": "stdlib_dot",
+      "variants": [
+        "số ngẫu nhiên an toàn",
+        "số nguyên ngẫu nhiên bảo mật"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "randbits",
+      "category": "stdlib_dot",
+      "variants": [
+        "bit ngẫu nhiên an toàn",
+        "số nguyên từ bit bảo mật"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "token_hex",
+      "category": "stdlib_dot",
+      "variants": [
+        "chuỗi ngẫu nhiên bảo mật",
+        "chuỗi hex ngẫu nhiên bảo mật"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "add",
+      "category": "stdlib_dot",
+      "variants": [
+        "cộng hai giá trị",
+        "phép cộng hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "sub",
+      "category": "stdlib_dot",
+      "variants": [
+        "trừ hai giá trị",
+        "phép trừ hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "mul",
+      "category": "stdlib_dot",
+      "variants": [
+        "nhân hai giá trị",
+        "phép nhân hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "truediv",
+      "category": "stdlib_dot",
+      "variants": [
+        "chia hai giá trị",
+        "phép chia thực hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "floordiv",
+      "category": "stdlib_dot",
+      "variants": [
+        "chia lấy nguyên hai giá trị",
+        "phép chia lấy nguyên hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "mod",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy dư hai giá trị",
+        "phép lấy dư hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "pow",
+      "category": "stdlib_dot",
+      "variants": [
+        "lũy thừa hai giá trị",
+        "phép lũy thừa hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "eq",
+      "category": "stdlib_dot",
+      "variants": [
+        "so sánh bằng hai giá trị",
+        "phép so sánh bằng hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "lt",
+      "category": "stdlib_dot",
+      "variants": [
+        "so sánh nhỏ hơn hai giá trị",
+        "phép so sánh nhỏ hơn hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "gt",
+      "category": "stdlib_dot",
+      "variants": [
+        "so sánh lớn hơn hai giá trị",
+        "phép so sánh lớn hơn hai toán hạng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "itemgetter",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy theo chỉ mục",
+        "bộ lấy phần tử theo chỉ mục"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "attrgetter",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy theo thuộc tính",
+        "bộ lấy thuộc tính đối tượng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "methodcaller",
+      "category": "stdlib_dot",
+      "variants": [
+        "gọi phương thức theo tên",
+        "bộ gọi phương thức theo tên"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "length_hint",
+      "category": "stdlib_dot",
+      "variants": [
+        "gợi ý độ dài",
+        "ước lượng độ dài dãy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "concat",
+      "category": "stdlib_dot",
+      "variants": [
+        "nối hai dãy",
+        "phép nối hai dãy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "contains",
+      "category": "stdlib_dot",
+      "variants": [
+        "kiểm tra chứa phần tử",
+        "phép kiểm tra phần tử thuộc dãy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ascii_lowercase",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng chữ thường ascii",
+        "chuỗi chữ thường ascii"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ascii_uppercase",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng chữ hoa ascii",
+        "chuỗi chữ hoa ascii"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ascii_letters",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng chữ cái ascii",
+        "chuỗi chữ cái ascii"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "digits",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng chữ số",
+        "chuỗi chữ số thập phân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "hexdigits",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng chữ số hex",
+        "chuỗi chữ số thập lục phân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "octdigits",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng chữ số bát phân",
+        "chuỗi chữ số bát phân"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "punctuation",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng dấu câu",
+        "chuỗi ký tự dấu câu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "whitespace",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng khoảng trắng",
+        "chuỗi ký tự khoảng trắng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "printable",
+      "category": "stdlib_dot",
+      "variants": [
+        "bảng ký tự in được",
+        "chuỗi ký tự in được"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Template",
+      "category": "stdlib_dot",
+      "variants": [
+        "Khuôn Mẫu Chuỗi",
+        "Lớp Khuôn Mẫu Chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Formatter",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Định Dạng Chuỗi",
+        "Lớp Định Dạng Chuỗi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "capwords",
+      "category": "stdlib_dot",
+      "variants": [
+        "viết hoa từng từ",
+        "viết hoa chữ đầu mỗi từ"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "run",
+      "category": "stdlib_dot",
+      "variants": [
+        "chạy lệnh hệ thống",
+        "thực thi lệnh hệ thống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "call",
+      "category": "stdlib_dot",
+      "variants": [
+        "gọi lệnh hệ thống",
+        "gọi chương trình hệ thống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "check_call",
+      "category": "stdlib_dot",
+      "variants": [
+        "gọi lệnh kiểm tra",
+        "gọi lệnh và kiểm tra mã thoát"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "check_output",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy đầu ra lệnh",
+        "lấy kết quả lệnh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Popen",
+      "category": "stdlib_dot",
+      "variants": [
+        "Mở Tiến Trình",
+        "Lớp Mở Tiến Trình"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "CompletedProcess",
+      "category": "stdlib_dot",
+      "variants": [
+        "Kết Quả Tiến Trình",
+        "Lớp Kết Quả Tiến Trình"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "PIPE",
+      "category": "stdlib_dot",
+      "variants": [
+        "Ống Dẫn Tiến Trình",
+        "Cờ Ống Dẫn Tiến Trình"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "connect",
+      "category": "stdlib_dot",
+      "variants": [
+        "kết nối cơ sở dữ liệu",
+        "mở kết nối cơ sở dữ liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Connection",
+      "category": "stdlib_dot",
+      "variants": [
+        "Lớp Kết Nối Cơ Sở Dữ Liệu",
+        "Đối Tượng Kết Nối Dữ Liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Cursor",
+      "category": "stdlib_dot",
+      "variants": [
+        "Con Trỏ Cơ Sở Dữ Liệu",
+        "Lớp Con Trỏ Cơ Sở Dữ Liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Row",
+      "category": "stdlib_dot",
+      "variants": [
+        "Hàng Dữ Liệu",
+        "Lớp Hàng Dữ Liệu"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TestCase",
+      "category": "stdlib_dot",
+      "variants": [
+        "Ca Kiểm Thử",
+        "Lớp Ca Kiểm Thử"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TestSuite",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Kiểm Thử",
+        "Lớp Bộ Kiểm Thử"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TestLoader",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Nạp Kiểm Thử",
+        "Lớp Bộ Nạp Kiểm Thử"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "TextTestRunner",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Chạy Kiểm Thử",
+        "Lớp Bộ Chạy Kiểm Thử"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "skipIf",
+      "category": "stdlib_dot",
+      "variants": [
+        "bỏ qua kiểm thử nếu",
+        "bỏ qua ca kiểm thử khi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "skipUnless",
+      "category": "stdlib_dot",
+      "variants": [
+        "bỏ qua kiểm thử trừ khi",
+        "bỏ qua ca kiểm thử nếu không"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "expectedFailure",
+      "category": "stdlib_dot",
+      "variants": [
+        "kiểm thử lỗi mong đợi",
+        "đánh dấu ca kiểm thử lỗi mong đợi"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ArgumentParser",
+      "category": "stdlib_dot",
+      "variants": [
+        "Bộ Phân Tích Tham Số",
+        "Lớp Phân Tích Tham Số Dòng Lệnh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "Namespace",
+      "category": "stdlib_dot",
+      "variants": [
+        "Không Gian Tham Số",
+        "Lớp Không Gian Tham Số"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "ArgumentError",
+      "category": "stdlib_dot",
+      "variants": [
+        "Lỗi Tham Số Dòng Lệnh",
+        "Ngoại Lệ Tham Số Dòng Lệnh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "argv",
+      "category": "stdlib_dot",
+      "variants": [
+        "tham số dòng lệnh",
+        "danh sách tham số dòng lệnh"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "path",
+      "category": "stdlib_dot",
+      "variants": [
+        "đường dẫn tìm kiếm module",
+        "danh sách đường dẫn tìm module"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "stdout",
+      "category": "stdlib_dot",
+      "variants": [
+        "luồng đầu ra chuẩn",
+        "đầu ra chuẩn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "stderr",
+      "category": "stdlib_dot",
+      "variants": [
+        "luồng lỗi chuẩn",
+        "đầu ra lỗi chuẩn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "stdin",
+      "category": "stdlib_dot",
+      "variants": [
+        "luồng nhập chuẩn",
+        "đầu vào chuẩn"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "platform",
+      "category": "stdlib_dot",
+      "variants": [
+        "nền tảng hệ thống",
+        "thông tin nền tảng hệ thống"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "executable",
+      "category": "stdlib_dot",
+      "variants": [
+        "đường dẫn trình thông dịch",
+        "đường dẫn trình chạy python"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getsizeof",
+      "category": "stdlib_dot",
+      "variants": [
+        "kích thước đối tượng",
+        "đo kích thước đối tượng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getrecursionlimit",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy giới hạn đệ quy",
+        "đọc giới hạn đệ quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "setrecursionlimit",
+      "category": "stdlib_dot",
+      "variants": [
+        "đặt giới hạn đệ quy",
+        "thiết lập giới hạn đệ quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getenv",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy biến môi trường",
+        "đọc giá trị biến môi trường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "environ",
+      "category": "stdlib_dot",
+      "variants": [
+        "biến môi trường",
+        "từ điển biến môi trường"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "listdir",
+      "category": "stdlib_dot",
+      "variants": [
+        "liệt kê thư mục",
+        "liệt kê tập tin trong thư mục"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "mkdir",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo thư mục",
+        "tạo một thư mục mới"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "makedirs",
+      "category": "stdlib_dot",
+      "variants": [
+        "tạo thư mục lồng nhau",
+        "tạo thư mục đệ quy"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "rmdir",
+      "category": "stdlib_dot",
+      "variants": [
+        "xóa thư mục",
+        "gỡ bỏ thư mục rỗng"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "rename",
+      "category": "stdlib_dot",
+      "variants": [
+        "đổi tên tập tin",
+        "đổi tên tệp hoặc thư mục"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "walk",
+      "category": "stdlib_dot",
+      "variants": [
+        "duyệt cây thư mục",
+        "duyệt đệ quy cây thư mục"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getcwd",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy thư mục hiện hành",
+        "đọc thư mục làm việc hiện tại"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "chdir",
+      "category": "stdlib_dot",
+      "variants": [
+        "đổi thư mục hiện hành",
+        "chuyển thư mục làm việc"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "system",
+      "category": "stdlib_dot",
+      "variants": [
+        "chạy lệnh của hệ điều hành",
+        "gọi lệnh shell"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "getpid",
+      "category": "stdlib_dot",
+      "variants": [
+        "lấy mã tiến trình",
+        "đọc mã tiến trình hiện tại"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "cpu_count",
+      "category": "stdlib_dot",
+      "variants": [
+        "số nhân cpu",
+        "đếm số nhân xử lý"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    },
+    {
+      "target": "urandom",
+      "category": "stdlib_dot",
+      "variants": [
+        "byte ngẫu nhiên hệ thống",
+        "byte ngẫu nhiên từ hệ điều hành"
+      ],
+      "flags": {
+        "dot_only": true,
+        "call_only": false,
+        "annotation_only": false,
+        "infix_only": false
+      },
+      "version": "5.2.0"
+    }
+  ]
+}

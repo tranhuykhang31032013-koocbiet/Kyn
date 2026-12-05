@@ -1,0 +1,137 @@
+{
+  "ham": {
+    "prefix": [
+      "ham",
+      "fn"
+    ],
+    "body": [
+      "hàm ${1:tên_hàm}(${2:tham_số}):",
+      "    ${3:trả_về ...}"
+    ],
+    "description": "Khai báo hàm (tiếng Việt)"
+  },
+  "def": {
+    "prefix": "def",
+    "body": [
+      "def ${1:func_name}(${2:params}):",
+      "    ${3:return ...}"
+    ],
+    "description": "Define function (English)"
+  },
+  "neu": {
+    "prefix": [
+      "neu",
+      "if"
+    ],
+    "body": [
+      "nếu ${1:điều_kiện}:",
+      "    ${2:bỏ_qua}"
+    ],
+    "description": "Câu lệnh điều kiện if"
+  },
+  "nk": {
+    "prefix": [
+      "nk",
+      "elif"
+    ],
+    "body": [
+      "nếu_khác ${1:điều_kiện}:",
+      "    ${2:bỏ_qua}"
+    ],
+    "description": "Nhánh điều kiện elif"
+  },
+  "kt": {
+    "prefix": [
+      "kt",
+      "else"
+    ],
+    "body": [
+      "không_thì:",
+      "    ${1:bỏ_qua}"
+    ],
+    "description": "Nhánh điều kiện else"
+  },
+  "cho": {
+    "prefix": [
+      "cho",
+      "for"
+    ],
+    "body": [
+      "cho ${1:i} trong phạm_vi(${2:n}):",
+      "    ${3:in(i)}"
+    ],
+    "description": "Vòng lặp for"
+  },
+  "tk": {
+    "prefix": [
+      "tk",
+      "while"
+    ],
+    "body": [
+      "trong_khi ${1:điều_kiện}:",
+      "    ${2:bỏ_qua}"
+    ],
+    "description": "Vòng lặp while"
+  },
+  "lop": {
+    "prefix": [
+      "lop",
+      "class"
+    ],
+    "body": [
+      "lớp ${1:TênLớp}:",
+      "    hàm __init__(self):",
+      "        ${2:bỏ_qua}"
+    ],
+    "description": "Khai báo lớp"
+  },
+  "thu": {
+    "prefix": [
+      "thu",
+      "try"
+    ],
+    "body": [
+      "thử:",
+      "    ${1:bỏ_qua}",
+      "bắt Exception như e:",
+      "    ${2:in(e)}"
+    ],
+    "description": "Khối try / except"
+  },
+  "khop": {
+    "prefix": [
+      "khop",
+      "match"
+    ],
+    "body": [
+      "khớp ${1:giá_trị}:",
+      "    trường_hợp ${2:mẫu}:",
+      "        ${3:bỏ_qua}"
+    ],
+    "description": "Cú pháp match / case"
+  },
+  "wasm": {
+    "prefix": "wasm",
+    "body": [
+      "@wasm",
+      "hàm ${1:tính}(${2:n}):",
+      "    ${3:trả_về n}"
+    ],
+    "description": "Hàm tăng tốc @wasm"
+  },
+  "pipe": {
+    "prefix": "pipe",
+    "body": [
+      "|> ${1:hàm(_)}"
+    ],
+    "description": "Toán tử pipeline |>"
+  },
+  "main": {
+    "prefix": "main",
+    "body": [
+      "nếu __name__ == \"__main__\":",
+      "    ${1:bỏ_qua}"
+    ],
+    "description": "Điểm vào chương trình"
+  }
+}

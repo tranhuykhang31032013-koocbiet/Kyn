@@ -1,0 +1,58 @@
+{
+  "name": "kyn-vscode",
+  "displayName": "Kyn Language Support",
+  "description": "Syntax highlighting, diagnostics, completion, hover, go-to-definition, and semantic tokens for Kyn (.kyn)",
+  "version": "1.0.1001",
+  "publisher": "kyn-lang",
+  "license": "MPL-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:kyn"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "kyn",
+        "aliases": [
+          "Kyn",
+          "kyn"
+        ],
+        "extensions": [
+          ".kyn",
+          ".pvn"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kyn",
+        "scopeName": "source.kyn",
+        "path": "./syntaxes/kyn.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Kyn",
+      "properties": {
+        "kyn.enginePath": {
+          "type": "string",
+          "default": "engine/cli.mjs",
+          "description": "Path to Kyn engine CLI (relative to workspace root or absolute)."
+        }
+      }
+    },
+    "snippets": [
+      {
+        "language": "kyn",
+        "path": "./snippets/kyn.code-snippets"
+      }
+    ]
+  }
+}

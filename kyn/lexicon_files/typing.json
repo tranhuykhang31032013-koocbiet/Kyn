@@ -1,0 +1,197 @@
+{
+  "_meta": {
+    "topic": "typing",
+    "version": "7.3.0",
+    "description": "Từ điển tiếng Việt đầy đủ cho module typing của Python",
+    "entry_count": 16
+  },
+  "flags_overrides": {},
+  "entries": [
+    {
+      "target": "List",
+      "category": "typing",
+      "variants": [
+        "Danh_Sách_Kiểu",
+        "LớpDanhSáchKiểu"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Dict",
+      "category": "typing",
+      "variants": [
+        "Từ_Điển_Kiểu",
+        "Kiểu_Từ_Điển"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Set",
+      "category": "typing",
+      "variants": [
+        "Tập_Hợp_Kiểu",
+        "LớpTậpHợpKiểu"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Tuple",
+      "category": "typing",
+      "variants": [
+        "Bộ_Kiểu",
+        "Kiểu_Bộ"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Optional",
+      "category": "typing",
+      "variants": [
+        "Tùy_Chọn_Kiểu",
+        "Kiểu_Tùy_Chọn"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Union",
+      "category": "typing",
+      "variants": [
+        "Hợp_Kiểu",
+        "Kiểu_Hợp"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Any",
+      "category": "typing",
+      "variants": [
+        "Bất_Kỳ_Kiểu",
+        "Kiểu_Bất_Kỳ"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Callable",
+      "category": "typing",
+      "variants": [
+        "Có_Thể_Gọi_Kiểu",
+        "Kiểu_Có_Thể_Gọi"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Iterable",
+      "category": "typing",
+      "variants": [
+        "Có_Thể_Lặp_Kiểu",
+        "Kiểu_Có_Thể_Lặp"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Iterator",
+      "category": "typing",
+      "variants": [
+        "Bộ_Lặp_Kiểu",
+        "Kiểu_Bộ_Lặp"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Generator",
+      "category": "typing",
+      "variants": [
+        "Bộ_Tạo_Kiểu",
+        "Kiểu_Bộ_Tạo"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Sequence",
+      "category": "typing",
+      "variants": [
+        "Dãy_Kiểu",
+        "Kiểu_Dãy"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "Mapping",
+      "category": "typing",
+      "variants": [
+        "Ánh_Xạ_Kiểu",
+        "Kiểu_Ánh_Xạ"
+      ],
+      "flags": {
+        "annotation_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "TypeVar",
+      "category": "typing",
+      "variants": [
+        "Biến_Kiểu",
+        "BiếnKiểu"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "Generic",
+      "category": "typing",
+      "variants": [
+        "Kiểu_Chung",
+        "LớpKiểuChung"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "Protocol",
+      "category": "typing",
+      "variants": [
+        "Giao_Thức_Kiểu",
+        "LớpGiaoThức"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    }
+  ]
+}

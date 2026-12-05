@@ -1,0 +1,169 @@
+{
+  "_meta": {
+    "topic": "algorithms",
+    "version": "7.3.0",
+    "description": "Từ điển tiếng Việt cho các thuật toán và cấu trúc dữ liệu Kyn 7.3.0",
+    "entry_count": 14
+  },
+  "flags_overrides": {},
+  "entries": [
+    {
+      "target": "ước_chung_lớn_nhất",
+      "category": "algorithms",
+      "variants": [
+        "ước_chung_lớn_nhất",
+        "ucln"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "bội_chung_nhỏ_nhất",
+      "category": "algorithms",
+      "variants": [
+        "bội_chung_nhỏ_nhất",
+        "bcnn"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "giai_thừa",
+      "category": "algorithms",
+      "variants": [
+        "tính_giai_thừa",
+        "giai_thừa_số"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "tổ_hợp",
+      "category": "algorithms",
+      "variants": [
+        "tính_tổ_hợp",
+        "tổ_hợp_chập_k"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "chỉnh_hợp",
+      "category": "algorithms",
+      "variants": [
+        "tính_chỉnh_hợp",
+        "chỉnh_hợp_chập_k"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "kiểm_tra_nguyên_tố",
+      "category": "algorithms",
+      "variants": [
+        "kiểm_tra_nguyên_tố",
+        "là_số_nguyên_tố"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "tìm_kiếm_nhị_phân",
+      "category": "algorithms",
+      "variants": [
+        "tìm_kiếm_nhị_phân",
+        "chặt_nhị_phân"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "sắp_xếp_nhanh",
+      "category": "algorithms",
+      "variants": [
+        "sắp_xếp_nhanh",
+        "thuật_toán_quicksort"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "fibonacci",
+      "category": "algorithms",
+      "variants": [
+        "dãy_fibonacci",
+        "tính_fibonacci"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "NgănXếp",
+      "category": "algorithms",
+      "variants": [
+        "NgănXếp",
+        "Ngăn_Xếp"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "HàngĐợiUT",
+      "category": "algorithms",
+      "variants": [
+        "HàngĐợiUT",
+        "HàngĐợiƯuTiên"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "ĐồThị",
+      "category": "algorithms",
+      "variants": [
+        "ĐồThị",
+        "Đồ_Thị"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "BiếnAnToàn",
+      "category": "algorithms",
+      "variants": [
+        "BiếnAnToàn",
+        "Biến_An_Toàn"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "ĐồngHồBấmGiờ",
+      "category": "algorithms",
+      "variants": [
+        "ĐồngHồBấmGiờ",
+        "Đồng_Hồ_Bấm_Giờ"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    }
+  ]
+}

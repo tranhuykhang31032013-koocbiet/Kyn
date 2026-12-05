@@ -1,0 +1,61 @@
+# -*- coding: utf-8 -*-
+# Demo Kyn v8.0.0 — "Functional Pipeline & Syntax Sugar Edition"
+# Chạy bằng: python -m kyn demo_samples/demo_functional_pipeline.kyn
+
+# 1. Backport Python 3.15 (10/2026): Lazy Import, frozendict, sentinel
+nhập lười json như j_lazy
+hằng TỶ_LỆ_THUẾ = 0.1
+cấu_hình = TừĐiểnBấtBiến({"ngôn_ngữ": "Kyn", "phiên_bản": "8.0.0"})
+CHƯA_ĐẶT = LínhCanh("CHƯA_ĐẶT")
+
+in("=== 1. Pipeline |> & Stream Song Song ===")
+kết_quả_luồng = (
+    list(1..=10)
+    |> LuồngDữLiệu
+    |> (lambda s: s.lọc(lambda x: x % 2 == 0).ánh_xạ(lambda x: x * x).thu_thập())
+)
+in("Bình phương số chẵn 1..=10:", kết_quả_luồng)
+
+in("\n=== 2. Null-Safe ?., ?[, ??, ??= ===")
+dữ_liệu_api = {"người_dùng": [{"tên": "Minh"}]}
+tên_1 = dữ_liệu_api?["người_dùng"]?[0]?["tên"] ?? "Ẩn danh"
+tên_2 = dữ_liệu_api?["người_dùng"]?[5]?["tên"] ?? "Không tồn tại"
+điểm = 0 ?? 100  # Giữ nguyên 0, không bị lỗi như `0 or 100`!
+in("Tên 1:", tên_1, "| Tên 2:", tên_2, "| Điểm:", điểm)
+
+in("\n=== 3. Go-style defer (trì_hoãn) LIFO ===")
+hàm xử_lý_tài_nguyên():
+    nhật_ký = []
+    trì_hoãn nhật_ký.append("Đóng kết nối DB")
+    trì_hoãn nhật_ký.append("Giải phóng khóa")
+    nhật_ký.append("Thực thi truy vấn")
+    trả về nhật_ký
+
+in("Thứ tự thực thi:", xử_lý_tài_nguyên())
+
+in("\n=== 4. True Tail-Call Optimization (@tối_ưu_đuôi) ===")
+@tối_ưu_đuôi
+hàm tổng_đệ_quy_sâu(n, tích_lũy=0):
+    nếu n == 0:
+        trả về tích_lũy
+    trả về tổng_đệ_quy_sâu(n - 1, tích_lũy + n)
+
+in("Tổng đệ quy sâu 5.000 tầng (không RecursionError):", tổng_đệ_quy_sâu(5000))
+
+in("\n=== 5. Rust Result/Option & Reactive Signals ===")
+@bắt_kết_quả
+hàm chia_số(a, b):
+    trả về a / b
+
+in("Chia 10/2:", chia_số(10, 2).ánh_xạ(lambda x: x * 10))
+in("Chia 10/0:", chia_số(10, 0).mở_hoặc("Lỗi chia cho 0"))
+
+giá = TínHiệu(50000)
+sl = TínHiệu(3)
+thành_tiền = TínhToán(lambda: int(giá() * sl() * (1 + TỶ_LỆ_THUẾ)))
+in("Thành tiền ban đầu:", thành_tiền())
+với gộp_cập_nhật():
+    giá.đặt(60000)
+    sl.đặt(4)
+in("Thành tiền sau batch update:", thành_tiền())
+in("JSON lazy loaded:", j_lazy.đã_nạp, "->", j_lazy.dumps(cấu_hình.thành_dict(), ensure_ascii=False))

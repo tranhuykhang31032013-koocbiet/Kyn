@@ -1,0 +1,53 @@
+{
+  "name": "kyn-engine",
+  "version": "1.0.1001",
+  "private": false,
+  "description": "Kyn — Sandboxed, polyglot programming language running natively on Node.js, Browsers, and WebAssembly (WASM) with built-in step/memory budgets, optimizer, and LSP.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "kyn": "engine/cli.mjs",
+    "ky": "engine/cli.mjs"
+  },
+  "exports": {
+    ".": "./engine/index.mjs",
+    "./lexer": "./engine/lexer.mjs",
+    "./compiler": "./engine/compiler.mjs"
+  },
+  "files": [
+    "engine/**/*.mjs",
+    "engine/lib/*.kyn",
+    "demo_samples/*.kyn",
+    "kyn.cmd"
+  ],
+  "scripts": {
+    "lint": "node --check engine/*.mjs engine/tests/*.mjs playground/*.mjs",
+    "test": "node --test engine/tests/*.test.mjs",
+    "start": "node engine/cli.mjs",
+    "bench": "node engine/cli.mjs bench"
+  },
+  "license": "MPL-2.0",
+  "author": "Khang <tranhuykhang31032013@gmail.com>",
+  "homepage": "https://github.com/tranhuykhang31032013-koocbiet/Kyn#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tranhuykhang31032013-koocbiet/Kyn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tranhuykhang31032013-koocbiet/Kyn/issues"
+  },
+  "keywords": [
+    "kyn",
+    "programming-language",
+    "wasm",
+    "webassembly",
+    "bytecode-vm",
+    "sandbox",
+    "polyglot",
+    "compiler",
+    "lsp",
+    "vietnamese"
+  ]
+}

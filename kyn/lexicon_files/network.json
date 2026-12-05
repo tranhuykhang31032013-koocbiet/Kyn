@@ -1,0 +1,198 @@
+{
+  "_meta": {
+    "topic": "network",
+    "version": "7.3.0",
+    "description": "Từ điển tiếng Việt cho các module mạng: urllib, socket",
+    "entry_count": 16
+  },
+  "flags_overrides": {},
+  "entries": [
+    {
+      "target": "socket.socket",
+      "category": "socket",
+      "variants": [
+        "TạoỔCắmMạng",
+        "ỔCắmMạng"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "socket.gethostname",
+      "category": "socket",
+      "variants": [
+        "tên_máy_chủ",
+        "lấy_tên_máy"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "socket.gethostbyname",
+      "category": "socket",
+      "variants": [
+        "địa_chỉ_ip_máy",
+        "lấy_địa_chỉ_ip"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "urllib.request.urlopen",
+      "category": "urllib.request",
+      "variants": [
+        "mở_url",
+        "tải_trang_url"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "urllib.parse.urlencode",
+      "category": "urllib.parse",
+      "variants": [
+        "mã_hóa_tham_số_url"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "urllib.parse.urlparse",
+      "category": "urllib.parse",
+      "variants": [
+        "phân_tích_url",
+        "phân_tách_url"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "urllib.parse.quote",
+      "category": "urllib.parse",
+      "variants": [
+        "mã_hóa_chuỗi_url"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "urllib.parse.unquote",
+      "category": "urllib.parse",
+      "variants": [
+        "giải_mã_chuỗi_url"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "connect",
+      "category": "socket.socket",
+      "variants": [
+        "kết_nối_mạng",
+        "thiết_lập_kết_nối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "bind",
+      "category": "socket.socket",
+      "variants": [
+        "gắn_địa_chỉ",
+        "liên_kết_địa_chỉ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "listen",
+      "category": "socket.socket",
+      "variants": [
+        "lắng_nghe_kết_nối",
+        "chờ_kết_nối_mạng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "accept",
+      "category": "socket.socket",
+      "variants": [
+        "chấp_nhận_kết_nối",
+        "chấp_thuận_kết_nối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "send",
+      "category": "socket.socket",
+      "variants": [
+        "gửi_dữ_liệu_mạng",
+        "truyền_dữ_liệu_mạng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "recv",
+      "category": "socket.socket",
+      "variants": [
+        "nhận_dữ_liệu_mạng",
+        "tiếp_nhận_dữ_liệu_mạng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "close",
+      "category": "socket.socket",
+      "variants": [
+        "đóng_kết_nối_mạng",
+        "hủy_kết_nối_mạng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "sendall",
+      "category": "socket.socket",
+      "variants": [
+        "gửi_toàn_bộ_dữ_liệu",
+        "truyền_hết_dữ_liệu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    }
+  ]
+}

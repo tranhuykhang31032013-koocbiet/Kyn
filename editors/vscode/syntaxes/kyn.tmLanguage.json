@@ -1,0 +1,77 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Kyn",
+  "scopeName": "source.kyn",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#builtins" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.number-sign.kyn",
+      "match": "#.*$"
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.kyn",
+          "begin": "(?:[fFrRbB]{0,2})(\"\"\"|''')",
+          "end": "\\1"
+        },
+        {
+          "name": "string.quoted.double.kyn",
+          "begin": "(?:[fFrRbB]{0,2})\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.kyn", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.kyn",
+          "begin": "(?:[fFrRbB]{0,2})'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.kyn", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.kyn",
+      "match": "\\b(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*(?:\\.[0-9_]+)?(?:[eE][+-]?[0-9_]+)?)\\b"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.kyn",
+          "match": "(?<![\\p{L}\\p{N}_])(?:if|elif|else|for|while|break|continue|pass|return|try|except|finally|raise|with|as|import|from|yield|await|match|case|defer|nếu|nếu_khác|không_thì|cho|trong|trong_khi|dừng|tiếp_tục|bỏ_qua|trả_về|trả về|thử|bắt|cuối_cùng|ném|với|như|nhập|từ|sinh|đợi|khớp|trường_hợp|trì_hoãn)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "storage.type.kyn",
+          "match": "(?<![\\p{L}\\p{N}_])(?:def|class|lambda|async|const|global|nonlocal|del|hàm|lớp|hằng|bất_đồng_bộ|toàn_cục|phi_cục_bộ|xóa)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "keyword.operator.logical.kyn",
+          "match": "(?<![\\p{L}\\p{N}_])(?:and|or|not|is|in|và|hoặc|không|là)(?![\\p{L}\\p{N}_])"
+        }
+      ]
+    },
+    "constants": {
+      "name": "constant.language.kyn",
+      "match": "(?<![\\p{L}\\p{N}_])(?:True|False|None|true|false|null|Đúng|Sai|Không)(?![\\p{L}\\p{N}_])"
+    },
+    "builtins": {
+      "name": "support.function.builtin.kyn",
+      "match": "(?<![\\p{L}\\p{N}_])(?:print|in|in_ra|len|độ_dài|range|phạm_vi|int|số_nguyên|float|số_thực|str|chuỗi|list|danh_sách|dict|từ_điển|set|tập_hợp|tuple|bộ|sum|tổng|min|max|sorted|sắp_xếp|map|ánh_xạ|filter|lọc|zip|ghép|enumerate|liệt_kê|any|all|type|kiểu|isinstance|là_đối_tượng)(?![\\p{L}\\p{N}_])"
+    },
+    "operators": {
+      "name": "keyword.operator.kyn",
+      "match": "\\|>|\\.\\.=|\\.\\.|\\?\\?|\\?\\.|:=|->|==|!=|<=|>=|//|\\*\\*|[+\\-*/%@&|^~<>!=]"
+    }
+  }
+}

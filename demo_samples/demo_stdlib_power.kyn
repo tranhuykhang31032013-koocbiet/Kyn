@@ -1,0 +1,52 @@
+import functools
+import statistics
+import collections
+import re
+import random
+
+print("=== Kyn Standard Library Power Demo ===")
+
+print("\n[1] functools: reduce & partial")
+numbers = [1, 2, 3, 4, 5]
+product = functools.reduce(lambda a, b: a * b, numbers)
+print("Numbers:", numbers)
+print("Product via reduce:", product)
+
+def multiply(a, b):
+    return a * b
+
+double = functools.partial(multiply, 2)
+triple = functools.partial(multiply, 3)
+print("double(7):", double(7))
+print("triple(7):", triple(7))
+
+print("\n[2] statistics: mean, median, stdev")
+scores = [78, 85, 92, 88, 95, 82, 90]
+print("Scores:", scores)
+print("Mean:", statistics.mean(scores))
+print("Median:", statistics.median(scores))
+print("Stdev:", statistics.stdev(scores))
+
+print("\n[3] collections: Counter")
+tags = ["kyn", "vm", "kyn", "wasm", "stdlib", "kyn", "vm"]
+tag_counts = collections.Counter(tags)
+print("Tags:", tags)
+print("Counter:", tag_counts)
+print("Count of 'kyn':", tag_counts["kyn"])
+print("Count of 'vm':", tag_counts["vm"])
+
+print("\n[4] re: findall & sub")
+log_line = "User 42 processed 18 tasks in 305 ms"
+extracted = re.findall(r"\d+", log_line)
+masked = re.sub(r"\d+", "#", log_line)
+print("Original:", log_line)
+print("Numbers found:", extracted)
+print("Masked:", masked)
+
+print("\n[5] random: seed, randint, choice")
+random.seed(2025)
+dice_rolls = [random.randint(1, 6) for _ in range(5)]
+palette = ["amber", "cobalt", "emerald", "crimson"]
+picked_color = random.choice(palette)
+print("Seeded dice rolls (1-6):", dice_rolls)
+print("Picked color:", picked_color)

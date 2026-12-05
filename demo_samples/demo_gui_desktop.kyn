@@ -1,0 +1,19 @@
+# -*- coding: utf-8 -*-
+# Demo 1: Giao diện Cửa sổ Desktop Tiếng Việt (GUI Toolkit)
+
+app = ỨngDụngCửaSổ("Phần Mềm Quản Lý Kyn", kích_thước="450x350")
+nhãn_chào = Nhãn(app, "Chào mừng bạn đến với Kyn Desktop v7.3.0!", cỡ_chữ=12)
+
+nhãn_nhập = Nhãn(app, "Nhập họ và tên của bạn:")
+ô_tên = ÔNhập(app, độ_rộng=30)
+
+hàm khi_xác_nhận():
+    tên = ô_tên.lấy_văn_bản()
+    nếu không phải tên:
+        HộpThoại.cảnh_báo("Cảnh báo", "Vui lòng nhập tên của bạn!")
+        trả_về
+    HộpThoại.thông_báo("Xin chào", f"Rất vui được gặp bạn, {tên}!\nKyn hỗ trợ lập trình Desktop 100% tiếng Việt.")
+
+nút_bấm = NútBấm(app, "Xác Nhận", hành_động=khi_xác_nhận, màu_nền="#38bdf8")
+
+in_ra("Ứng dụng GUI đã sẵn sàng. Gọi app.chạy() để mở giao diện.")

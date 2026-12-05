@@ -1,0 +1,34 @@
+name: "✨ Feature Request / Đề xuất tính năng"
+description: "Suggest an idea or improvement for Kyn / Đề xuất tính năng mới cho Kyn"
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Target Component / Thành phần mục tiêu"
+      options:
+        - "Node.js Engine (engine/)"
+        - "Python Bridge (kyn/)"
+        - "Lexicon & Transpiler"
+        - "kyn.ml"
+        - "Browser Playground & Docs"
+        - "LSP / Tooling"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem or Motivation / Vấn đề hoặc động lực"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Proposed Solution / Giải pháp đề xuất"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives Considered / Phương án thay thế (nếu có)"

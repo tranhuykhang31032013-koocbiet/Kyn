@@ -1,0 +1,5 @@
+# vòng lặp benchmark: tích lũy 900_000 lần (vừa ngân sách 10M bước mặc định)
+tổng = 0
+cho i trong range(900000):
+    tổng += i
+in(tổng)

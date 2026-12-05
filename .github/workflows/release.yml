@@ -1,0 +1,197 @@
+name: Kyn Release Binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows (x64 EXE + Installer)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[numpy]" pyinstaller
+
+      - name: Build kyn.exe (PyInstaller)
+        shell: pwsh
+        run: |
+          pyinstaller --onefile --name kyn `
+            --add-data "kyn/lexicon_files;kyn/lexicon_files" `
+            --add-data "kyn/lexicon_data.json;kyn" `
+            --hidden-import kyn.ml `
+            --hidden-import numpy `
+            scripts/pyinstaller_entry.py
+
+      - name: Build kyn-engine.exe (Node 20 SEA)
+        shell: pwsh
+        run: |
+          npx --yes esbuild scripts/sea_entry.mjs --bundle --platform=node --format=cjs --outfile=dist/kyn-engine.cjs
+          '{"main":"dist/kyn-engine.cjs","output":"dist/sea-prep.blob","disableExperimentalSEAWarning":true}' | Out-File -Encoding ascii dist/sea-config.json
+          node --experimental-sea-config dist/sea-config.json
+          Copy-Item (Get-Command node).Source dist/kyn-engine.exe
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" -ErrorAction SilentlyContinue | Select-Object -Last 1 -ExpandProperty FullName
+          if ($signtool) { & $signtool remove /s dist/kyn-engine.exe }
+          npx --yes postject dist/kyn-engine.exe NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+          Remove-Item dist/kyn-engine.cjs, dist/sea-prep.blob, dist/sea-config.json
+
+      - name: Package Portable ZIP & Inno Setup Installer
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/kyn.exe, dist/kyn-engine.exe, README.md, LICENSE -DestinationPath dist/kyn-windows-x64.zip -Force
+          $ver = ("${{ github.event.inputs.tag_name || github.ref_name }}" -replace '^v','')
+          iscc /DMyAppVersion="$ver" scripts/packaging/windows/kyn.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-dist
+          path: |
+            dist/kyn-windows-x64.zip
+            dist/installer/Kyn-Setup-windows-x64.exe
+
+  build-linux:
+    name: Build Linux (x64 Binary + .deb)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[numpy]" pyinstaller
+
+      - name: Build kyn (PyInstaller)
+        run: |
+          pyinstaller --onefile --name kyn \
+            --add-data "kyn/lexicon_files:kyn/lexicon_files" \
+            --add-data "kyn/lexicon_data.json:kyn" \
+            --hidden-import kyn.ml \
+            --hidden-import numpy \
+            scripts/pyinstaller_entry.py
+
+      - name: Build kyn-engine (Node 20 SEA)
+        run: |
+          npx --yes esbuild scripts/sea_entry.mjs --bundle --platform=node --format=cjs --outfile=dist/kyn-engine.cjs
+          printf '{"main":"dist/kyn-engine.cjs","output":"dist/sea-prep.blob","disableExperimentalSEAWarning":true}\n' > dist/sea-config.json
+          node --experimental-sea-config dist/sea-config.json
+          cp "$(command -v node)" dist/kyn-engine
+          npx --yes postject dist/kyn-engine NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+          chmod +x dist/kyn-engine
+          rm -f dist/kyn-engine.cjs dist/sea-prep.blob dist/sea-config.json
+
+      - name: Package .tar.gz and .deb
+        run: |
+          tar -czf dist/kyn-linux-x64.tar.gz -C dist kyn kyn-engine
+          VER="${{ github.event.inputs.tag_name || github.ref_name }}"
+          VER="${VER#v}"
+          DEB_VER="$(echo "$VER" | sed 's/-/~/g')"
+          mkdir -p pkg/DEBIAN pkg/usr/local/bin
+          cp dist/kyn dist/kyn-engine pkg/usr/local/bin/
+          chmod 755 pkg/usr/local/bin/kyn pkg/usr/local/bin/kyn-engine
+          printf "Package: kyn\nVersion: %s\nSection: devel\nPriority: optional\nArchitecture: amd64\nMaintainer: Khang <tranhuykhang31032013@gmail.com>\nDescription: Kyn Vietnamese Programming Language CLI, ML Framework and Standalone VM\n" "$DEB_VER" > pkg/DEBIAN/control
+          dpkg-deb --build pkg dist/kyn_amd64.deb
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-dist
+          path: |
+            dist/kyn-linux-x64.tar.gz
+            dist/kyn_amd64.deb
+
+  build-macos:
+    name: Build macOS (arm64)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[numpy]" pyinstaller
+
+      - name: Build kyn (PyInstaller)
+        run: |
+          pyinstaller --onefile --name kyn \
+            --add-data "kyn/lexicon_files:kyn/lexicon_files" \
+            --add-data "kyn/lexicon_data.json:kyn" \
+            --hidden-import kyn.ml \
+            --hidden-import numpy \
+            scripts/pyinstaller_entry.py
+
+      - name: Build kyn-engine (Node 20 SEA)
+        run: |
+          npx --yes esbuild scripts/sea_entry.mjs --bundle --platform=node --format=cjs --outfile=dist/kyn-engine.cjs
+          printf '{"main":"dist/kyn-engine.cjs","output":"dist/sea-prep.blob","disableExperimentalSEAWarning":true}\n' > dist/sea-config.json
+          node --experimental-sea-config dist/sea-config.json
+          cp "$(command -v node)" dist/kyn-engine
+          codesign --remove-signature dist/kyn-engine
+          npx --yes postject dist/kyn-engine NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 --macho-segment-name NODE_SEA
+          codesign --sign - dist/kyn-engine
+          chmod +x dist/kyn-engine
+          rm -f dist/kyn-engine.cjs dist/sea-prep.blob dist/sea-config.json
+
+      - name: Package macOS .tar.gz
+        run: tar -czf dist/kyn-macos-arm64.tar.gz -C dist kyn kyn-engine
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dist
+          path: dist/kyn-macos-arm64.tar.gz
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-linux, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          find release-assets -mindepth 2 -type f -exec mv -t release-assets/ {} +
+          find release-assets -mindepth 1 -type d -empty -delete
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          ls -lh
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
+          name: Kyn ${{ github.event.inputs.tag_name || github.ref_name }}
+          prerelease: false
+          generate_release_notes: true
+          files: release-assets/*

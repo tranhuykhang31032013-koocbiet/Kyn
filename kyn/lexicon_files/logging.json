@@ -1,0 +1,187 @@
+{
+  "_meta": {
+    "topic": "logging",
+    "version": "7.3.0",
+    "description": "Từ điển tiếng Việt đầy đủ cho module logging của Python",
+    "entry_count": 16
+  },
+  "flags_overrides": {},
+  "entries": [
+    {
+      "target": "logging.debug",
+      "category": "logging",
+      "variants": [
+        "ghi_nhật_ký_gỡ_lỗi",
+        "nhật_ký_gỡ_lỗi"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.info",
+      "category": "logging",
+      "variants": [
+        "ghi_nhật_ký_thông_tin",
+        "nhật_ký_thông_tin"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.warning",
+      "category": "logging",
+      "variants": [
+        "ghi_nhật_ký_cảnh_báo",
+        "cảnh_báo_nhật_ký"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.error",
+      "category": "logging",
+      "variants": [
+        "ghi_nhật_ký_lỗi",
+        "ghi_lỗi_nhật_ký"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.critical",
+      "category": "logging",
+      "variants": [
+        "ghi_nhật_ký_nghiêm_trọng",
+        "ghi_lỗi_nghiêm_trọng"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.getLogger",
+      "category": "logging",
+      "variants": [
+        "lấy_nhật_ký",
+        "lấy_logger"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.basicConfig",
+      "category": "logging",
+      "variants": [
+        "cấu_hình_nhật_ký",
+        "cấu_hình_logging"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.FileHandler",
+      "category": "logging",
+      "variants": [
+        "Ghi_Nhật_Ký_Tệp",
+        "BộXửLýNhậtKýTệp"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.StreamHandler",
+      "category": "logging",
+      "variants": [
+        "Ghi_Nhật_Ký_Luồng",
+        "BộXửLýNhậtKýLuồng"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.Formatter",
+      "category": "logging",
+      "variants": [
+        "Định_Dạng_Nhật_Ký",
+        "BộĐịnhDạngNhậtKý"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.DEBUG",
+      "category": "logging",
+      "variants": [
+        "MỨC_GỠ_LỖI",
+        "CẤP_ĐỘ_DEBUG"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.INFO",
+      "category": "logging",
+      "variants": [
+        "MỨC_THÔNG_TIN",
+        "CẤP_ĐỘ_INFO"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.WARNING",
+      "category": "logging",
+      "variants": [
+        "MỨC_CẢNH_BÁO",
+        "CẤP_ĐỘ_CẢNH_BÁO"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.ERROR",
+      "category": "logging",
+      "variants": [
+        "MỨC_LỖI",
+        "CẤP_ĐỘ_LỖI"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.CRITICAL",
+      "category": "logging",
+      "variants": [
+        "MỨC_NGHIÊM_TRỌNG",
+        "CẤP_ĐỘ_NGHIÊM_TRỌNG"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "logging.disable",
+      "category": "logging",
+      "variants": [
+        "tắt_nhật_ký",
+        "vô_hiệu_hóa_log"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    }
+  ]
+}

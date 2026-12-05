@@ -1,0 +1,147 @@
+{
+  "_meta": {
+    "topic": "threading",
+    "version": "7.3.0",
+    "description": "Từ điển tiếng Việt cho module threading — lập trình đa luồng",
+    "entry_count": 12
+  },
+  "flags_overrides": {},
+  "entries": [
+    {
+      "target": "Thread",
+      "category": "threading",
+      "variants": [
+        "Luồng",
+        "LuồngChạy",
+        "TiếnTrìnhLuồng"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "Lock",
+      "category": "threading",
+      "variants": [
+        "KhóaLuồng",
+        "Khóa_Luồng",
+        "KhóaĐộcQuyền"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "RLock",
+      "category": "threading",
+      "variants": [
+        "KhóaTáiNhập",
+        "Khóa_Tái_Nhập"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "Event",
+      "category": "threading",
+      "variants": [
+        "SựKiệnLuồng",
+        "Sự_Kiện_Luồng"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "Semaphore",
+      "category": "threading",
+      "variants": [
+        "BộĐếmTínHiệu",
+        "Bộ_Đếm_Tín_Hiệu"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "start",
+      "category": "threading.Thread",
+      "variants": [
+        "bắt_đầu_luồng",
+        "khởi_chạy_luồng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "join",
+      "category": "threading.Thread",
+      "variants": [
+        "chờ_kết_thúc",
+        "đợi_luồng_xong"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "is_alive",
+      "category": "threading.Thread",
+      "variants": [
+        "luồng_còn_chạy",
+        "kiểm_tra_luồng_sống"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "acquire",
+      "category": "threading.Lock",
+      "variants": [
+        "chiếm_khóa",
+        "lấy_khóa_luồng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "release",
+      "category": "threading.Lock",
+      "variants": [
+        "nhả_khóa",
+        "giải_phóng_khóa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "current_thread",
+      "category": "threading",
+      "variants": [
+        "luồng_hiện_tại",
+        "lấy_luồng_hiện_tại"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "active_count",
+      "category": "threading",
+      "variants": [
+        "số_luồng_đang_chạy",
+        "đếm_luồng_hoạt_động"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    }
+  ]
+}

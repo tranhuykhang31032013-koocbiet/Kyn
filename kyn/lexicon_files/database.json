@@ -1,0 +1,229 @@
+{
+  "_meta": {
+    "topic": "database",
+    "version": "7.3.0",
+    "description": "Từ điển tiếng Việt đầy đủ cho module sqlite3 của Python",
+    "entry_count": 19
+  },
+  "flags_overrides": {},
+  "entries": [
+    {
+      "target": "sqlite3.connect",
+      "category": "sqlite3",
+      "variants": [
+        "kết_nối_cơ_sở_dữ_liệu",
+        "kết_nối_csdl",
+        "mở_csdl"
+      ],
+      "flags": {
+        "call_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "sqlite3.Connection",
+      "category": "sqlite3",
+      "variants": [
+        "ĐốiTượngKếtNốiCSDL",
+        "LớpKếtNốiCSDL"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "sqlite3.Cursor",
+      "category": "sqlite3",
+      "variants": [
+        "Con_Trỏ_CSDL",
+        "ConTrỏCSDL"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "sqlite3.Row",
+      "category": "sqlite3",
+      "variants": [
+        "Dòng_Dữ_Liệu",
+        "HàngDữLiệu"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "cursor",
+      "category": "sqlite3.Connection",
+      "variants": [
+        "tạo_con_trỏ",
+        "lấy_con_trỏ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "commit",
+      "category": "sqlite3.Connection",
+      "variants": [
+        "lưu_thay_đổi",
+        "chấp_nhận_thay_đổi"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "rollback",
+      "category": "sqlite3.Connection",
+      "variants": [
+        "hủy_thay_đổi",
+        "quay_lui_thay_đổi"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "close",
+      "category": "sqlite3.Connection",
+      "variants": [
+        "đóng_csdl",
+        "đóng_kết_nối_csdl"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "execute",
+      "category": "sqlite3.Cursor",
+      "variants": [
+        "thực_thi_sql",
+        "chạy_lệnh_sql"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "executemany",
+      "category": "sqlite3.Cursor",
+      "variants": [
+        "thực_thi_nhiều_sql",
+        "chạy_sql_nhiều_lần"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "executescript",
+      "category": "sqlite3.Cursor",
+      "variants": [
+        "thực_thi_kịch_bản_sql",
+        "chạy_script_sql"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "fetchone",
+      "category": "sqlite3.Cursor",
+      "variants": [
+        "lấy_hàng_đầu_tiên",
+        "lấy_bản_ghi_kế_tiếp",
+        "lấy_dòng_csdl"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "fetchall",
+      "category": "sqlite3.Cursor",
+      "variants": [
+        "lấy_tất_cả_dòng",
+        "lấy_toàn_bộ_kết_quả"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "fetchmany",
+      "category": "sqlite3.Cursor",
+      "variants": [
+        "lấy_nhiều_dòng",
+        "lấy_một_phần_kết_quả"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "rowcount",
+      "category": "sqlite3.Cursor",
+      "variants": [
+        "số_dòng_bị_ảnh_hưởng",
+        "đếm_dòng_thay_đổi"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "lastrowid",
+      "category": "sqlite3.Cursor",
+      "variants": [
+        "id_dòng_cuối",
+        "id_mới_nhất"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "7.3.0"
+    },
+    {
+      "target": "sqlite3.OperationalError",
+      "category": "sqlite3",
+      "variants": [
+        "LỗiThaoTácCSDL",
+        "LỗiVậnHànhCSDL"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "sqlite3.IntegrityError",
+      "category": "sqlite3",
+      "variants": [
+        "LỗiToànVẹnCSDL",
+        "LỗiRàngBuộcCSDL"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    },
+    {
+      "target": "sqlite3.DatabaseError",
+      "category": "sqlite3",
+      "variants": [
+        "LỗiCSDL",
+        "LỗiCơSởDữLiệu"
+      ],
+      "flags": {},
+      "version": "7.3.0"
+    }
+  ]
+}

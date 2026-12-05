@@ -1,0 +1,27 @@
+import math
+
+
+def compute_numeric(limit: int) -> float:
+    buf = [0] * 5
+    idx = 0
+    total = 0
+
+    for i in range(10, 0, -2):
+        val = i - 5
+        mag = abs(val)
+        clamped = min(max(mag, 1), 4)
+        flag = (i > 2 and clamped >= 1) or i == 2
+        adjusted = clamped * 2 if flag else 0
+        if idx < 5:
+            buf[idx] = adjusted
+            idx += 1
+        total += adjusted
+
+    buf_sum = buf[0] + buf[1] + buf[2] + buf[3] + buf[4]
+    base = min(total, limit) if limit > 0 else max(total, 0)
+    return math.sqrt(base + buf_sum + 1)
+
+
+res = compute_numeric(100)
+print("wasm_numeric_result:")
+print(res)

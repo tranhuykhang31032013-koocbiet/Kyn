@@ -1,0 +1,5977 @@
+{
+  "_meta": {
+    "topic": "grammar",
+    "version": "5.3.0",
+    "description": "Cú pháp tiếng Việt tự nhiên, hàm dựng sẵn, dunder và phương thức thư viện chuẩn phủ sâu cho Kyn",
+    "entry_count": 451,
+    "soft_keywords": [
+      "cho",
+      "chẳng",
+      "dùng",
+      "dừng lại",
+      "hay",
+      "khai báo",
+      "không có",
+      "mỗi",
+      "ngắt",
+      "như",
+      "sử dụng",
+      "thoát",
+      "thuộc",
+      "thuộc về",
+      "thành",
+      "thì",
+      "tiếp tục",
+      "trống",
+      "từng",
+      "với",
+      "định nghĩa"
+    ],
+    "block_starters": [
+      "case",
+      "class",
+      "def",
+      "elif",
+      "else",
+      "except",
+      "finally",
+      "for",
+      "if",
+      "match",
+      "try",
+      "while",
+      "with"
+    ],
+    "generated_by": "scripts/generate_grammar_lexicon.py"
+  },
+  "flags_overrides": {
+    "tên": {
+      "call_only": true
+    },
+    "cha": {
+      "call_only": true
+    },
+    "thực": {
+      "call_only": true
+    },
+    "ảo": {
+      "call_only": true
+    },
+    "các phần": {
+      "call_only": true
+    },
+    "đuôi tệp": {
+      "call_only": true
+    },
+    "phần tên": {
+      "call_only": true
+    },
+    "phần mở rộng": {
+      "call_only": true
+    }
+  },
+  "entries": [
+    {
+      "target": "if",
+      "category": "grammar_keywords",
+      "variants": [
+        "nếu mà",
+        "nếu_mà",
+        "nếu như là",
+        "nếu_như_là",
+        "trong trường hợp mà",
+        "trong_trường_hợp_mà",
+        "khi điều kiện",
+        "khi_điều_kiện"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "elif",
+      "category": "grammar_keywords",
+      "variants": [
+        "còn nếu không",
+        "còn_nếu_không",
+        "nếu trái lại",
+        "nếu_trái_lại",
+        "trái lại nếu",
+        "trái_lại_nếu",
+        "hoặc giả nếu",
+        "hoặc_giả_nếu",
+        "nếu ngược lại",
+        "nếu_ngược_lại",
+        "còn nếu mà",
+        "còn_nếu_mà",
+        "nếu_không_thì_nếu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "else",
+      "category": "grammar_keywords",
+      "variants": [
+        "không thì",
+        "không_thì",
+        "còn không thì",
+        "còn_không_thì",
+        "còn không",
+        "còn_không",
+        "còn lại",
+        "còn_lại",
+        "ngược lại thì",
+        "ngược_lại_thì",
+        "trái lại",
+        "trái_lại",
+        "nếu_không_thì",
+        "những trường hợp còn lại",
+        "những_trường_hợp_còn_lại",
+        "mọi trường hợp khác",
+        "mọi_trường_hợp_khác"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "for",
+      "category": "grammar_keywords",
+      "variants": [
+        "cho",
+        "mỗi",
+        "từng",
+        "cho mỗi",
+        "cho_mỗi",
+        "cho từng",
+        "cho_từng",
+        "lặp cho",
+        "lặp_cho",
+        "duyệt cho",
+        "duyệt_cho",
+        "với từng cái",
+        "với_từng_cái",
+        "lặp lại với",
+        "lặp_lại_với",
+        "đi qua từng",
+        "đi_qua_từng",
+        "quét qua từng",
+        "quét_qua_từng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "while",
+      "category": "grammar_keywords",
+      "variants": [
+        "chừng nào mà",
+        "chừng_nào_mà",
+        "bao lâu còn",
+        "bao_lâu_còn",
+        "trong lúc",
+        "trong_lúc",
+        "lúc mà",
+        "lúc_mà",
+        "miễn là",
+        "miễn_là"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "break",
+      "category": "grammar_keywords",
+      "variants": [
+        "dừng lại",
+        "dừng_lại",
+        "thoát",
+        "ngắt",
+        "dừng_vòng_lặp",
+        "thoát_vòng_lặp",
+        "ngắt_vòng_lặp",
+        "kết_thúc_vòng_lặp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "continue",
+      "category": "grammar_keywords",
+      "variants": [
+        "tiếp tục",
+        "tiếp_tục",
+        "đi tiếp",
+        "đi_tiếp",
+        "làm tiếp",
+        "làm_tiếp",
+        "sang vòng sau",
+        "sang_vòng_sau",
+        "nhảy sang vòng sau",
+        "nhảy_sang_vòng_sau",
+        "bỏ_qua_lượt_này",
+        "bỏ_qua_bước_này"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "pass",
+      "category": "grammar_keywords",
+      "variants": [
+        "không_làm_gì",
+        "để trống",
+        "để_trống",
+        "chỗ trống",
+        "chỗ_trống",
+        "giữ chỗ tạm",
+        "giữ_chỗ_tạm",
+        "làm rỗng thân",
+        "làm_rỗng_thân"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "return",
+      "category": "grammar_keywords",
+      "variants": [
+        "trả",
+        "trả lại",
+        "trả_lại",
+        "trả kết quả",
+        "trả_kết_quả",
+        "cho về",
+        "cho_về",
+        "đưa về",
+        "đưa_về"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "yield",
+      "category": "grammar_keywords",
+      "variants": [
+        "sinh ra",
+        "sinh_ra",
+        "nhường",
+        "phát ra",
+        "phát_ra",
+        "trả từng",
+        "trả_từng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "def",
+      "category": "grammar_keywords",
+      "variants": [
+        "định nghĩa",
+        "định_nghĩa",
+        "khai báo",
+        "khai_báo",
+        "viết hàm",
+        "viết_hàm",
+        "tạo phương thức",
+        "tạo_phương_thức"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "class",
+      "category": "grammar_keywords",
+      "variants": [
+        "định_nghĩa_lớp",
+        "khai_báo_lớp",
+        "tạo kiểu",
+        "tạo_kiểu",
+        "định nghĩa kiểu",
+        "định_nghĩa_kiểu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "import",
+      "category": "grammar_keywords",
+      "variants": [
+        "nạp_thư_viện",
+        "nhập_module",
+        "dùng_thư_viện",
+        "gọi thư viện",
+        "gọi_thư_viện"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "from",
+      "category": "grammar_keywords",
+      "variants": [
+        "từ trong",
+        "từ_trong",
+        "xuất phát từ",
+        "xuất_phát_từ",
+        "lấy từ",
+        "lấy_từ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "as",
+      "category": "grammar_keywords",
+      "variants": [
+        "như",
+        "thành",
+        "đặt là",
+        "đặt_là",
+        "gọi là",
+        "gọi_là",
+        "với bí danh",
+        "với_bí_danh"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "with",
+      "category": "grammar_keywords",
+      "variants": [
+        "với",
+        "sử dụng",
+        "sử_dụng",
+        "mở ngữ cảnh",
+        "mở_ngữ_cảnh",
+        "bằng cách dùng",
+        "bằng_cách_dùng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "try",
+      "category": "grammar_keywords",
+      "variants": [
+        "thử xem",
+        "thử_xem",
+        "cố gắng",
+        "cố_gắng",
+        "chạy thử",
+        "chạy_thử",
+        "thử_làm"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "except",
+      "category": "grammar_keywords",
+      "variants": [
+        "ngoại trừ",
+        "ngoại_trừ",
+        "khi lỗi",
+        "khi_lỗi",
+        "nếu lỗi",
+        "nếu_lỗi",
+        "lúc lỗi",
+        "lúc_lỗi",
+        "bắt được lỗi",
+        "bắt_được_lỗi"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "finally",
+      "category": "grammar_keywords",
+      "variants": [
+        "sau cùng",
+        "sau_cùng",
+        "dù sao",
+        "dù_sao",
+        "bất kể",
+        "bất_kể",
+        "luôn luôn",
+        "luôn_luôn",
+        "dù có lỗi",
+        "dù_có_lỗi"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "raise",
+      "category": "grammar_keywords",
+      "variants": [
+        "ném",
+        "nâng",
+        "nâng lỗi",
+        "nâng_lỗi",
+        "phát lỗi",
+        "phát_lỗi",
+        "gây lỗi",
+        "gây_lỗi",
+        "tạo lỗi",
+        "tạo_lỗi",
+        "làm phát sinh lỗi",
+        "làm_phát_sinh_lỗi"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "assert",
+      "category": "grammar_keywords",
+      "variants": [
+        "kiểm tra rằng",
+        "kiểm_tra_rằng",
+        "chắc chắn rằng",
+        "chắc_chắn_rằng",
+        "bắt buộc rằng",
+        "bắt_buộc_rằng",
+        "xác nhận rằng",
+        "xác_nhận_rằng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "global",
+      "category": "grammar_keywords",
+      "variants": [
+        "biến toàn cầu",
+        "biến_toàn_cầu",
+        "khai báo toàn cục",
+        "khai_báo_toàn_cục",
+        "dùng biến toàn cục",
+        "dùng_biến_toàn_cục"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "nonlocal",
+      "category": "grammar_keywords",
+      "variants": [
+        "biến ngoài",
+        "biến_ngoài",
+        "không cục bộ",
+        "không_cục_bộ",
+        "khai báo biến bao ngoài",
+        "khai_báo_biến_bao_ngoài"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "lambda",
+      "category": "grammar_keywords",
+      "variants": [
+        "hàm vô danh",
+        "hàm_vô_danh",
+        "hàm nhanh",
+        "hàm_nhanh",
+        "biểu thức lambda",
+        "biểu_thức_lambda",
+        "hàm một dòng",
+        "hàm_một_dòng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "async",
+      "category": "grammar_keywords",
+      "variants": [
+        "dị bộ",
+        "dị_bộ",
+        "chạy nền",
+        "chạy_nền",
+        "bất đồng bộ hóa",
+        "bất_đồng_bộ_hóa"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "await",
+      "category": "grammar_keywords",
+      "variants": [
+        "chờ đợi",
+        "chờ_đợi",
+        "đợi",
+        "chờ xong",
+        "chờ_xong",
+        "đợi kết quả",
+        "đợi_kết_quả"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "match",
+      "category": "grammar_keywords",
+      "variants": [
+        "khớp",
+        "so khớp",
+        "so_khớp",
+        "xét mẫu",
+        "xét_mẫu",
+        "đối sánh mẫu",
+        "đối_sánh_mẫu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "case",
+      "category": "grammar_keywords",
+      "variants": [
+        "mẫu",
+        "khớp với",
+        "khớp_với",
+        "nếu khớp",
+        "nếu_khớp",
+        "trường hợp khớp",
+        "trường_hợp_khớp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "del",
+      "category": "grammar_keywords",
+      "variants": [
+        "hủy",
+        "xóa hẳn",
+        "xóa_hẳn",
+        "loại khỏi bộ nhớ",
+        "loại_khỏi_bộ_nhớ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "not",
+      "category": "grammar_keywords",
+      "variants": [
+        "chẳng",
+        "không hề",
+        "không_hề",
+        "không đúng là",
+        "không_đúng_là"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "and",
+      "category": "grammar_keywords",
+      "variants": [
+        "và cả",
+        "và_cả",
+        "cùng_với",
+        "đồng thời với",
+        "đồng_thời_với"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "or",
+      "category": "grammar_keywords",
+      "variants": [
+        "hay",
+        "hoặc giả",
+        "hoặc_giả",
+        "hay_là",
+        "hoặc ngược lại",
+        "hoặc_ngược_lại"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "in",
+      "category": "grammar_keywords",
+      "variants": [
+        "thuộc",
+        "thuộc về",
+        "thuộc_về",
+        "ở trong",
+        "ở_trong",
+        "nằm ở trong",
+        "nằm_ở_trong",
+        "có trong",
+        "có_trong"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "not in",
+      "category": "grammar_keywords",
+      "variants": [
+        "chẳng thuộc",
+        "chẳng_thuộc",
+        "không ở trong",
+        "không_ở_trong",
+        "không chứa trong",
+        "không_chứa_trong",
+        "không thuộc về",
+        "không_thuộc_về"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "is",
+      "category": "grammar_keywords",
+      "variants": [
+        "đúng là",
+        "đúng_là",
+        "chính xác là",
+        "chính_xác_là",
+        "là đúng đối tượng",
+        "là_đúng_đối_tượng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "is not",
+      "category": "grammar_keywords",
+      "variants": [
+        "chẳng phải là",
+        "chẳng_phải_là",
+        "khác đối tượng với",
+        "khác_đối_tượng_với"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "True",
+      "category": "grammar_keywords",
+      "variants": [
+        "đúng vậy",
+        "đúng_vậy",
+        "đúng thật",
+        "đúng_thật",
+        "có",
+        "đồng ý",
+        "đồng_ý",
+        "chuẩn luôn",
+        "chuẩn_luôn"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "False",
+      "category": "grammar_keywords",
+      "variants": [
+        "sai vậy",
+        "sai_vậy",
+        "sai thật",
+        "sai_thật",
+        "không đúng",
+        "không_đúng",
+        "không đồng ý",
+        "không_đồng_ý"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "None",
+      "category": "grammar_keywords",
+      "variants": [
+        "trống",
+        "không có",
+        "không_có",
+        "chưa có",
+        "chưa_có",
+        "không tồn tại",
+        "không_tồn_tại",
+        "rỗng không",
+        "rỗng_không"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": ":",
+      "category": "grammar_keywords",
+      "variants": [
+        "thì",
+        "thì rằng",
+        "thì_rằng",
+        "thì là",
+        "thì_là"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "print",
+      "category": "builtins",
+      "variants": [
+        "hiển_thị",
+        "hiện",
+        "viết",
+        "in_ra",
+        "xuất_ra",
+        "hiện_ra"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "input",
+      "category": "builtins",
+      "variants": [
+        "hỏi",
+        "hỏi_người_dùng",
+        "nhập liệu",
+        "nhập_liệu",
+        "đọc_vào",
+        "nhận dữ liệu",
+        "nhận_dữ_liệu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "open",
+      "category": "builtins",
+      "variants": [
+        "mở",
+        "mở_tệp",
+        "mở_tập_tin",
+        "mở_file",
+        "mở cổng tệp",
+        "mở_cổng_tệp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "len",
+      "category": "builtins",
+      "variants": [
+        "dài",
+        "kích cỡ",
+        "kích_cỡ",
+        "số lượng",
+        "số_lượng",
+        "chiều_dài",
+        "độ_lớn"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "sum",
+      "category": "builtins",
+      "variants": [
+        "cộng lại",
+        "cộng_lại",
+        "tính_tổng",
+        "tổng lại",
+        "tổng_lại",
+        "cộng dồn",
+        "cộng_dồn"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "max",
+      "category": "builtins",
+      "variants": [
+        "cao nhất",
+        "cao_nhất",
+        "tối đa",
+        "tối_đa",
+        "cực_đại",
+        "lớn_nhất"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "min",
+      "category": "builtins",
+      "variants": [
+        "thấp nhất",
+        "thấp_nhất",
+        "tối thiểu",
+        "tối_thiểu",
+        "cực_tiểu",
+        "nhỏ_nhất"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "abs",
+      "category": "builtins",
+      "variants": [
+        "tuyệt đối",
+        "tuyệt_đối",
+        "trị_tuyệt_đối",
+        "độ_lớn_tuyệt_đối"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "round",
+      "category": "builtins",
+      "variants": [
+        "quy tròn"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "làm_tròn",
+      "category": "builtins",
+      "variants": [
+        "làm tròn nửa lên",
+        "làm_tròn_nửa_lên",
+        "làm tròn chuẩn",
+        "làm_tròn_chuẩn",
+        "làm tròn học sinh",
+        "làm_tròn_học_sinh",
+        "làm tròn thương mại",
+        "làm_tròn_thương_mại"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "gần_bằng",
+      "category": "builtins",
+      "variants": [
+        "gần bằng",
+        "gần_bằng",
+        "xấp xỉ bằng",
+        "xấp_xỉ_bằng",
+        "so sánh gần đúng",
+        "so_sánh_gần_đúng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "chia_an_toàn",
+      "category": "builtins",
+      "variants": [
+        "chia an toàn",
+        "chia_an_toàn",
+        "chia không lỗi",
+        "chia_không_lỗi"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "lấy_an_toàn",
+      "category": "builtins",
+      "variants": [
+        "lấy an toàn",
+        "lấy_an_toàn",
+        "lấy không lỗi",
+        "lấy_không_lỗi"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "sắp_xếp_an_toàn",
+      "category": "builtins",
+      "variants": [
+        "sắp xếp an toàn",
+        "sắp_xếp_an_toàn",
+        "sắp xếp hỗn hợp",
+        "sắp_xếp_hỗn_hợp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "in_an_toàn",
+      "category": "builtins",
+      "variants": [
+        "in an toàn",
+        "in_an_toàn",
+        "in gọn số thực",
+        "in_gọn_số_thực"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "số_thực_chính_xác",
+      "category": "builtins",
+      "variants": [
+        "số thực chính xác",
+        "số_thực_chính_xác",
+        "số_thập_phân_chính_xác"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "cộng_chính_xác",
+      "category": "builtins",
+      "variants": [
+        "cộng chính xác",
+        "cộng_chính_xác",
+        "tổng chính xác",
+        "tổng_chính_xác"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "trung_bình_chính_xác",
+      "category": "builtins",
+      "variants": [
+        "trung bình chính xác",
+        "trung_bình_chính_xác"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "sorted",
+      "category": "builtins",
+      "variants": [
+        "xếp",
+        "sắp",
+        "xếp lại",
+        "xếp_lại",
+        "sắp lại",
+        "sắp_lại",
+        "sắp theo thứ tự",
+        "sắp_theo_thứ_tự"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "reversed",
+      "category": "builtins",
+      "variants": [
+        "đảo",
+        "ngược",
+        "đảo lại",
+        "đảo_lại",
+        "ngược_lại"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "range",
+      "category": "builtins",
+      "variants": [
+        "phạm vi",
+        "phạm_vi",
+        "dãy",
+        "khoảng",
+        "dãy_số",
+        "miền số",
+        "miền_số"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "enumerate",
+      "category": "builtins",
+      "variants": [
+        "liệt kê",
+        "liệt_kê",
+        "đánh số",
+        "đánh_số",
+        "kèm số thứ tự",
+        "kèm_số_thứ_tự",
+        "đánh số kèm giá trị",
+        "đánh_số_kèm_giá_trị"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "zip",
+      "category": "builtins",
+      "variants": [
+        "ghép",
+        "bắt cặp",
+        "bắt_cặp",
+        "kết hợp",
+        "kết_hợp",
+        "ghép đôi",
+        "ghép_đôi",
+        "nối song song",
+        "nối_song_song"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "map",
+      "category": "builtins",
+      "variants": [
+        "biến đổi",
+        "biến_đổi",
+        "áp dụng",
+        "áp_dụng",
+        "ánh xạ",
+        "ánh_xạ",
+        "áp dụng hàm",
+        "áp_dụng_hàm"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "filter",
+      "category": "builtins",
+      "variants": [
+        "lọc",
+        "giữ lại",
+        "giữ_lại",
+        "chọn lọc",
+        "chọn_lọc",
+        "lọc theo hàm",
+        "lọc_theo_hàm"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "any",
+      "category": "builtins",
+      "variants": [
+        "có ít nhất một",
+        "có_ít_nhất_một",
+        "bất kỳ đúng",
+        "bất_kỳ_đúng",
+        "tồn tại đúng",
+        "tồn_tại_đúng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "all",
+      "category": "builtins",
+      "variants": [
+        "tất cả đúng",
+        "tất_cả_đúng",
+        "mọi cái đúng",
+        "mọi_cái_đúng",
+        "toàn bộ đúng",
+        "toàn_bộ_đúng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "repr",
+      "category": "builtins",
+      "variants": [
+        "biểu diễn",
+        "biểu_diễn",
+        "dạng biểu diễn",
+        "dạng_biểu_diễn",
+        "chuỗi gốc",
+        "chuỗi_gốc",
+        "đại diện",
+        "đại_diện"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "str",
+      "category": "builtins",
+      "variants": [
+        "chữ",
+        "văn_bản"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "int",
+      "category": "builtins",
+      "variants": [
+        "nguyên",
+        "số_nguyên",
+        "kiểu nguyên",
+        "kiểu_nguyên"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "float",
+      "category": "builtins",
+      "variants": [
+        "thực",
+        "số_thực",
+        "dấu phẩy động",
+        "dấu_phẩy_động"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "bool",
+      "category": "builtins",
+      "variants": [
+        "luận_lý",
+        "đúng sai",
+        "đúng_sai",
+        "kiểu_luận_lý"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "list",
+      "category": "builtins",
+      "variants": [
+        "danh_sách",
+        "dãy động",
+        "dãy_động",
+        "tập dãy",
+        "tập_dãy"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "tuple",
+      "category": "builtins",
+      "variants": [
+        "bộ",
+        "bộ_giá_trị",
+        "bộ_cố_định"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "dict",
+      "category": "builtins",
+      "variants": [
+        "từ_điển",
+        "bảng",
+        "bảng băm",
+        "bảng_băm"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "set",
+      "category": "builtins",
+      "variants": [
+        "tập",
+        "tập_hợp",
+        "bộ không trùng",
+        "bộ_không_trùng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "frozenset",
+      "category": "builtins",
+      "variants": [
+        "tập đông",
+        "tập_đông",
+        "tập bất biến",
+        "tập_bất_biến",
+        "tập cố định",
+        "tập_cố_định"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "bytes",
+      "category": "builtins",
+      "variants": [
+        "dãy_byte",
+        "chuỗi byte",
+        "chuỗi_byte"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "bytearray",
+      "category": "builtins",
+      "variants": [
+        "mảng_byte",
+        "dãy byte động",
+        "dãy_byte_động",
+        "byte động",
+        "byte_động"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "complex",
+      "category": "builtins",
+      "variants": [
+        "phức",
+        "số_phức",
+        "kiểu phức",
+        "kiểu_phức"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "type",
+      "category": "builtins",
+      "variants": [
+        "kiểu",
+        "loại",
+        "kiểu của",
+        "kiểu_của",
+        "lớp của",
+        "lớp_của"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "id",
+      "category": "builtins",
+      "variants": [
+        "định danh",
+        "định_danh",
+        "mã định danh",
+        "mã_định_danh",
+        "địa_chỉ_đối_tượng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "hash",
+      "category": "builtins",
+      "variants": [
+        "băm",
+        "mã_băm",
+        "giá_trị_băm"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "dir",
+      "category": "builtins",
+      "variants": [
+        "thuộc tính",
+        "thuộc_tính",
+        "danh_sách_thuộc_tính",
+        "xem thuộc tính",
+        "xem_thuộc_tính"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "vars",
+      "category": "builtins",
+      "variants": [
+        "từ điển biến",
+        "từ_điển_biến",
+        "thuộc_tính_đối_tượng",
+        "biến nội bộ",
+        "biến_nội_bộ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "iter",
+      "category": "builtins",
+      "variants": [
+        "bộ lặp",
+        "bộ_lặp",
+        "tạo_bộ_lặp",
+        "lấy_bộ_lặp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "next",
+      "category": "builtins",
+      "variants": [
+        "kế tiếp",
+        "kế_tiếp",
+        "lấy tiếp",
+        "lấy_tiếp",
+        "phần tử kế",
+        "phần_tử_kế",
+        "bước kế",
+        "bước_kế"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "callable",
+      "category": "builtins",
+      "variants": [
+        "gọi được",
+        "gọi_được",
+        "có thể gọi",
+        "có_thể_gọi",
+        "là hàm",
+        "là_hàm"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "isinstance",
+      "category": "builtins",
+      "variants": [
+        "là_thể_hiện_của",
+        "thuộc_kiểu",
+        "là kiểu",
+        "là_kiểu",
+        "kiểm tra kiểu",
+        "kiểm_tra_kiểu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "issubclass",
+      "category": "builtins",
+      "variants": [
+        "là_lớp_con_của",
+        "kế thừa từ",
+        "kế_thừa_từ",
+        "kiểm tra lớp con",
+        "kiểm_tra_lớp_con"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "getattr",
+      "category": "builtins",
+      "variants": [
+        "lấy thuộc tính",
+        "lấy_thuộc_tính",
+        "đọc_thuộc_tính",
+        "truy cập thuộc tính",
+        "truy_cập_thuộc_tính"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "setattr",
+      "category": "builtins",
+      "variants": [
+        "đặt_thuộc_tính",
+        "gán thuộc tính",
+        "gán_thuộc_tính",
+        "ghi thuộc tính",
+        "ghi_thuộc_tính"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "hasattr",
+      "category": "builtins",
+      "variants": [
+        "có_thuộc_tính",
+        "kiểm_tra_thuộc_tính"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "delattr",
+      "category": "builtins",
+      "variants": [
+        "xóa thuộc tính",
+        "xóa_thuộc_tính",
+        "gỡ_thuộc_tính"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "format",
+      "category": "builtins",
+      "variants": [
+        "định dạng",
+        "định_dạng",
+        "tạo chuỗi định dạng",
+        "tạo_chuỗi_định_dạng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "chr",
+      "category": "builtins",
+      "variants": [
+        "ký tự từ mã",
+        "ký_tự_từ_mã",
+        "đổi mã sang ký tự",
+        "đổi_mã_sang_ký_tự"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "ord",
+      "category": "builtins",
+      "variants": [
+        "mã ký tự",
+        "mã_ký_tự",
+        "đổi ký tự sang mã",
+        "đổi_ký_tự_sang_mã"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "bin",
+      "category": "builtins",
+      "variants": [
+        "nhị phân",
+        "nhị_phân",
+        "đổi sang nhị phân",
+        "đổi_sang_nhị_phân"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "oct",
+      "category": "builtins",
+      "variants": [
+        "bát phân",
+        "bát_phân",
+        "đổi sang bát phân",
+        "đổi_sang_bát_phân"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "hex",
+      "category": "builtins",
+      "variants": [
+        "thập lục phân",
+        "thập_lục_phân",
+        "đổi sang hex",
+        "đổi_sang_hex"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "divmod",
+      "category": "builtins",
+      "variants": [
+        "chia lấy thương dư",
+        "chia_lấy_thương_dư",
+        "thương và dư",
+        "thương_và_dư"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "pow",
+      "category": "builtins",
+      "variants": [
+        "lũy_thừa",
+        "tính_lũy_thừa"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "slice",
+      "category": "builtins",
+      "variants": [
+        "lát cắt",
+        "lát_cắt",
+        "đoạn cắt",
+        "đoạn_cắt",
+        "tạo lát cắt",
+        "tạo_lát_cắt"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "super",
+      "category": "builtins",
+      "variants": [
+        "lớp_cha",
+        "gọi_lớp_cha",
+        "thực thể lớp cha",
+        "thực_thể_lớp_cha"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "property",
+      "category": "builtins",
+      "variants": [
+        "thuộc_tính_động",
+        "thuộc_tính_tính_toán"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "staticmethod",
+      "category": "builtins",
+      "variants": [
+        "phương_thức_tĩnh",
+        "hàm tĩnh",
+        "hàm_tĩnh"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "classmethod",
+      "category": "builtins",
+      "variants": [
+        "phương_thức_lớp",
+        "hàm lớp",
+        "hàm_lớp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "object",
+      "category": "builtins",
+      "variants": [
+        "đối_tượng_gốc",
+        "lớp gốc",
+        "lớp_gốc",
+        "vật thể",
+        "vật_thể"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "help",
+      "category": "builtins",
+      "variants": [
+        "trợ giúp",
+        "trợ_giúp",
+        "hướng dẫn",
+        "hướng_dẫn",
+        "giúp đỡ",
+        "giúp_đỡ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "eval",
+      "category": "builtins",
+      "variants": [
+        "tính biểu thức",
+        "tính_biểu_thức",
+        "thực thi biểu thức",
+        "thực_thi_biểu_thức"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "exec",
+      "category": "builtins",
+      "variants": [
+        "thực thi mã",
+        "thực_thi_mã",
+        "chạy mã",
+        "chạy_mã"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "compile",
+      "category": "builtins",
+      "variants": [
+        "biên dịch",
+        "biên_dịch",
+        "tạo mã",
+        "tạo_mã"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "globals",
+      "category": "builtins",
+      "variants": [
+        "biến toàn cục toàn bộ",
+        "biến_toàn_cục_toàn_bộ",
+        "bảng toàn cục",
+        "bảng_toàn_cục"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "locals",
+      "category": "builtins",
+      "variants": [
+        "biến cục bộ toàn bộ",
+        "biến_cục_bộ_toàn_bộ",
+        "bảng cục bộ",
+        "bảng_cục_bộ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "memoryview",
+      "category": "builtins",
+      "variants": [
+        "vùng nhớ",
+        "vùng_nhớ",
+        "khung_nhìn_bộ_nhớ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "breakpoint",
+      "category": "builtins",
+      "variants": [
+        "điểm dừng",
+        "điểm_dừng",
+        "đặt điểm dừng",
+        "đặt_điểm_dừng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "copyright",
+      "category": "builtins",
+      "variants": [
+        "bản quyền",
+        "bản_quyền"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "credits",
+      "category": "builtins",
+      "variants": [
+        "ghi công",
+        "ghi_công"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "license",
+      "category": "builtins",
+      "variants": [
+        "giấy phép",
+        "giấy_phép"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "exit",
+      "category": "builtins",
+      "variants": [
+        "thoát chương trình",
+        "thoát_chương_trình",
+        "kết thúc chương trình",
+        "kết_thúc_chương_trình"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__init__",
+      "category": "dunders",
+      "variants": [
+        "thiết lập",
+        "dựng đối tượng",
+        "hàm dựng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__new__",
+      "category": "dunders",
+      "variants": [
+        "tạo mới",
+        "cấp phát đối tượng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__del__",
+      "category": "dunders",
+      "variants": [
+        "hủy đối tượng",
+        "dọn dẹp đối tượng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__str__",
+      "category": "dunders",
+      "variants": [
+        "phép biểu diễn chuỗi",
+        "hàm in thành chuỗi"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__repr__",
+      "category": "dunders",
+      "variants": [
+        "hàm biểu diễn chính thức",
+        "phép đại diện chính thức",
+        "hàm dạng gốc"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__bytes__",
+      "category": "dunders",
+      "variants": [
+        "hàm biểu diễn byte",
+        "phép biểu diễn byte"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__format__",
+      "category": "dunders",
+      "variants": [
+        "hàm định dạng đối tượng",
+        "phép định dạng riêng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__len__",
+      "category": "dunders",
+      "variants": [
+        "phép độ dài",
+        "hàm kích thước",
+        "hàm số phần tử"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__bool__",
+      "category": "dunders",
+      "variants": [
+        "hàm luận lý",
+        "phép đúng sai",
+        "hàm chân trị"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__hash__",
+      "category": "dunders",
+      "variants": [
+        "phép băm đối tượng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__eq__",
+      "category": "dunders",
+      "variants": [
+        "so sánh bằng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__ne__",
+      "category": "dunders",
+      "variants": [
+        "so sánh khác"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__matmul__",
+      "category": "dunders",
+      "variants": [
+        "phép nhân ma trận",
+        "toán tử nhân ma trận"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__floordiv__",
+      "category": "dunders",
+      "variants": [
+        "toán tử chia lấy nguyên"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__mod__",
+      "category": "dunders",
+      "variants": [
+        "toán tử lấy dư"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__neg__",
+      "category": "dunders",
+      "variants": [
+        "phép đổi dấu",
+        "toán tử đổi dấu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__pos__",
+      "category": "dunders",
+      "variants": [
+        "phép giữ dấu",
+        "toán tử giữ dấu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__abs__",
+      "category": "dunders",
+      "variants": [
+        "phép trị tuyệt đối",
+        "toán tử trị tuyệt đối"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__invert__",
+      "category": "dunders",
+      "variants": [
+        "phép đảo bit",
+        "toán tử đảo bit"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__and__",
+      "category": "dunders",
+      "variants": [
+        "toán tử và bit"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__or__",
+      "category": "dunders",
+      "variants": [
+        "toán tử hoặc bit"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__xor__",
+      "category": "dunders",
+      "variants": [
+        "phép hoặc loại trừ",
+        "toán tử xor"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__lshift__",
+      "category": "dunders",
+      "variants": [
+        "phép dịch trái",
+        "toán tử dịch trái"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__rshift__",
+      "category": "dunders",
+      "variants": [
+        "phép dịch phải",
+        "toán tử dịch phải"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__iadd__",
+      "category": "dunders",
+      "variants": [
+        "phép cộng tại chỗ",
+        "cộng gán"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__isub__",
+      "category": "dunders",
+      "variants": [
+        "phép trừ tại chỗ",
+        "trừ gán"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__imul__",
+      "category": "dunders",
+      "variants": [
+        "phép nhân tại chỗ",
+        "nhân gán"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__itruediv__",
+      "category": "dunders",
+      "variants": [
+        "phép chia tại chỗ",
+        "chia gán"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__ifloordiv__",
+      "category": "dunders",
+      "variants": [
+        "phép chia nguyên tại chỗ",
+        "chia nguyên gán"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__imod__",
+      "category": "dunders",
+      "variants": [
+        "phép lấy dư tại chỗ",
+        "lấy dư gán"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__ipow__",
+      "category": "dunders",
+      "variants": [
+        "phép lũy thừa tại chỗ",
+        "lũy thừa gán"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__radd__",
+      "category": "dunders",
+      "variants": [
+        "phép cộng đảo",
+        "cộng phải"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__rsub__",
+      "category": "dunders",
+      "variants": [
+        "phép trừ đảo",
+        "trừ phải"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__rmul__",
+      "category": "dunders",
+      "variants": [
+        "phép nhân đảo",
+        "nhân phải"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__rtruediv__",
+      "category": "dunders",
+      "variants": [
+        "phép chia đảo",
+        "chia phải"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__iter__",
+      "category": "dunders",
+      "variants": [
+        "phép tạo bộ lặp",
+        "hàm duyệt phần tử"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__next__",
+      "category": "dunders",
+      "variants": [
+        "hàm phần tử kế",
+        "phép bước kế",
+        "hàm lấy phần tử tiếp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__aiter__",
+      "category": "dunders",
+      "variants": [
+        "lặp bất đồng bộ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__anext__",
+      "category": "dunders",
+      "variants": [
+        "phần tử kế bất đồng bộ",
+        "bước kế bất đồng bộ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__await__",
+      "category": "dunders",
+      "variants": [
+        "đối tượng chờ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__getitem__",
+      "category": "dunders",
+      "variants": [
+        "lấy phần tử",
+        "truy cập chỉ số",
+        "đọc theo khóa"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__setitem__",
+      "category": "dunders",
+      "variants": [
+        "gán phần tử",
+        "đặt theo chỉ số",
+        "ghi theo khóa"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__delitem__",
+      "category": "dunders",
+      "variants": [
+        "xóa phần tử",
+        "bỏ theo chỉ số",
+        "xóa theo khóa"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__contains__",
+      "category": "dunders",
+      "variants": [
+        "hàm chứa",
+        "phép thuộc"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__call__",
+      "category": "dunders",
+      "variants": [
+        "hàm gọi",
+        "phép thực thi đối tượng",
+        "phép gọi như hàm"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__exit__",
+      "category": "dunders",
+      "variants": [
+        "đóng ngữ cảnh"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__aenter__",
+      "category": "dunders",
+      "variants": [
+        "mở ngữ cảnh bất đồng bộ",
+        "vào ngữ cảnh bất đồng bộ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__aexit__",
+      "category": "dunders",
+      "variants": [
+        "đóng ngữ cảnh bất đồng bộ",
+        "thoát ngữ cảnh bất đồng bộ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__getattr__",
+      "category": "dunders",
+      "variants": [
+        "lấy thuộc tính động",
+        "đọc thuộc tính động"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__setattr__",
+      "category": "dunders",
+      "variants": [
+        "gán thuộc tính động",
+        "đặt thuộc tính động"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__delattr__",
+      "category": "dunders",
+      "variants": [
+        "xóa thuộc tính động",
+        "gỡ thuộc tính động"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__get__",
+      "category": "dunders",
+      "variants": [
+        "đọc descriptor",
+        "lấy giá trị descriptor"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__set__",
+      "category": "dunders",
+      "variants": [
+        "gán descriptor",
+        "đặt giá trị descriptor"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__delete__",
+      "category": "dunders",
+      "variants": [
+        "xóa descriptor",
+        "gỡ descriptor"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__index__",
+      "category": "dunders",
+      "variants": [
+        "chỉ số nguyên",
+        "đổi thành chỉ số"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__int__",
+      "category": "dunders",
+      "variants": [
+        "biểu diễn nguyên"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__float__",
+      "category": "dunders",
+      "variants": [
+        "biểu diễn thực"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__complex__",
+      "category": "dunders",
+      "variants": [
+        "biểu diễn phức"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__round__",
+      "category": "dunders",
+      "variants": [
+        "phép làm tròn"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__trunc__",
+      "category": "dunders",
+      "variants": [
+        "cắt phần lẻ",
+        "phép cắt lẻ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__floor__",
+      "category": "dunders",
+      "variants": [
+        "làm tròn xuống",
+        "phép sàn"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__ceil__",
+      "category": "dunders",
+      "variants": [
+        "làm tròn lên",
+        "phép trần"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__sizeof__",
+      "category": "dunders",
+      "variants": [
+        "kích thước bộ nhớ",
+        "dung lượng đối tượng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__reduce__",
+      "category": "dunders",
+      "variants": [
+        "giảm đối tượng",
+        "tuần tự hóa"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__copy__",
+      "category": "dunders",
+      "variants": [
+        "sao chép nông",
+        "bản sao nông"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__deepcopy__",
+      "category": "dunders",
+      "variants": [
+        "sao chép sâu",
+        "bản sao sâu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__slots__",
+      "category": "dunders",
+      "variants": [
+        "danh sách thuộc tính cố định",
+        "khe thuộc tính"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__class__",
+      "category": "dunders",
+      "variants": [
+        "lớp của đối tượng",
+        "lớp thực thể"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__doc__",
+      "category": "dunders",
+      "variants": [
+        "tài liệu",
+        "chú thích"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__name__",
+      "category": "dunders",
+      "variants": [
+        "tên đối tượng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__file__",
+      "category": "dunders",
+      "variants": [
+        "đường dẫn tệp",
+        "tệp nguồn"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "__init_subclass__",
+      "category": "dunders",
+      "variants": [
+        "khởi tạo lớp con",
+        "thiết lập lớp con"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "Exception",
+      "category": "exceptions_pascal",
+      "variants": [
+        "NgoạiLệ",
+        "LỗiChung",
+        "Lỗi"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "BaseException",
+      "category": "exceptions_pascal",
+      "variants": [
+        "NgoạiLệGốc"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "ValueError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "GiáTrịSai",
+        "LỗiGiáTrị",
+        "SaiGiáTrị",
+        "GiáTrịKhôngHợpLệ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "TypeError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "KiểuSai",
+        "LỗiKiểu",
+        "SaiKiểu",
+        "KiểuKhôngHợpLệ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "NameError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiTên",
+        "TênSai",
+        "KhôngTìmThấyTên"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "UnboundLocalError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "BiếnCụcBộChưaGán",
+        "LỗiBiếnCụcBộ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "ZeroDivisionError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "ChiaChoKhông",
+        "LỗiChiaChoKhông",
+        "ChiaCho0"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "IndexError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiChỉSố",
+        "ChỉSốSai",
+        "NgoàiPhạmVi"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "KeyError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiKhóa",
+        "KhóaSai",
+        "ThiếuKhóa"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "AttributeError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiThuộcTính",
+        "ThuộcTínhSai"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "FileNotFoundError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "KhôngTìmThấyTệp",
+        "KhôngTìmThấyTậpTin",
+        "LỗiKhôngTìmThấyTệp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "FileExistsError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "TệpĐãTồnTại",
+        "TậpTinĐãTồnTại"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "PermissionError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiQuyền",
+        "KhôngĐủQuyền"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "ImportError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiNhập",
+        "LỗiNạp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "ModuleNotFoundError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "KhôngTìmThấyModule",
+        "KhôngTìmThấyThưViện"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "SyntaxError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiCúPháp",
+        "SaiCúPháp"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "IndentationError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiThụtLề",
+        "SaiThụtLề"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "TabError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiTrộnTab",
+        "TrộnTabVàKhoảngTrắng"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "RuntimeError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiThựcThi",
+        "LỗiRuntime"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "RecursionError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiĐệQuy",
+        "ĐệQuyQuáSâu"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "AssertionError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiKhẳngĐịnh",
+        "KhẳngĐịnhSai"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "StopIteration",
+      "category": "exceptions_pascal",
+      "variants": [
+        "DừngLặp",
+        "HếtPhầnTử"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "OverflowError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "TrànSố",
+        "LỗiTrànSố"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "MemoryError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "HếtBộNhớ",
+        "LỗiBộNhớ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "TimeoutError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "HếtThờiGian",
+        "QuáThờiGianChờ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "KeyboardInterrupt",
+      "category": "exceptions_pascal",
+      "variants": [
+        "NgắtBànPhím"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "EOFError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiHếtTệp",
+        "HếtĐầuVào"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "OSError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiHệĐiềuHành"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "NotImplementedError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "ChưaCàiĐặt",
+        "ChưaHỗTrợ"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "UnicodeError",
+      "category": "exceptions_pascal",
+      "variants": [
+        "LỗiUnicode",
+        "LỗiMãHóa"
+      ],
+      "flags": {},
+      "version": "5.3.0"
+    },
+    {
+      "target": "upper",
+      "category": "dot_methods",
+      "variants": [
+        "viết_hoa_toàn_bộ",
+        "chữ hoa",
+        "chữ_hoa",
+        "in hoa",
+        "in_hoa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "lower",
+      "category": "dot_methods",
+      "variants": [
+        "viết_thường_toàn_bộ",
+        "chữ thường",
+        "chữ_thường",
+        "in thường",
+        "in_thường"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "title",
+      "category": "dot_methods",
+      "variants": [
+        "viết hoa đầu mỗi từ",
+        "viết_hoa_đầu_mỗi_từ",
+        "dạng tiêu đề",
+        "dạng_tiêu_đề",
+        "viết_hoa_đầu_từ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "capitalize",
+      "category": "dot_methods",
+      "variants": [
+        "viết hoa chữ đầu",
+        "viết_hoa_chữ_đầu",
+        "viết_hoa_đầu_câu",
+        "viết hoa đầu",
+        "viết_hoa_đầu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "casefold",
+      "category": "dot_methods",
+      "variants": [
+        "chuẩn_hóa_chữ_thường",
+        "hạ chữ",
+        "hạ_chữ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "strip",
+      "category": "dot_methods",
+      "variants": [
+        "cắt_khoảng_trắng",
+        "bỏ khoảng trắng",
+        "bỏ_khoảng_trắng",
+        "xóa hai đầu",
+        "xóa_hai_đầu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "lstrip",
+      "category": "dot_methods",
+      "variants": [
+        "cắt trái",
+        "cắt_trái",
+        "bỏ khoảng trắng trái",
+        "bỏ_khoảng_trắng_trái",
+        "xóa đầu trái",
+        "xóa_đầu_trái"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rstrip",
+      "category": "dot_methods",
+      "variants": [
+        "cắt phải",
+        "cắt_phải",
+        "bỏ khoảng trắng phải",
+        "bỏ_khoảng_trắng_phải",
+        "xóa đầu phải",
+        "xóa_đầu_phải"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "split",
+      "category": "dot_methods",
+      "variants": [
+        "tách",
+        "chia",
+        "tách_thành_danh_sách",
+        "cắt theo dấu",
+        "cắt_theo_dấu",
+        "tách theo dấu",
+        "chia theo dấu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rsplit",
+      "category": "dot_methods",
+      "variants": [
+        "tách từ phải",
+        "tách_từ_phải",
+        "chia từ cuối",
+        "chia_từ_cuối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "splitlines",
+      "category": "dot_methods",
+      "variants": [
+        "tách_dòng",
+        "chia dòng",
+        "chia_dòng",
+        "tách thành các dòng",
+        "tách_thành_các_dòng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "join",
+      "category": "dot_methods",
+      "variants": [
+        "nối",
+        "ghép",
+        "nối_danh_sách",
+        "ghép lại",
+        "ghép_lại",
+        "chờ kết thúc",
+        "chờ_kết_thúc",
+        "ghép chờ",
+        "ghép_chờ",
+        "đợi xong",
+        "đợi_xong",
+        "ghép danh sách"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "replace",
+      "category": "dot_methods",
+      "variants": [
+        "thay",
+        "thay_thế",
+        "đổi",
+        "thay_nội_dung",
+        "thay thành phần",
+        "thay_thành_phần"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "find",
+      "category": "dot_methods",
+      "variants": [
+        "tìm_vị_trí",
+        "tìm_chuỗi_con"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rfind",
+      "category": "dot_methods",
+      "variants": [
+        "tìm từ phải",
+        "tìm_từ_phải",
+        "tìm_vị_trí_cuối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "index",
+      "category": "dot_methods",
+      "variants": [
+        "chỉ số",
+        "chỉ_số",
+        "tìm_chỉ_số",
+        "vị trí",
+        "vị_trí"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rindex",
+      "category": "dot_methods",
+      "variants": [
+        "chỉ số từ phải",
+        "chỉ_số_từ_phải",
+        "vị trí cuối",
+        "vị_trí_cuối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "count",
+      "category": "dot_methods",
+      "variants": [
+        "đếm_số_lần",
+        "đếm xuất hiện",
+        "đếm_xuất_hiện"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "startswith",
+      "category": "dot_methods",
+      "variants": [
+        "bắt_đầu_bằng",
+        "mở_đầu_bằng",
+        "có tiền tố",
+        "có_tiền_tố"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "endswith",
+      "category": "dot_methods",
+      "variants": [
+        "kết_thúc_bằng",
+        "tận_cùng_bằng",
+        "có hậu tố",
+        "có_hậu_tố"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "format",
+      "category": "dot_methods",
+      "variants": [
+        "định_dạng",
+        "điền khuôn",
+        "điền_khuôn",
+        "thay chỗ trống",
+        "thay_chỗ_trống"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "format_map",
+      "category": "dot_methods",
+      "variants": [
+        "định dạng theo bảng",
+        "định_dạng_theo_bảng",
+        "điền khuôn theo từ điển",
+        "điền_khuôn_theo_từ_điển"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "encode",
+      "category": "dot_methods",
+      "variants": [
+        "mã hóa",
+        "mã_hóa",
+        "mã_hóa_byte",
+        "chuyển thành byte",
+        "chuyển_thành_byte"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "decode",
+      "category": "dot_methods",
+      "variants": [
+        "giải mã",
+        "giải_mã",
+        "giải mã byte",
+        "giải_mã_byte",
+        "chuyển thành chữ",
+        "chuyển_thành_chữ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isdigit",
+      "category": "dot_methods",
+      "variants": [
+        "là_chữ_số",
+        "toàn_chữ_số"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isalpha",
+      "category": "dot_methods",
+      "variants": [
+        "là_chữ_cái",
+        "toàn_chữ_cái"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isalnum",
+      "category": "dot_methods",
+      "variants": [
+        "là_chữ_hoặc_số",
+        "toàn_chữ_và_số"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isascii",
+      "category": "dot_methods",
+      "variants": [
+        "là ascii",
+        "là_ascii",
+        "thuộc ascii",
+        "thuộc_ascii"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isdecimal",
+      "category": "dot_methods",
+      "variants": [
+        "là_số_thập_phân",
+        "toàn số thập phân",
+        "toàn_số_thập_phân"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isidentifier",
+      "category": "dot_methods",
+      "variants": [
+        "là_tên_định_danh",
+        "hợp lệ làm tên",
+        "hợp_lệ_làm_tên"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "islower",
+      "category": "dot_methods",
+      "variants": [
+        "là_chữ_thường",
+        "toàn_chữ_thường"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isnumeric",
+      "category": "dot_methods",
+      "variants": [
+        "là số",
+        "là_số",
+        "toàn_ký_tự_số"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isprintable",
+      "category": "dot_methods",
+      "variants": [
+        "in được",
+        "in_được",
+        "là_ký_tự_in_được"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isspace",
+      "category": "dot_methods",
+      "variants": [
+        "là_khoảng_trắng",
+        "toàn_khoảng_trắng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "istitle",
+      "category": "dot_methods",
+      "variants": [
+        "là dạng tiêu đề",
+        "là_dạng_tiêu_đề",
+        "đúng_chuẩn_tiêu_đề"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isupper",
+      "category": "dot_methods",
+      "variants": [
+        "là_chữ_hoa",
+        "toàn chữ hoa",
+        "toàn_chữ_hoa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "center",
+      "category": "dot_methods",
+      "variants": [
+        "căn_giữa",
+        "canh giữa",
+        "canh_giữa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "ljust",
+      "category": "dot_methods",
+      "variants": [
+        "căn trái",
+        "căn_trái",
+        "canh_lề_trái",
+        "canh trái",
+        "canh_trái"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rjust",
+      "category": "dot_methods",
+      "variants": [
+        "căn phải",
+        "căn_phải",
+        "canh_lề_phải",
+        "canh phải",
+        "canh_phải"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "zfill",
+      "category": "dot_methods",
+      "variants": [
+        "đệm số 0",
+        "đệm_số_0",
+        "lấp đầy số 0",
+        "lấp_đầy_số_0",
+        "thêm số 0 đầu",
+        "thêm_số_0_đầu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "partition",
+      "category": "dot_methods",
+      "variants": [
+        "chia ba phần",
+        "chia_ba_phần",
+        "tách theo mẫu",
+        "tách_theo_mẫu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rpartition",
+      "category": "dot_methods",
+      "variants": [
+        "chia ba phần từ phải",
+        "chia_ba_phần_từ_phải",
+        "tách theo mẫu từ cuối",
+        "tách_theo_mẫu_từ_cuối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "removeprefix",
+      "category": "dot_methods",
+      "variants": [
+        "bỏ tiền tố",
+        "bỏ_tiền_tố",
+        "xóa_tiền_tố"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "removesuffix",
+      "category": "dot_methods",
+      "variants": [
+        "bỏ hậu tố",
+        "bỏ_hậu_tố",
+        "xóa_hậu_tố"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "swapcase",
+      "category": "dot_methods",
+      "variants": [
+        "đảo_hoa_thường",
+        "đổi_ngược_hoa_thường"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "translate",
+      "category": "dot_methods",
+      "variants": [
+        "dịch ký tự",
+        "dịch_ký_tự",
+        "ánh xạ ký tự",
+        "ánh_xạ_ký_tự"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "maketrans",
+      "category": "dot_methods",
+      "variants": [
+        "tạo bảng dịch",
+        "tạo_bảng_dịch",
+        "lập bảng ánh xạ",
+        "lập_bảng_ánh_xạ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "expandtabs",
+      "category": "dot_methods",
+      "variants": [
+        "bung_tab",
+        "đổi_tab_thành_khoảng_trắng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "append",
+      "category": "dot_methods",
+      "variants": [
+        "thêm_vào_cuối",
+        "chèn cuối",
+        "chèn_cuối",
+        "nối thêm",
+        "nối_thêm"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "extend",
+      "category": "dot_methods",
+      "variants": [
+        "mở_rộng",
+        "thêm nhiều phần tử",
+        "thêm_nhiều_phần_tử"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "insert",
+      "category": "dot_methods",
+      "variants": [
+        "chèn_vào_vị_trí",
+        "đưa vào giữa",
+        "đưa_vào_giữa",
+        "chèn vào danh sách"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "remove",
+      "category": "dot_methods",
+      "variants": [
+        "xóa_phần_tử",
+        "bỏ_phần_tử",
+        "gỡ phần tử",
+        "gỡ_phần_tử"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "pop",
+      "category": "dot_methods",
+      "variants": [
+        "lấy_ra",
+        "rút phần tử",
+        "rút_phần_tử",
+        "lấy và xóa",
+        "lấy_và_xóa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "clear",
+      "category": "dot_methods",
+      "variants": [
+        "xóa_sạch",
+        "làm_rỗng",
+        "dọn_sạch"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "copy",
+      "category": "dot_methods",
+      "variants": [
+        "sao_chép",
+        "bản sao",
+        "bản_sao",
+        "nhân bản",
+        "nhân_bản"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "sort",
+      "category": "dot_methods",
+      "variants": [
+        "sắp xếp",
+        "sắp_xếp",
+        "xếp lại",
+        "xếp_lại",
+        "sắp tại chỗ",
+        "sắp_tại_chỗ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "reverse",
+      "category": "dot_methods",
+      "variants": [
+        "đảo ngược",
+        "đảo_ngược",
+        "lật ngược",
+        "lật_ngược",
+        "đảo tại chỗ",
+        "đảo_tại_chỗ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "items",
+      "category": "dot_methods",
+      "variants": [
+        "các_mục",
+        "cặp_khóa_giá_trị",
+        "danh_sách_cặp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "keys",
+      "category": "dot_methods",
+      "variants": [
+        "các_khóa",
+        "danh_sách_khóa",
+        "tập khóa",
+        "tập_khóa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "values",
+      "category": "dot_methods",
+      "variants": [
+        "các_giá_trị",
+        "danh_sách_giá_trị",
+        "tập giá trị",
+        "tập_giá_trị"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "get",
+      "category": "dot_methods",
+      "variants": [
+        "lấy_giá_trị",
+        "tra cứu",
+        "tra_cứu",
+        "lấy theo khóa",
+        "lấy_theo_khóa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "setdefault",
+      "category": "dot_methods",
+      "variants": [
+        "đặt mặc định",
+        "đặt_mặc_định",
+        "lấy_hoặc_đặt_mặc_định"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "update",
+      "category": "dot_methods",
+      "variants": [
+        "cập_nhật",
+        "cập nhật thêm",
+        "cập_nhật_thêm",
+        "gộp vào",
+        "gộp_vào",
+        "nạp thêm dữ liệu",
+        "nạp_thêm_dữ_liệu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "popitem",
+      "category": "dot_methods",
+      "variants": [
+        "lấy cặp cuối",
+        "lấy_cặp_cuối",
+        "rút_cặp_khóa_trị"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "fromkeys",
+      "category": "dot_methods",
+      "variants": [
+        "tạo từ khóa",
+        "tạo_từ_khóa",
+        "khởi tạo từ danh sách khóa",
+        "khởi_tạo_từ_danh_sách_khóa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "add",
+      "category": "dot_methods",
+      "variants": [
+        "thêm_vào_tập",
+        "thêm phần tử"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "discard",
+      "category": "dot_methods",
+      "variants": [
+        "bỏ nếu có",
+        "bỏ_nếu_có",
+        "xóa êm",
+        "xóa_êm"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "difference",
+      "category": "dot_methods",
+      "variants": [
+        "hiệu",
+        "hiệu_tập_hợp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "difference_update",
+      "category": "dot_methods",
+      "variants": [
+        "cập nhật hiệu",
+        "cập_nhật_hiệu",
+        "trừ tập hợp",
+        "trừ_tập_hợp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "intersection",
+      "category": "dot_methods",
+      "variants": [
+        "giao",
+        "giao_tập_hợp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "intersection_update",
+      "category": "dot_methods",
+      "variants": [
+        "cập nhật giao",
+        "cập_nhật_giao",
+        "giữ phần chung",
+        "giữ_phần_chung"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isdisjoint",
+      "category": "dot_methods",
+      "variants": [
+        "rời nhau",
+        "rời_nhau",
+        "không giao",
+        "không_giao"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "issubset",
+      "category": "dot_methods",
+      "variants": [
+        "là tập con",
+        "là_tập_con",
+        "nằm trong tập",
+        "nằm_trong_tập"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "issuperset",
+      "category": "dot_methods",
+      "variants": [
+        "là tập cha",
+        "là_tập_cha",
+        "chứa tập khác",
+        "chứa_tập_khác"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "symmetric_difference",
+      "category": "dot_methods",
+      "variants": [
+        "hiệu_đối_xứng",
+        "phần không chung",
+        "phần_không_chung"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "symmetric_difference_update",
+      "category": "dot_methods",
+      "variants": [
+        "cập_nhật_hiệu_đối_xứng",
+        "giữ phần không chung",
+        "giữ_phần_không_chung"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "union",
+      "category": "dot_methods",
+      "variants": [
+        "hợp",
+        "hợp_tập_hợp",
+        "gộp tập",
+        "gộp_tập"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "read",
+      "category": "dot_methods",
+      "variants": [
+        "đọc",
+        "đọc nội dung",
+        "đọc_nội_dung",
+        "đọc dữ liệu",
+        "đọc_dữ_liệu",
+        "đọc tệp",
+        "đọc_tệp",
+        "đọc tập tin"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "readline",
+      "category": "dot_methods",
+      "variants": [
+        "đọc dòng",
+        "đọc_dòng",
+        "đọc một dòng",
+        "đọc_một_dòng",
+        "lấy một dòng",
+        "lấy_một_dòng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "readlines",
+      "category": "dot_methods",
+      "variants": [
+        "đọc các dòng",
+        "đọc_các_dòng",
+        "đọc toàn bộ dòng",
+        "đọc_toàn_bộ_dòng",
+        "lấy danh sách dòng",
+        "lấy_danh_sách_dòng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "write",
+      "category": "dot_methods",
+      "variants": [
+        "ghi",
+        "viết",
+        "ghi nội dung",
+        "ghi_nội_dung",
+        "ghi dữ liệu",
+        "ghi_dữ_liệu",
+        "viết nội dung",
+        "viết dữ liệu",
+        "ghi tệp",
+        "viết tệp",
+        "ghi tập tin",
+        "viết tập tin"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "writelines",
+      "category": "dot_methods",
+      "variants": [
+        "ghi các dòng",
+        "ghi_các_dòng",
+        "viết nhiều dòng",
+        "viết_nhiều_dòng",
+        "ghi danh sách dòng",
+        "ghi_danh_sách_dòng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "close",
+      "category": "dot_methods",
+      "variants": [
+        "đóng",
+        "đóng tệp",
+        "đóng_tệp",
+        "kết thúc tệp",
+        "kết_thúc_tệp",
+        "đóng tập tin",
+        "đóng kết nối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "seek",
+      "category": "dot_methods",
+      "variants": [
+        "di chuyển con trỏ",
+        "di_chuyển_con_trỏ",
+        "đặt vị trí đọc",
+        "đặt_vị_trí_đọc",
+        "nhảy vị trí",
+        "nhảy_vị_trí"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "tell",
+      "category": "dot_methods",
+      "variants": [
+        "vị trí hiện tại",
+        "vị_trí_hiện_tại",
+        "con trỏ hiện tại",
+        "con_trỏ_hiện_tại",
+        "đọc vị trí",
+        "đọc_vị_trí"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "flush",
+      "category": "dot_methods",
+      "variants": [
+        "xả bộ đệm",
+        "xả_bộ_đệm",
+        "đẩy dữ liệu ra",
+        "đẩy_dữ_liệu_ra",
+        "ghi ngay",
+        "ghi_ngay"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "truncate",
+      "category": "dot_methods",
+      "variants": [
+        "cắt ngắn",
+        "cắt_ngắn",
+        "cắt bớt nội dung",
+        "cắt_bớt_nội_dung"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "fileno",
+      "category": "dot_methods",
+      "variants": [
+        "mã tệp",
+        "mã_tệp",
+        "số mô tả tệp",
+        "số_mô_tả_tệp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "readable",
+      "category": "dot_methods",
+      "variants": [
+        "đọc được",
+        "đọc_được",
+        "có thể đọc",
+        "có_thể_đọc"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "writable",
+      "category": "dot_methods",
+      "variants": [
+        "ghi được",
+        "ghi_được",
+        "có thể ghi",
+        "có_thể_ghi"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "seekable",
+      "category": "dot_methods",
+      "variants": [
+        "di chuyển được",
+        "di_chuyển_được",
+        "có thể tua",
+        "có_thể_tua"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "hex",
+      "category": "dot_methods",
+      "variants": [
+        "dạng hex",
+        "dạng_hex",
+        "chuỗi thập lục phân",
+        "chuỗi_thập_lục_phân"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "fromhex",
+      "category": "dot_methods",
+      "variants": [
+        "từ hex",
+        "từ_hex",
+        "tạo từ chuỗi hex",
+        "tạo_từ_chuỗi_hex"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "bit_length",
+      "category": "dot_methods",
+      "variants": [
+        "độ dài bit",
+        "độ_dài_bit",
+        "số bit",
+        "số_bit"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "bit_count",
+      "category": "dot_methods",
+      "variants": [
+        "đếm bit 1",
+        "đếm_bit_1",
+        "số bit bật",
+        "số_bit_bật"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "to_bytes",
+      "category": "dot_methods",
+      "variants": [
+        "đổi thành byte",
+        "đổi_thành_byte"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "from_bytes",
+      "category": "dot_methods",
+      "variants": [
+        "từ byte",
+        "từ_byte",
+        "tạo từ byte",
+        "tạo_từ_byte"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "as_integer_ratio",
+      "category": "dot_methods",
+      "variants": [
+        "tỉ lệ nguyên",
+        "tỉ_lệ_nguyên",
+        "phân số tối giản",
+        "phân_số_tối_giản"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "is_integer",
+      "category": "dot_methods",
+      "variants": [
+        "là số nguyên",
+        "là_số_nguyên",
+        "không có phần lẻ",
+        "không_có_phần_lẻ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "conjugate",
+      "category": "dot_methods",
+      "variants": [
+        "liên hợp",
+        "liên_hợp",
+        "số phức liên hợp",
+        "số_phức_liên_hợp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "real",
+      "category": "dot_methods",
+      "variants": [
+        "phần thực",
+        "phần_thực",
+        "số thực",
+        "số_thực"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "imag",
+      "category": "dot_methods",
+      "variants": [
+        "phần ảo",
+        "phần_ảo",
+        "số ảo",
+        "số_ảo"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "exists",
+      "category": "dot_methods",
+      "variants": [
+        "tồn_tại",
+        "có tồn tại",
+        "có_tồn_tại",
+        "kiểm_tra_tồn_tại"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "is_file",
+      "category": "dot_methods",
+      "variants": [
+        "là tệp",
+        "là_tệp",
+        "là_tập_tin",
+        "kiểm tra tệp",
+        "kiểm_tra_tệp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "is_dir",
+      "category": "dot_methods",
+      "variants": [
+        "là_thư_mục",
+        "kiểm_tra_thư_mục"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "read_text",
+      "category": "dot_methods",
+      "variants": [
+        "đọc văn bản",
+        "đọc_văn_bản",
+        "đọc nội dung chữ",
+        "đọc_nội_dung_chữ",
+        "đọc tệp chữ",
+        "đọc_tệp_chữ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "write_text",
+      "category": "dot_methods",
+      "variants": [
+        "ghi văn bản",
+        "ghi_văn_bản",
+        "ghi nội dung chữ",
+        "ghi_nội_dung_chữ",
+        "viết tệp chữ",
+        "viết_tệp_chữ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "read_bytes",
+      "category": "dot_methods",
+      "variants": [
+        "đọc byte",
+        "đọc_byte",
+        "đọc dữ liệu byte",
+        "đọc_dữ_liệu_byte"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "write_bytes",
+      "category": "dot_methods",
+      "variants": [
+        "ghi byte",
+        "ghi_byte",
+        "ghi dữ liệu byte",
+        "ghi_dữ_liệu_byte"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "mkdir",
+      "category": "dot_methods",
+      "variants": [
+        "tạo_thư_mục",
+        "làm thư mục",
+        "làm_thư_mục"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rmdir",
+      "category": "dot_methods",
+      "variants": [
+        "xóa_thư_mục",
+        "gỡ thư mục",
+        "gỡ_thư_mục"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "unlink",
+      "category": "dot_methods",
+      "variants": [
+        "xóa tệp",
+        "xóa_tệp",
+        "gỡ tệp",
+        "gỡ_tệp",
+        "bỏ tệp",
+        "bỏ_tệp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rename",
+      "category": "dot_methods",
+      "variants": [
+        "đổi tên",
+        "đổi_tên",
+        "đổi tên tệp",
+        "đổi_tên_tệp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "resolve",
+      "category": "dot_methods",
+      "variants": [
+        "chuẩn_hóa_đường_dẫn",
+        "lấy đường dẫn tuyệt đối",
+        "lấy_đường_dẫn_tuyệt_đối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "absolute",
+      "category": "dot_methods",
+      "variants": [
+        "tuyệt đối",
+        "tuyệt_đối",
+        "đường_dẫn_tuyệt_đối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "glob",
+      "category": "dot_methods",
+      "variants": [
+        "tìm theo mẫu",
+        "tìm_theo_mẫu",
+        "quét mẫu",
+        "quét_mẫu",
+        "liệt kê khớp mẫu",
+        "liệt_kê_khớp_mẫu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rglob",
+      "category": "dot_methods",
+      "variants": [
+        "tìm đệ quy",
+        "tìm_đệ_quy",
+        "quét đệ quy theo mẫu",
+        "quét_đệ_quy_theo_mẫu"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "iterdir",
+      "category": "dot_methods",
+      "variants": [
+        "duyệt thư mục",
+        "duyệt_thư_mục",
+        "liệt_kê_thư_mục"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "joinpath",
+      "category": "dot_methods",
+      "variants": [
+        "nối_đường_dẫn",
+        "ghép_đường_dẫn"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "with_suffix",
+      "category": "dot_methods",
+      "variants": [
+        "đổi đuôi",
+        "đổi_đuôi",
+        "thay phần mở rộng",
+        "thay_phần_mở_rộng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "with_name",
+      "category": "dot_methods",
+      "variants": [
+        "thay tên",
+        "thay_tên"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "stat",
+      "category": "dot_methods",
+      "variants": [
+        "thông tin tệp",
+        "thông_tin_tệp",
+        "lấy thông tin",
+        "lấy_thông_tin"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "touch",
+      "category": "dot_methods",
+      "variants": [
+        "chạm tệp",
+        "chạm_tệp",
+        "tạo tệp rỗng",
+        "tạo_tệp_rỗng",
+        "cập nhật thời gian",
+        "cập_nhật_thời_gian"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "chmod",
+      "category": "dot_methods",
+      "variants": [
+        "đổi quyền",
+        "đổi_quyền",
+        "đặt quyền",
+        "đặt_quyền"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "stem",
+      "category": "dot_methods",
+      "variants": [
+        "tên không đuôi",
+        "tên_không_đuôi",
+        "phần tên",
+        "phần_tên"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "suffix",
+      "category": "dot_methods",
+      "variants": [
+        "đuôi tệp",
+        "đuôi_tệp",
+        "phần mở rộng",
+        "phần_mở_rộng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "suffixes",
+      "category": "dot_methods",
+      "variants": [
+        "các đuôi tệp",
+        "các_đuôi_tệp",
+        "danh sách phần mở rộng",
+        "danh_sách_phần_mở_rộng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "parent",
+      "category": "dot_methods",
+      "variants": [
+        "thư mục cha",
+        "thư_mục_cha",
+        "cha"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "parents",
+      "category": "dot_methods",
+      "variants": [
+        "các thư mục cha",
+        "các_thư_mục_cha",
+        "chuỗi cha",
+        "chuỗi_cha"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "name",
+      "category": "dot_methods",
+      "variants": [
+        "tên",
+        "tên tệp",
+        "tên_tệp",
+        "tên cuối",
+        "tên_cuối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "parts",
+      "category": "dot_methods",
+      "variants": [
+        "các phần đường dẫn",
+        "các_phần_đường_dẫn",
+        "thành phần đường dẫn",
+        "thành_phần_đường_dẫn"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "as_posix",
+      "category": "dot_methods",
+      "variants": [
+        "dạng posix",
+        "dạng_posix",
+        "đường dẫn posix",
+        "đường_dẫn_posix"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "as_uri",
+      "category": "dot_methods",
+      "variants": [
+        "dạng uri",
+        "dạng_uri",
+        "đường dẫn uri",
+        "đường_dẫn_uri"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "home",
+      "category": "dot_methods",
+      "variants": [
+        "thư mục nhà",
+        "thư_mục_nhà",
+        "thư mục người dùng",
+        "thư_mục_người_dùng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "cwd",
+      "category": "dot_methods",
+      "variants": [
+        "thư mục hiện tại",
+        "thư_mục_hiện_tại",
+        "thư mục làm việc",
+        "thư_mục_làm_việc"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "today",
+      "category": "dot_methods",
+      "variants": [
+        "hôm nay",
+        "hôm_nay",
+        "ngày hôm nay",
+        "ngày_hôm_nay",
+        "lấy ngày hôm nay",
+        "lấy_ngày_hôm_nay"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "now",
+      "category": "dot_methods",
+      "variants": [
+        "bây giờ",
+        "bây_giờ",
+        "hiện tại",
+        "hiện_tại",
+        "lấy thời điểm hiện tại",
+        "lấy_thời_điểm_hiện_tại"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "utcnow",
+      "category": "dot_methods",
+      "variants": [
+        "bây giờ utc",
+        "bây_giờ_utc",
+        "hiện tại utc",
+        "hiện_tại_utc"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "fromtimestamp",
+      "category": "dot_methods",
+      "variants": [
+        "từ dấu thời gian",
+        "từ_dấu_thời_gian",
+        "từ epoch",
+        "từ_epoch"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "strftime",
+      "category": "dot_methods",
+      "variants": [
+        "định dạng thời gian",
+        "định_dạng_thời_gian",
+        "xuất_chuỗi_ngày_giờ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "strptime",
+      "category": "dot_methods",
+      "variants": [
+        "đọc chuỗi thời gian",
+        "đọc_chuỗi_thời_gian",
+        "phân tích ngày giờ",
+        "phân_tích_ngày_giờ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isoformat",
+      "category": "dot_methods",
+      "variants": [
+        "dạng iso",
+        "dạng_iso",
+        "chuỗi iso",
+        "chuỗi_iso"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "timestamp",
+      "category": "dot_methods",
+      "variants": [
+        "dấu thời gian",
+        "dấu_thời_gian",
+        "đổi thành epoch",
+        "đổi_thành_epoch"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "date",
+      "category": "dot_methods",
+      "variants": [
+        "ngày",
+        "lấy ngày",
+        "lấy_ngày"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "time",
+      "category": "dot_methods",
+      "variants": [
+        "giờ",
+        "lấy giờ",
+        "lấy_giờ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "year",
+      "category": "dot_methods",
+      "variants": [
+        "năm",
+        "lấy năm",
+        "lấy_năm"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "month",
+      "category": "dot_methods",
+      "variants": [
+        "tháng",
+        "lấy tháng",
+        "lấy_tháng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "day",
+      "category": "dot_methods",
+      "variants": [
+        "ngày trong tháng",
+        "ngày_trong_tháng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "hour",
+      "category": "dot_methods",
+      "variants": [
+        "giờ trong ngày",
+        "giờ_trong_ngày"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "minute",
+      "category": "dot_methods",
+      "variants": [
+        "phút",
+        "lấy phút",
+        "lấy_phút"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "second",
+      "category": "dot_methods",
+      "variants": [
+        "giây",
+        "lấy giây",
+        "lấy_giây"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "microsecond",
+      "category": "dot_methods",
+      "variants": [
+        "micro giây",
+        "micro_giây",
+        "phần triệu giây",
+        "phần_triệu_giây"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "weekday",
+      "category": "dot_methods",
+      "variants": [
+        "thứ trong tuần",
+        "thứ_trong_tuần",
+        "số thứ",
+        "số_thứ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isoweekday",
+      "category": "dot_methods",
+      "variants": [
+        "thứ iso",
+        "thứ_iso",
+        "thứ theo iso",
+        "thứ_theo_iso"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isocalendar",
+      "category": "dot_methods",
+      "variants": [
+        "lịch iso",
+        "lịch_iso",
+        "bộ lịch iso",
+        "bộ_lịch_iso"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "astimezone",
+      "category": "dot_methods",
+      "variants": [
+        "đổi múi giờ",
+        "đổi_múi_giờ",
+        "chuyển múi giờ",
+        "chuyển_múi_giờ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "total_seconds",
+      "category": "dot_methods",
+      "variants": [
+        "tổng số giây",
+        "tổng_số_giây",
+        "đổi thành giây",
+        "đổi_thành_giây"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "days",
+      "category": "dot_methods",
+      "variants": [
+        "số ngày",
+        "số_ngày",
+        "tổng ngày",
+        "tổng_ngày"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "seconds",
+      "category": "dot_methods",
+      "variants": [
+        "số giây",
+        "số_giây",
+        "tổng giây",
+        "tổng_giây"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "microseconds",
+      "category": "dot_methods",
+      "variants": [
+        "số micro giây",
+        "số_micro_giây",
+        "tổng micro giây",
+        "tổng_micro_giây"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "sleep",
+      "category": "dot_methods",
+      "variants": [
+        "tạm_dừng",
+        "ngủ",
+        "chờ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "group",
+      "category": "dot_methods",
+      "variants": [
+        "nhóm",
+        "lấy nhóm",
+        "lấy_nhóm",
+        "kết quả nhóm",
+        "kết_quả_nhóm"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "groups",
+      "category": "dot_methods",
+      "variants": [
+        "các nhóm",
+        "các_nhóm",
+        "toàn bộ nhóm",
+        "toàn_bộ_nhóm"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "groupdict",
+      "category": "dot_methods",
+      "variants": [
+        "từ điển nhóm",
+        "từ_điển_nhóm",
+        "nhóm có tên",
+        "nhóm_có_tên"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "start",
+      "category": "dot_methods",
+      "variants": [
+        "bắt đầu",
+        "bắt_đầu",
+        "khởi chạy",
+        "khởi_chạy",
+        "bắt đầu chạy",
+        "bắt_đầu_chạy"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "end",
+      "category": "dot_methods",
+      "variants": [
+        "vị trí kết thúc",
+        "vị_trí_kết_thúc",
+        "điểm kết thúc",
+        "điểm_kết_thúc"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "span",
+      "category": "dot_methods",
+      "variants": [
+        "khoảng khớp",
+        "khoảng_khớp",
+        "đoạn khớp",
+        "đoạn_khớp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "expand",
+      "category": "dot_methods",
+      "variants": [
+        "mở rộng mẫu",
+        "mở_rộng_mẫu",
+        "khai triển",
+        "khai_triển"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "digest",
+      "category": "dot_methods",
+      "variants": [
+        "giá trị băm",
+        "giá_trị_băm",
+        "tóm tắt nhị phân",
+        "tóm_tắt_nhị_phân"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "hexdigest",
+      "category": "dot_methods",
+      "variants": [
+        "băm hex",
+        "băm_hex",
+        "chuỗi băm hex",
+        "chuỗi_băm_hex"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "execute",
+      "category": "dot_methods",
+      "variants": [
+        "thực thi",
+        "thực_thi",
+        "chạy truy vấn",
+        "chạy_truy_vấn"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "executemany",
+      "category": "dot_methods",
+      "variants": [
+        "thực thi nhiều",
+        "thực_thi_nhiều",
+        "chạy nhiều truy vấn",
+        "chạy_nhiều_truy_vấn"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "executescript",
+      "category": "dot_methods",
+      "variants": [
+        "thực thi script",
+        "thực_thi_script",
+        "chạy mã sql",
+        "chạy_mã_sql"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "fetchone",
+      "category": "dot_methods",
+      "variants": [
+        "lấy một hàng",
+        "lấy_một_hàng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "fetchmany",
+      "category": "dot_methods",
+      "variants": [
+        "lấy nhiều hàng",
+        "lấy_nhiều_hàng",
+        "đọc nhiều dòng",
+        "đọc_nhiều_dòng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "fetchall",
+      "category": "dot_methods",
+      "variants": [
+        "lấy tất cả hàng",
+        "lấy_tất_cả_hàng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "commit",
+      "category": "dot_methods",
+      "variants": [
+        "xác nhận",
+        "xác_nhận",
+        "lưu thay đổi",
+        "lưu_thay_đổi"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "rollback",
+      "category": "dot_methods",
+      "variants": [
+        "hoàn tác",
+        "hoàn_tác",
+        "quay lui",
+        "quay_lui"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "cursor",
+      "category": "dot_methods",
+      "variants": [
+        "con trỏ",
+        "con_trỏ",
+        "tạo con trỏ",
+        "tạo_con_trỏ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "connect",
+      "category": "dot_methods",
+      "variants": [
+        "kết nối",
+        "kết_nối",
+        "mở kết nối",
+        "mở_kết_nối"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertEqual",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định bằng",
+        "khẳng_định_bằng",
+        "kiểm tra bằng",
+        "kiểm_tra_bằng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertNotEqual",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định khác",
+        "khẳng_định_khác",
+        "kiểm tra khác",
+        "kiểm_tra_khác"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertTrue",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định đúng",
+        "khẳng_định_đúng",
+        "kiểm tra đúng",
+        "kiểm_tra_đúng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertFalse",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định sai",
+        "khẳng_định_sai",
+        "kiểm tra sai",
+        "kiểm_tra_sai"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertIn",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định có trong",
+        "khẳng_định_có_trong",
+        "kiểm tra thuộc",
+        "kiểm_tra_thuộc"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertNotIn",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định không có trong",
+        "khẳng_định_không_có_trong",
+        "kiểm tra không thuộc",
+        "kiểm_tra_không_thuộc"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertIsNone",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định rỗng",
+        "khẳng_định_rỗng",
+        "kiểm tra là rỗng",
+        "kiểm_tra_là_rỗng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertIsNotNone",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định không rỗng",
+        "khẳng_định_không_rỗng",
+        "kiểm tra khác rỗng",
+        "kiểm_tra_khác_rỗng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertRaises",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định phát lỗi",
+        "khẳng_định_phát_lỗi",
+        "kiểm tra ném lỗi",
+        "kiểm_tra_ném_lỗi"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertAlmostEqual",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định gần bằng",
+        "khẳng_định_gần_bằng",
+        "kiểm tra gần bằng",
+        "kiểm_tra_gần_bằng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertGreater",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định lớn hơn",
+        "khẳng_định_lớn_hơn",
+        "kiểm tra lớn hơn",
+        "kiểm_tra_lớn_hơn"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "assertLess",
+      "category": "dot_methods",
+      "variants": [
+        "khẳng định nhỏ hơn",
+        "khẳng_định_nhỏ_hơn",
+        "kiểm tra nhỏ hơn",
+        "kiểm_tra_nhỏ_hơn"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "setUp",
+      "category": "dot_methods",
+      "variants": [
+        "chuẩn bị",
+        "chuẩn_bị",
+        "thiết lập trước",
+        "thiết_lập_trước"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "tearDown",
+      "category": "dot_methods",
+      "variants": [
+        "dọn dẹp",
+        "dọn_dẹp",
+        "kết thúc sau",
+        "kết_thúc_sau"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "add_argument",
+      "category": "dot_methods",
+      "variants": [
+        "thêm tham số",
+        "thêm_tham_số",
+        "khai báo tham số",
+        "khai_báo_tham_số"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "add_parser",
+      "category": "dot_methods",
+      "variants": [
+        "thêm bộ phân tích",
+        "thêm_bộ_phân_tích",
+        "tạo lệnh con",
+        "tạo_lệnh_con"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "parse_args",
+      "category": "dot_methods",
+      "variants": [
+        "phân tích tham số",
+        "phân_tích_tham_số",
+        "đọc tham số",
+        "đọc_tham_số"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "parse_known_args",
+      "category": "dot_methods",
+      "variants": [
+        "phân tích tham số đã biết",
+        "phân_tích_tham_số_đã_biết",
+        "đọc tham số quen",
+        "đọc_tham_số_quen"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "add_mutually_exclusive_group",
+      "category": "dot_methods",
+      "variants": [
+        "nhóm loại trừ",
+        "nhóm_loại_trừ",
+        "nhóm chọn một",
+        "nhóm_chọn_một"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "format_help",
+      "category": "dot_methods",
+      "variants": [
+        "định dạng trợ giúp",
+        "định_dạng_trợ_giúp",
+        "tạo hướng dẫn",
+        "tạo_hướng_dẫn"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "is_alive",
+      "category": "dot_methods",
+      "variants": [
+        "còn sống",
+        "còn_sống",
+        "đang chạy",
+        "đang_chạy"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "daemon",
+      "category": "dot_methods",
+      "variants": [
+        "luồng nền",
+        "luồng_nền",
+        "chạy nền",
+        "chạy_nền"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "put",
+      "category": "dot_methods",
+      "variants": [
+        "đưa vào",
+        "đưa_vào",
+        "đặt vào hàng đợi",
+        "đặt_vào_hàng_đợi"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "get_nowait",
+      "category": "dot_methods",
+      "variants": [
+        "lấy không chờ",
+        "lấy_không_chờ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "task_done",
+      "category": "dot_methods",
+      "variants": [
+        "xong tác vụ",
+        "xong_tác_vụ",
+        "hoàn thành việc",
+        "hoàn_thành_việc"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "qsize",
+      "category": "dot_methods",
+      "variants": [
+        "kích thước hàng đợi",
+        "kích_thước_hàng_đợi",
+        "số phần tử chờ",
+        "số_phần_tử_chờ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "empty",
+      "category": "dot_methods",
+      "variants": [
+        "rỗng",
+        "hàng đợi rỗng",
+        "hàng_đợi_rỗng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "full",
+      "category": "dot_methods",
+      "variants": [
+        "đầy",
+        "hàng đợi đầy",
+        "hàng_đợi_đầy"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "extractall",
+      "category": "dot_methods",
+      "variants": [
+        "giải nén tất cả",
+        "giải_nén_tất_cả",
+        "trích xuất toàn bộ",
+        "trích_xuất_toàn_bộ"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "extract",
+      "category": "dot_methods",
+      "variants": [
+        "giải nén",
+        "giải_nén",
+        "trích xuất",
+        "trích_xuất"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "namelist",
+      "category": "dot_methods",
+      "variants": [
+        "danh sách tên",
+        "danh_sách_tên",
+        "liệt kê tên",
+        "liệt_kê_tên"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "getnames",
+      "category": "dot_methods",
+      "variants": [
+        "lấy tên",
+        "lấy_tên",
+        "danh sách thành viên",
+        "danh_sách_thành_viên"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "dump",
+      "category": "dot_methods",
+      "variants": [
+        "ghi đối tượng",
+        "ghi_đối_tượng",
+        "tuần tự hóa ra tệp",
+        "tuần_tự_hóa_ra_tệp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "load",
+      "category": "dot_methods",
+      "variants": [
+        "đọc đối tượng",
+        "đọc_đối_tượng",
+        "giải tuần tự từ tệp",
+        "giải_tuần_tự_từ_tệp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "dumps",
+      "category": "dot_methods",
+      "variants": [
+        "đóng gói",
+        "đóng_gói",
+        "tuần tự hóa",
+        "tuần_tự_hóa"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "loads",
+      "category": "dot_methods",
+      "variants": [
+        "mở gói",
+        "mở_gói",
+        "giải tuần tự",
+        "giải_tuần_tự"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "warn",
+      "category": "dot_methods",
+      "variants": [
+        "cảnh báo",
+        "cảnh_báo",
+        "phát cảnh báo",
+        "phát_cảnh_báo"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "simplefilter",
+      "category": "dot_methods",
+      "variants": [
+        "đặt bộ lọc",
+        "đặt_bộ_lọc",
+        "lọc cảnh báo",
+        "lọc_cảnh_báo"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "filterwarnings",
+      "category": "dot_methods",
+      "variants": [
+        "thiết lập lọc cảnh báo",
+        "thiết_lập_lọc_cảnh_báo"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "signature",
+      "category": "dot_methods",
+      "variants": [
+        "chữ ký hàm",
+        "chữ_ký_hàm",
+        "lấy chữ ký",
+        "lấy_chữ_ký"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "getmembers",
+      "category": "dot_methods",
+      "variants": [
+        "lấy thành viên",
+        "lấy_thành_viên",
+        "liệt kê thành viên",
+        "liệt_kê_thành_viên"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "getsource",
+      "category": "dot_methods",
+      "variants": [
+        "lấy mã nguồn",
+        "lấy_mã_nguồn",
+        "đọc mã nguồn",
+        "đọc_mã_nguồn"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isfunction",
+      "category": "dot_methods",
+      "variants": [
+        "là hàm",
+        "là_hàm",
+        "kiểm tra hàm",
+        "kiểm_tra_hàm"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "isclass",
+      "category": "dot_methods",
+      "variants": [
+        "là lớp",
+        "là_lớp",
+        "kiểm tra lớp",
+        "kiểm_tra_lớp"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "ismodule",
+      "category": "dot_methods",
+      "variants": [
+        "là module",
+        "là_module",
+        "kiểm tra module",
+        "kiểm_tra_module"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "wrap",
+      "category": "dot_methods",
+      "variants": [
+        "ngắt dòng",
+        "ngắt_dòng",
+        "bọc dòng",
+        "bọc_dòng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "fill",
+      "category": "dot_methods",
+      "variants": [
+        "điền dòng",
+        "điền_dòng",
+        "tạo đoạn ngắt dòng",
+        "tạo_đoạn_ngắt_dòng"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "dedent",
+      "category": "dot_methods",
+      "variants": [
+        "bỏ thụt lề",
+        "bỏ_thụt_lề",
+        "gỡ thụt lề",
+        "gỡ_thụt_lề"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    },
+    {
+      "target": "indent",
+      "category": "dot_methods",
+      "variants": [
+        "thêm thụt lề",
+        "thêm_thụt_lề",
+        "thụt lề",
+        "thụt_lề"
+      ],
+      "flags": {
+        "dot_only": true
+      },
+      "version": "5.3.0"
+    }
+  ],
+  "base": {
+    "sinh": "yield",
+    "siêu lớp": "metaclass",
+    "siêu_lớp": "metaclass"
+  }
+}

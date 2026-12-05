@@ -1,0 +1,8 @@
+# fib de quy (benchmark)
+def fib(n):
+    nếu n <= 1:
+        trả về n
+    trả về fib(n - 1) + fib(n - 2)
+
+kết_quả = fib(25)
+in(kết_quả)

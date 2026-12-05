@@ -1,0 +1,43 @@
+name: "🐛 Bug Report / Báo lỗi"
+description: "Report a bug in Kyn / Báo cáo lỗi khi chạy Kyn"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: "Runtime / Môi trường thực thi"
+      description: "Which runtime did the bug occur in? / Lỗi xảy ra ở runtime nào?"
+      options:
+        - "Node.js Engine (engine/)"
+        - "Python Bridge (kyn/)"
+        - "kyn.ml (Machine Learning)"
+        - "Browser Playground (playground/)"
+        - "LSP / Web IDE"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Describe the bug / Mô tả lỗi"
+      description: "Clear and concise description of what happened. / Mô tả ngắn gọn lỗi gặp phải."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Minimal Reproduction (.kyn) / Mã tái hiện lỗi"
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected vs Actual Behavior / Kết quả mong đợi & thực tế"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: "Environment / Môi trường"
+      placeholder: "e.g., Windows 11, Node 22.x, Python 3.12"
