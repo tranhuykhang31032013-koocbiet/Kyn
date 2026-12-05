@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/kyn-icon.png" alt="Kyn" width="96" />
+</p>
+
 # Kyn
 
 > **Zero-Docker Python-Ergonomic Sandbox Runtime for AI Agents & Edge Plugins — running natively on Node.js, Browsers, and WebAssembly with capability-based policies, `@wasm` hybrid JIT offload, execution tracing, and deterministic resource budgets.**

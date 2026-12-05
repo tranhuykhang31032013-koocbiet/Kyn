@@ -19,6 +19,7 @@ OutputBaseFilename=Kyn-Setup-windows-x64
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\..\..\assets\kyn-icon.ico
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
