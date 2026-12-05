@@ -61,7 +61,7 @@ jobs:
           $ver = ("${{ github.event.inputs.tag_name || github.ref_name }}" -replace '^v','')
           iscc /DMyAppVersion="$ver" scripts/packaging/windows/kyn.iss
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-dist
           path: |
@@ -116,7 +116,7 @@ jobs:
           printf "Package: kyn\nVersion: %s\nSection: devel\nPriority: optional\nArchitecture: amd64\nMaintainer: Khang <tranhuykhang31032013@gmail.com>\nDescription: Kyn Vietnamese Programming Language CLI, ML Framework and Standalone VM\n" "$DEB_VER" > pkg/DEBIAN/control
           dpkg-deb --build pkg dist/kyn_amd64.deb
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-dist
           path: |
@@ -164,7 +164,7 @@ jobs:
       - name: Package macOS .tar.gz
         run: tar -czf dist/kyn-macos-arm64.tar.gz -C dist kyn kyn-engine
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos-dist
           path: dist/kyn-macos-arm64.tar.gz
