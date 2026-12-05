@@ -60,17 +60,17 @@ ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
 # ─────────────────────────────────────────────────────────────────────────────
 
 def test_version_710_is_synchronized_everywhere() -> None:
-    assert kyn.__version__ == "1.0.1001"
-    assert KynTranspiler.VERSION == "1.0.1001"
+    assert kyn.__version__ == "1.1.1"
+    assert KynTranspiler.VERSION == "1.1.1"
 
     pyproject = (ROOT_DIR / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'version = "1.0.1001"' in pyproject
+    assert 'version = "1.1.1"' in pyproject
 
     readme = (ROOT_DIR / "README.md").read_text(encoding="utf-8")
-    assert "1.0.1001" in readme
+    assert "1.1.1" in readme
 
     changelog = (ROOT_DIR / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "1.0.1001" in changelog
+    assert "1.1.1" in changelog
 
     scaffold_src = (ROOT_DIR / "kyn" / "scaffold.py").read_text(encoding="utf-8")
     # 9.2+: single source of truth kyn/_version.py (BRIDGE_VERSION); literal-free by design
@@ -479,7 +479,7 @@ def test_html_exporter_embeds_live_transpiler(tmp_path: pathlib.Path) -> None:
     out_html = export_to_html(pvn_file)
 
     nội_dung = out_html.read_text(encoding="utf-8")
-    assert "Kyn v1.0.1001 Standalone" in nội_dung
+    assert "Kyn v1.1.1 Standalone" in nội_dung
     assert "const KYN_BASE_MAP" in nội_dung
     assert "const KYN_DOT_MAP" in nội_dung
     assert "function transpileKyn" in nội_dung

@@ -14,17 +14,30 @@ import { tryCompileWasmFunction } from './wasm_offload.mjs';
 const COLLECTION_LIMIT = 1_000_000;
 const fail = (type, message) => { throw new KynException(type, message); };
 const readFileBounded = (target, vm) => {
-  let fileSize = 0;
+  let fd;
   try {
-    const stat = fs.statSync(target);
-    fileSize = Number(stat.size || 0);
+    fd = fs.openSync(target, 'r');
+    const stat = fs.fstatSync(fd);
+    const fileSize = Number(stat.size || 0);
+    if (vm && typeof vm.allocateMemory === 'function') {
+      vm.allocateMemory(fileSize);
+    }
+    const buf = Buffer.allocUnsafe(fileSize);
+    let offset = 0;
+    while (offset < fileSize) {
+      const n = fs.readSync(fd, buf, offset, fileSize - offset, offset);
+      if (n === 0) break;
+      offset += n;
+    }
+    return buf.subarray(0, offset).toString('utf8');
   } catch (error) {
+    if (error instanceof KynException) throw error;
     fail('OSError', error.message);
+  } finally {
+    if (fd !== undefined) {
+      try { fs.closeSync(fd); } catch {}
+    }
   }
-  if (vm && typeof vm.allocateMemory === 'function') {
-    vm.allocateMemory(fileSize);
-  }
-  try { return fs.readFileSync(target, 'utf8'); } catch (error) { fail('OSError', error.message); }
 };
 const native = (name, fn) => new NativeFunction(name, fn);
 

@@ -1,6 +1,6 @@
 {
   "name": "kyn-engine",
-  "version": "1.0.1001",
+  "version": "1.1.1",
   "private": false,
   "description": "Kyn — Sandboxed, polyglot programming language running natively on Node.js, Browsers, and WebAssembly (WASM) with built-in step/memory budgets, optimizer, and LSP.",
   "type": "module",

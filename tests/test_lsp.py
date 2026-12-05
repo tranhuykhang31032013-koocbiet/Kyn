@@ -68,7 +68,7 @@ def test_initialize_capabilities() -> None:
     assert response is not None
     result = response["result"]
     assert result["serverInfo"]["name"] == "Kyn Language Server"
-    assert result["serverInfo"]["version"] == "1.0.1001"
+    assert result["serverInfo"]["version"] == "1.1.1"
     capabilities = result["capabilities"]
     assert capabilities["positionEncoding"] == "utf-16"
     assert capabilities["hoverProvider"] is True
@@ -242,4 +242,4 @@ def test_single_file_bundle_supports_lsp(tmp_path) -> None:
     )
     assert kết_quả.returncode == 0, kết_quả.stderr.decode("utf-8", "replace")
     messages = _đọc_khung(kết_quả.stdout)
-    assert messages[0]["result"]["serverInfo"]["version"] == "1.0.1001"
+    assert messages[0]["result"]["serverInfo"]["version"] == "1.1.1"

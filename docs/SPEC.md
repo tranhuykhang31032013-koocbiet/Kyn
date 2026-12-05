@@ -1,4 +1,4 @@
-# Kyn Language Specification (v1.0.1001)
+# Kyn Language Specification (v1.1.1)
 
 ## 1. Overview & Dual-Runtime Architecture
 

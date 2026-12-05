@@ -266,11 +266,11 @@ test('createSandbox enforces maxMemoryBytes on fs.read and updates vm.memoryByte
 test('CLI supports short flags (-s, -W, --mem, --steps, --time) and short subcommands (s, b -j, -v)', () => {
   const cliPath = path.resolve('engine/cli.mjs');
   const verOut = execFileSync(process.execPath, [cliPath, '-v'], { encoding: 'utf8' });
-  assert.match(verOut, /^Kyn 1\.0\.\d+/);
+  assert.match(verOut, /^Kyn \d+\.\d+\.\d+/);
 
   const benchOut = execFileSync(process.execPath, [cliPath, 'b', '-j'], { encoding: 'utf8' });
   const benchJson = JSON.parse(benchOut);
-  assert.match(String(benchJson.engine), /^1\.0\.\d+/);
+  assert.match(String(benchJson.engine), /^\d+\.\d+\.\d+/);
 
   const runOut = execFileSync(
     process.execPath,

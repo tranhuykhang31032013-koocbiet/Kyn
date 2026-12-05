@@ -8,9 +8,9 @@ từ phiên bản sản phẩm duy nhất này.
 
 from __future__ import annotations
 
-BRIDGE_VERSION = "1.0.1001"
-ML_VERSION = "1.0.1001"
-ENGINE_VERSION = "1.0.1001"
+BRIDGE_VERSION = "1.1.1"
+ML_VERSION = "1.1.1"
+ENGINE_VERSION = "1.1.1"
 __version__ = BRIDGE_VERSION
 
 __all__ = ["__version__", "BRIDGE_VERSION", "ML_VERSION", "ENGINE_VERSION"]

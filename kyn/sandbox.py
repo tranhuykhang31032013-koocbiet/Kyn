@@ -114,6 +114,7 @@ _FORBIDDEN_CALLS: frozenset[str] = frozenset(
         "type",
         "object",
         "memoryview",
+        "Formatter",
     }
 )
 
@@ -141,6 +142,10 @@ _FORBIDDEN_ATTRS: frozenset[str] = frozenset(
         "subclasses",
         "format",
         "format_map",
+        "Formatter",
+        "vformat",
+        "get_field",
+        "get_value",
         "sys",
         "os",
         "enum",
@@ -407,8 +412,11 @@ def _wrap_regex_module(mod: ModuleType) -> SimpleNamespace:
             timeout_sec = _SANDBOX_TIMEOUT_SEC.get()
             if rem <= 0:
                 raise TimeoutError(f"Thực thi sandbox vượt quá giới hạn thời gian {timeout_sec}s.")
-            if _is_risky_regex(pattern, s) and isinstance(extra.get("repl", ""), str):
-                payload = {"op": op, "pattern": pattern, "flags": int(flags), "string": s, **extra}
+            if _is_risky_regex(pattern, s):
+                is_str_repl = isinstance(extra.get("repl", ""), str)
+                probe_op = op if is_str_repl else "findall"
+                probe_extra = extra if is_str_repl else {}
+                payload = {"op": probe_op, "pattern": pattern, "flags": int(flags), "string": s, **probe_extra}
                 try:
                     proc = subprocess.run(
                         [sys.executable, "-c", _REGEX_SUBPROCESS_CODE],
@@ -422,12 +430,13 @@ def _wrap_regex_module(mod: ModuleType) -> SimpleNamespace:
                     raise TimeoutError(
                         f"Thực thi regex sandbox vượt quá giới hạn thời gian {timeout_sec}s."
                     ) from exc
-                data = _stdlib_json.loads(proc.stdout)
-                if op in ("match", "search", "fullmatch"):
-                    if not data.get("matched"):
-                        return None
-                    return _SubprocessMatch(data["groups"], (data["span"][0], data["span"][1]))
-                return data
+                if is_str_repl:
+                    data = _stdlib_json.loads(proc.stdout)
+                    if op in ("match", "search", "fullmatch"):
+                        if not data.get("matched"):
+                            return None
+                        return _SubprocessMatch(data["groups"], (data["span"][0], data["span"][1]))
+                    return data
         if op == "sub":
             return compiled.sub(extra["repl"], s, count=extra.get("count", 0))
         if op == "split":
@@ -629,6 +638,19 @@ def _safe_import(
         )
 
     mapped_root = _MODULE_ALIASES.get(root_mod, root_mod)
+    if mapped_root == "string":
+        return SimpleNamespace(
+            ascii_letters=_stdlib_string.ascii_letters,
+            ascii_lowercase=_stdlib_string.ascii_lowercase,
+            ascii_uppercase=_stdlib_string.ascii_uppercase,
+            digits=_stdlib_string.digits,
+            hexdigits=_stdlib_string.hexdigits,
+            octdigits=_stdlib_string.octdigits,
+            punctuation=_stdlib_string.punctuation,
+            whitespace=_stdlib_string.whitespace,
+            printable=_stdlib_string.printable,
+            capwords=_stdlib_string.capwords,
+        )
     if mapped_root != root_mod:
         parts = name.split(".")
         parts[0] = mapped_root

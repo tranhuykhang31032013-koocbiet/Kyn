@@ -27,3 +27,11 @@ test('isPrivateOrLoopbackHost chặn CGNAT, IPv6 multicast và IPv4-compatible',
   assert.equal(isPrivateOrLoopbackHost('ff02::1'), true);
   assert.equal(isPrivateOrLoopbackHost('::127.0.0.1'), true);
 });
+
+test('CLI hỗ trợ version --json (v -j)', () => {
+  const res = spawnSync(process.execPath, ['engine/cli.mjs', 'v', '-j'], { encoding: 'utf8' });
+  assert.equal(res.status, 0);
+  const data = JSON.parse(res.stdout);
+  assert.equal(data.name, 'kyn-engine');
+  assert.match(String(data.version), /^1\.\d+\.\d+/);
+});

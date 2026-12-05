@@ -133,6 +133,8 @@ def xavier_normal_(value: Tensor, gain: float = 1.0, generator: Generator | None
 
 
 def kaiming_uniform_(value: Tensor, a: float = 0.0, mode: str = "fan_in", generator: Generator | None = None) -> Tensor:
+    if mode not in ("fan_in", "fan_out"):
+        raise ValueError(f"mode không hợp lệ: {mode!r} (chỉ hỗ trợ 'fan_in' hoặc 'fan_out').")
     fan_in, fan_out = _fan_in_out(value)
     fan = fan_in if mode == "fan_in" else fan_out
     if fan <= 0:
@@ -142,6 +144,8 @@ def kaiming_uniform_(value: Tensor, a: float = 0.0, mode: str = "fan_in", genera
 
 
 def kaiming_normal_(value: Tensor, a: float = 0.0, mode: str = "fan_in", generator: Generator | None = None) -> Tensor:
+    if mode not in ("fan_in", "fan_out"):
+        raise ValueError(f"mode không hợp lệ: {mode!r} (chỉ hỗ trợ 'fan_in' hoặc 'fan_out').")
     fan_in, fan_out = _fan_in_out(value)
     fan = fan_in if mode == "fan_in" else fan_out
     if fan <= 0:

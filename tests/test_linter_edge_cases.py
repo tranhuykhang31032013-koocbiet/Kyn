@@ -144,6 +144,6 @@ def test_build_single_cli_check_does_not_create_dash_file(tmp_path: pathlib.Path
 def test_version_is_721() -> None:
     import kyn
 
-    assert kyn.__version__ == "1.0.1001"
-    assert "1.0.1001" in (ROOT_DIR / "README.md").read_text(encoding="utf-8")
-    assert "1.0.1001" in (ROOT_DIR / "pyproject.toml").read_text(encoding="utf-8")
+    assert kyn.__version__ == "1.1.1"
+    assert "1.1.1" in (ROOT_DIR / "README.md").read_text(encoding="utf-8")
+    assert "1.1.1" in (ROOT_DIR / "pyproject.toml").read_text(encoding="utf-8")

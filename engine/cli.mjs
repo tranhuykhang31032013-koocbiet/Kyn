@@ -336,7 +336,7 @@ export async function main(argv = process.argv.slice(2)) {
       process.stdout.write(t('cli.init_created', targetDir) + '\n');
       return 0;
     }
-    if (command === 'version') { process.stdout.write(`Kyn ${VERSION}\n`); return 0; }
+    if (command === 'version') { process.stdout.write(options.json ? JSON.stringify({ name: 'kyn-engine', version: VERSION }) + '\n' : `Kyn ${VERSION}\n`); return 0; }
     if (command === 'bench') return benchmark(options.json);
     if (command === 'doctor') return doctor(options.json);
     if (command === 'lsp') {

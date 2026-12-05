@@ -155,7 +155,7 @@ def test_html_exporter(tmp_path):
     export_to_html(pvn_file, out_html)
     assert out_html.is_file()
     content = out_html.read_text(encoding="utf-8")
-    assert "Kyn v1.0.1001 Standalone" in content
+    assert "Kyn v1.1.1 Standalone" in content
     assert "Xin chao tu HTML standalone" in content
 
 

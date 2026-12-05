@@ -22,4 +22,4 @@
 - **Crypto thuần stdlib (`kyn/crypto.py`):** Dùng PBKDF2-HMAC-SHA256 (600.000 vòng) + Encrypt-then-MAC; không thay thế `cryptography`/libsodium cho hệ thống yêu cầu chứng nhận bảo mật.
 
 ## Hỗ trợ phiên bản
-- Chỉ phiên bản mới nhất (`1.0.1001` / dòng `1.0.1001+`) nhận bản vá bảo mật.
+- Chỉ phiên bản mới nhất (`1.1.1` / dòng `1.1.1+`) nhận bản vá bảo mật.

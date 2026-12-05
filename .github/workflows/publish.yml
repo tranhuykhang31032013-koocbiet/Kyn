@@ -23,10 +23,14 @@ jobs:
         run: npm test
       - name: Publish to npm (if NPM_TOKEN configured)
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        if: ${{ env.NPM_TOKEN != '' }}
-        run: npm publish --access public
+          RAW_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        if: ${{ env.RAW_NPM_TOKEN != '' }}
+        run: |
+          CLEAN_TOKEN="$(printf '%s' "$RAW_NPM_TOKEN" | tr -d '[:space:]')"
+          echo "::add-mask::$CLEAN_TOKEN"
+          export NODE_AUTH_TOKEN="$CLEAN_TOKEN"
+          export NPM_TOKEN="$CLEAN_TOKEN"
+          npm publish --access public
       - name: Skip notice when NPM_TOKEN is unset
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

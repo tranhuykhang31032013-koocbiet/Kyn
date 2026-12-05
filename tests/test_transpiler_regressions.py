@@ -186,7 +186,7 @@ def test_a7_python_m_kyn_cli_entrypoint_and_execution() -> None:
         check=False,
     )
     assert proc.returncode == 0
-    assert "Kyn v1.0.1001" in proc.stdout
+    assert "Kyn v1.1.1" in proc.stdout
 
 
 def test_a7_ci_workflow_matrix_has_python_310_to_314() -> None:
