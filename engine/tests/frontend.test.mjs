@@ -183,15 +183,15 @@ test('comparison chains evaluate each middle once and skip later operands', () =
   assert.deepEqual(expression('a is not b not in c').operators, ['is not', 'not in']);
 });
 
-test('indented and one-line suites, Vietnamese aliases and printing parse', () => {
+test('indented and one-line suites and printing parse', () => {
   const code = compile(`x = 0
-nếu Đúng: x = 1; x += 2
-nếu không:
+if True: x = 1; x += 2
+else:
     x = 100
-in(x)
+print(x)
 `);
   const output = [];
-  const env = linear(code, { in(value) { output.push(value); return null; } });
+  const env = linear(code, { print(value) { output.push(value); return null; } });
   assert.equal(env.get('x'), 3n);
   assert.deepEqual(output, [3n]);
   assert.equal(parse('if False: pass\nelif True: pass\nelse: pass').body[0].branches.length, 2);
@@ -418,7 +418,7 @@ for i in [0, 1, 2, 3]:
         log.append("last")
 else:
     log.append("loop-else")
-in(log)
+print(log)
 `, { stdout(text) { output += text; } });
   assert.equal(output, "[0, 'else', 'first', 'second', 'last', 'first', 'second', 'last', 'first', 'second', 'last']\n");
 });
@@ -464,7 +464,7 @@ def skip_else():
         log.append("wrong else")
     finally:
         log.append("return finally")
-in(return_then_break(), error_then_return(), skip_else(), log)
+print(return_then_break(), error_then_return(), skip_else(), log)
 `, { stdout(text) { output += text; } });
   assert.equal(output, "9 11 3 ['continued', 1, 'after', 2, 'after', 'return finally']\n");
 });
@@ -482,7 +482,7 @@ def f():
     except ValueError:
         pass
     return 9
-in(f())
+print(f())
 `, { stdout(text) { output += text; } });
   assert.equal(output, '9\n');
 });
@@ -503,9 +503,9 @@ def declaring():
 def increment():
     global x
     x += 1
-in(outer()(), declaring()())
+print(outer()(), declaring()())
 increment()
-in(outer()(), x)
+print(outer()(), x)
 `, { stdout(text) { output += text; } });
   assert.equal(output, '5 5\n6 6\n');
 });
@@ -530,16 +530,16 @@ def use():
     except ValueError as error:
         text = str(error)
     return (total, text, m.sqrt(9))
-in(use())
+print(use())
 try:
-    in(error)
+    print(error)
 except NameError:
-    in("deleted")
+    print("deleted")
 x = [1, 2, 3]
 def comp():
     global x
     return [x * 2 for x in x]
-in(comp(), x)
+print(comp(), x)
 `, { stdout(text) { output += text; } });
   assert.match(output, /\(5, 'named', 3(?:\.0)?\)\ndeleted\n\[2, 4, 6\] \[1, 2, 3\]\n/u);
 });
@@ -573,8 +573,8 @@ for f in [unbound, lambda: deleted(1), empty_closure()]:
     try:
         f()
     except NameError:
-        in("unbound")
-in(initialized_nonlocal(), x, constants())
+        print("unbound")
+print(initialized_nonlocal(), x, constants())
 `, { stdout(text) { output += text; } });
   assert.equal(output, 'unbound\nunbound\nunbound\n7 99 2\n');
 });
@@ -595,9 +595,9 @@ def default():
 @decorator(1)
 @decorator(2)
 def f(x=default(), *, y=2): return x + y
-in(f(), f(y=4), log)
+print(f(), f(y=4), log)
 s = f"{{ok}} {f():04d} {'x'!r}"
-in(s)
+print(s)
 `, { stdout(text) { output += text; } });
   assert.equal(output, "7 9 [1, 2, 3, 12, 11]\n{ok} 0007 'x'\n");
 });
@@ -617,7 +617,7 @@ khác = 2
 if False: pass
 khác: khác = 3
 def echo(khác): return f"{khác}"
-in(b, a, echo(khác=8), khác)
+print(b, a, echo(khác=8), khác)
 `, { stdout(text) { output += text; } });
   assert.equal(output, '7 6 8 3\n');
   assert.equal(expression('a + b @ c ** d').right.op, '@');
@@ -632,7 +632,7 @@ test('scope-invalid control statements are rejected before execution', () => {
     'def f():\n    class C:\n        return 1\n',
     'while False: pass\nelse: continue\n',
     'def f():\n    x = 1\n    global x\n',
-    'def f():\n    in(x)\n    global x\n',
+    'def f():\n    print(x)\n    global x\n',
     'def outer():\n    x = 1\n    def inner():\n        x = 2\n        nonlocal x\n',
     'def f(): from helper import *',
   ]) syntaxError(source);
@@ -651,7 +651,7 @@ test('duplicate parameters, invalid argument ordering and malformed blocks are s
   ]) syntaxError(source);
 });
 
-test('unsupported features fail explicitly with Vietnamese diagnostics', () => {
+test('unsupported features fail explicitly with clear diagnostics', () => {
   for (const source of [
     'x = [*xs]', 'x = {**kw}',
     'with manager() as (a, b): pass',

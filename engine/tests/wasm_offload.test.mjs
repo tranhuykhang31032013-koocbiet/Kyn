@@ -130,7 +130,7 @@ spin()
 test('CLI --wasm-jit runs numeric workloads with WASM offload cleanly', () => {
   const out = execFileSync(
     process.execPath,
-    ['engine/cli.mjs', '--wasm-jit', '-c', 'def add3(a, b, c):\n    return a + b + c\nin(add3(10, 20, 12))'],
+    ['engine/cli.mjs', '--wasm-jit', '-c', 'def add3(a, b, c):\n    return a + b + c\nprint(add3(10, 20, 12))'],
     { encoding: 'utf8' },
   );
   assert.equal(out.trim(), '42');

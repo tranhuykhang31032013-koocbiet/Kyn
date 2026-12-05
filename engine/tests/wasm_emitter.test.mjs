@@ -9,29 +9,29 @@ import { instantiateWasm } from '../wasm_emitter.mjs';
 
 test('wasm_emitter compiles i32 arithmetic, loops and recursive functions to runnable WASM', async () => {
   const source = `
-hàm giai_thừa(n):
-    nếu n <= 1:
-        trả về 1
-    trả về n * giai_thừa(n - 1)
+def giai_thừa(n):
+    if n <= 1:
+        return 1
+    return n * giai_thừa(n - 1)
 
-hàm tổng_chẵn(n):
+def tổng_chẵn(n):
     tổng = 0
-    cho i trong range(1, n + 1):
-        nếu i % 2 != 0:
-            tiếp_tục
+    for i in range(1, n + 1):
+        if i % 2 != 0:
+            continue
         tổng += i
-    trả về tổng
+    return tổng
 
-hàm fib(n):
+def fib(n):
     a = 0
     b = 1
     i = 0
-    trong_khi i < n:
+    while i < n:
         t = a + b
         a = b
         b = t
         i += 1
-    trả về a
+    return a
 `;
   const { bytes, exports } = await instantiateWasm(source);
   assert.deepEqual([...bytes.slice(0, 4)], [0x00, 0x61, 0x73, 0x6d]);
@@ -43,12 +43,12 @@ hàm fib(n):
 
 test('wasm_emitter supports f64 floats, Linear Memory UTF-8 strings and host print imports', async () => {
   const source = `
-hàm diện_tích(r: số_thực) -> số_thực:
-    trả về 3.14 * r * r
+def diện_tích(r: số_thực) -> số_thực:
+    return 3.14 * r * r
 
-in("Xin chào Kyn WASM!")
-in(diện_tích(2.0))
-in(7 + 5)
+print("Xin chào Kyn WASM!")
+print(diện_tích(2.0))
+print(7 + 5)
 `;
   const { exports, stdout } = await instantiateWasm(source);
   assert.ok(Math.abs(exports['diện_tích'](2.0) - 12.56) < 1e-9);
@@ -60,7 +60,7 @@ test('CLI build --target wasm emits a valid instantiable .wasm file', async () =
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kyn-wasm-'));
   const srcFile = path.join(tmpDir, 'calc.kyn');
   const outFile = path.join(tmpDir, 'calc.wasm');
-  fs.writeFileSync(srcFile, 'hàm nhân_đôi(x):\n    trả về x * 2 + 1\n', 'utf8');
+  fs.writeFileSync(srcFile, 'def nhân_đôi(x):\n    return x * 2 + 1\n', 'utf8');
 
   const res = spawnSync(process.execPath, [cli, 'build', srcFile, '--target', 'wasm', '-o', outFile], { encoding: 'utf8' });
   assert.equal(res.status, 0, res.stderr);
@@ -74,13 +74,13 @@ test('CLI build --target wasm emits a valid instantiable .wasm file', async () =
 
 test('wasm_emitter supports local i32 array buffers, indexing, mutation and len()', async () => {
   const source = `
-hàm tổng_mảng():
+def tổng_mảng():
     a = [10, 20, 30, 40]
     a[1] = 99
     s = 0
-    cho i trong range(len(a)):
+    for i in range(len(a)):
         s += a[i]
-    trả về s
+    return s
 `;
   const { exports } = await instantiateWasm(source);
   assert.equal(exports['tổng_mảng'](), 10 + 99 + 30 + 40);

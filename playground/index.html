@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="./kyn-icon.png" />
-  <title>Kyn Browser Playground — Zero-Docker Sandbox &amp; @wasm JIT</title>
+  <title>Kyn Playground — Zero-Replay Portable Continuation VM (.ksnap)</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --border: #334155;
+      --bg: #0b1120;
+      --panel: #131c31;
+      --panel-alt: #18233c;
+      --border: #2a3958;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
+      --purple: #a855f7;
       --ok: #22c55e;
+      --warn: #f59e0b;
       --err: #ef4444;
     }
     * { box-sizing: border-box; }
@@ -27,53 +30,78 @@
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
-    .badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: #0284c7; color: #fff; }
-    .nav-links a { color: var(--accent); text-decoration: none; font-size: 0.9rem; margin-left: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .badge { font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; background: #0284c7; color: #fff; font-weight: 600; }
+    .badge.slim { background: #15803d; }
+    .nav-links a { color: var(--accent); text-decoration: none; font-size: 0.88rem; margin-left: 14px; }
     .toolbar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      padding: 10px 20px; background: #162032; border-bottom: 1px solid var(--border);
+      padding: 10px 20px; background: var(--panel-alt); border-bottom: 1px solid var(--border);
     }
-    select, button {
+    select, button, input[type="text"] {
       background: var(--panel); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 12px; border-radius: 6px; font-size: 0.88rem; cursor: pointer;
+      padding: 6px 11px; border-radius: 6px; font-size: 0.85rem;
     }
-    button.primary { background: var(--accent); color: #0f172a; font-weight: 600; border-color: var(--accent); }
+    select, button { cursor: pointer; }
+    button.primary { background: var(--accent); color: #0b1120; font-weight: 600; border-color: var(--accent); }
     button.primary:hover { background: var(--accent-hover); }
-    label.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+    button.fork-btn { background: var(--purple); color: #fff; font-weight: 600; border-color: var(--purple); }
+    label.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
     main {
-      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 20px;
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px 20px;
     }
-    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
     .pane {
       display: flex; flex-direction: column; background: var(--panel);
       border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
     }
     .pane-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 12px; background: #162032; border-bottom: 1px solid var(--border); font-size: 0.85rem; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 12px; background: var(--panel-alt); border-bottom: 1px solid var(--border); font-size: 0.84rem;
     }
-    .tabs { display: flex; gap: 6px; }
-    .tab-btn { padding: 4px 10px; font-size: 0.8rem; border-radius: 4px; }
-    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+    .pane-title { font-weight: 700; color: var(--text); }
+    .subbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 8px 12px; background: #10182b; border-bottom: 1px solid var(--border); font-size: 0.8rem;
+    }
     textarea {
-      flex: 1; min-height: 420px; width: 100%; border: none; resize: vertical;
-      background: #0b1120; color: #e2e8f0; padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.5;
+      width: 100%; border: none; resize: vertical;
+      background: #070b14; color: #e2e8f0; padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.48;
       outline: none;
     }
+    #editor { min-height: 250px; border-bottom: 1px solid var(--border); }
+    #snapInput { min-height: 120px; border-bottom: 1px solid var(--border); font-size: 12px; color: #7dd3fc; }
     pre {
-      flex: 1; margin: 0; padding: 14px; overflow: auto; min-height: 420px; max-height: 70vh;
-      background: #0b1120; color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5;
+      margin: 0; padding: 12px; overflow: auto; min-height: 150px; max-height: 260px;
+      background: #070b14; color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.45;
       white-space: pre-wrap; word-break: break-word;
     }
+    .tabs { display: flex; gap: 6px; }
+    .tab-btn { padding: 4px 10px; font-size: 0.78rem; border-radius: 4px; }
+    .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 600; }
+    .branch-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px;
+      background: #0b1120; border-top: 1px solid var(--border); flex: 1;
+    }
+    @media (max-width: 640px) { .branch-grid { grid-template-columns: 1fr; } }
+    .branch-box {
+      display: flex; flex-direction: column; border: 1px solid var(--border);
+      border-radius: 6px; background: var(--panel); overflow: hidden;
+    }
+    .branch-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 8px; background: var(--panel-alt); border-bottom: 1px solid var(--border); font-size: 0.78rem;
+    }
+    .branch-head input { flex: 1; min-width: 60px; padding: 4px 7px; font-size: 0.78rem; }
     .stats {
-      display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 12px; font-size: 0.82rem;
-      background: #162032; border-top: 1px solid var(--border); color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 12px; font-size: 0.78rem;
+      background: var(--panel-alt); border-top: 1px solid var(--border); color: var(--muted);
     }
     .stats strong { color: var(--text); }
     .status-ok { color: var(--ok); font-weight: 600; }
+    .status-warn { color: var(--warn); font-weight: 600; }
     .status-err { color: var(--err); font-weight: 600; }
   </style>
 </head>
@@ -81,65 +109,96 @@
   <header>
     <div class="brand">
       <img src="./kyn-icon.png" alt="Kyn" width="28" height="28" style="border-radius:6px;display:block;" />
-      <span>Kyn Browser Playground 🇻🇳</span>
-      <span class="badge" id="versionBadge">ESM + @wasm JIT</span>
+      <span>Kyn — Zero-Replay Portable Continuation VM (<code>.ksnap</code>)</span>
+      <span class="badge" id="versionBadge">Trampoline VM</span>
+      <span class="badge slim" id="slimBadge">Slim .ksnap: -</span>
     </div>
     <div class="nav-links">
       <a href="https://github.com/tranhuykhang31032013-koocbiet/Kyn" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/tranhuykhang31032013-koocbiet/Kyn/blob/main/README.md" target="_blank" rel="noopener">Docs (EN)</a>
-      <a href="https://github.com/tranhuykhang31032013-koocbiet/Kyn/blob/main/README.vi.md" target="_blank" rel="noopener">Tài liệu (VI)</a>
+      <a href="https://github.com/tranhuykhang31032013-koocbiet/Kyn/blob/main/docs/SPEC.md" target="_blank" rel="noopener">Spec</a>
     </div>
   </header>
 
   <div class="toolbar">
-    <select id="sampleSelect" aria-label="Chọn ví dụ">
-      <option value="__hello__">Ví dụ nhanh: Closure &amp; Pipeline</option>
-      <option value="__wasm_offload__">⚡ @wasm Hybrid Offload (Checked i64 + Fallback)</option>
-      <option value="__ai_sandbox__">🛡 AI Sandbox Policy (maxSteps / Trace / Memory)</option>
-      <option value="demo_independent_engine.kyn">demo_independent_engine.kyn</option>
+    <select id="sampleSelect" aria-label="Preset">
+      <option value="__multiframe__">Multi-Frame Loop + Defer + suspend()</option>
+      <option value="__agent_fork__">AI Agent Branching (fork &amp; resume)</option>
+      <option value="__preempt__">Co-operative Auto-Preempt (--max-steps)</option>
       <option value="demo_modern_syntax.kyn">demo_modern_syntax.kyn</option>
       <option value="demo_functional_pipeline.kyn">demo_functional_pipeline.kyn</option>
-      <option value="demo_wasm_numeric.kyn">demo_wasm_numeric.kyn (WASM Kernel)</option>
     </select>
-    <button id="runBtn" class="primary">▶ Run (Ctrl+Enter)</button>
-    <button id="wasmBtn">⚡ Compile &amp; Run Pure WASM</button>
+    <button id="runFreezeBtn" class="primary">▶ Run / Freeze</button>
+    <button id="preemptBtn">⏱ Preempt (Slice)</button>
     <button id="compileBtn">⚙ Disassemble</button>
-    <button id="clearBtn">✕ Clear</button>
-    <label class="toggle"><input type="checkbox" id="optToggle" /> Optimize (--opt)</label>
-    <label class="toggle"><input type="checkbox" id="wasmOffloadToggle" checked /> @wasm Offload</label>
-    <label class="toggle"><input type="checkbox" id="traceToggle" checked /> Execution Trace</label>
-    <select id="maxStepsSelect" aria-label="Giới hạn bước">
+    <button id="wasmBtn">⚡ Pure WASM</button>
+    <label class="toggle"><input type="checkbox" id="optToggle" /> Optimize</label>
+    <label class="toggle"><input type="checkbox" id="includeChunksToggle" /> Include Chunks (Full)</label>
+    <select id="maxStepsSelect" aria-label="Step Budget">
       <option value="1000000" selected>maxSteps: 1,000,000</option>
-      <option value="50000">maxSteps: 50,000</option>
-      <option value="5000">maxSteps: 5,000 (Strict)</option>
+      <option value="5000">maxSteps: 5,000</option>
+      <option value="120">maxSteps: 120 (Slice)</option>
     </select>
   </div>
 
   <main>
+    <!-- LEFT PANE: ORIGIN VM -->
     <section class="pane">
       <div class="pane-header">
-        <span>Source Editor (.kyn)</span>
-        <span id="editorMeta">0 lines</span>
+        <span class="pane-title">1. Origin VM (Browser)</span>
+        <span id="originStatus" class="status-ok">Ready</span>
       </div>
       <textarea id="editor" spellcheck="false"></textarea>
-    </section>
-
-    <section class="pane">
-      <div class="pane-header">
+      <div class="subbar">
         <div class="tabs">
-          <button class="tab-btn active" data-tab="stdout">stdout</button>
-          <button class="tab-btn" data-tab="trace">Execution Trace</button>
-          <button class="tab-btn" data-tab="bytecode">Bytecode Disassembly</button>
+          <button class="tab-btn active" data-tab="stdout">Origin stdout</button>
+          <button class="tab-btn" data-tab="ksnap">.ksnap JSON</button>
+          <button class="tab-btn" data-tab="bytecode">Bytecode</button>
         </div>
-        <span id="statusText">Ready</span>
+        <span id="editorMeta" style="margin-left:auto;color:var(--muted);">0 lines</span>
       </div>
-      <pre id="outputPre"></pre>
+      <pre id="originPre"></pre>
       <div class="stats">
         <span>Steps: <strong id="statSteps">0</strong></span>
         <span>Memory: <strong id="statMemory">0 B</strong></span>
-        <span>WASM Hits: <strong id="statWasmHits">0</strong></span>
-        <span>Wall Time: <strong id="statTime">0 ms</strong></span>
-        <span>Tokens: <strong id="statTokens">-</strong></span>
+        <span>Slim .ksnap: <strong id="statSlimBytes">-</strong></span>
+        <span>Full .ksnap: <strong id="statFullBytes">-</strong></span>
+        <span>Time: <strong id="statTime">0 ms</strong></span>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: TARGET VM (ISOLATED / FORKED) -->
+    <section class="pane">
+      <div class="pane-header">
+        <span class="pane-title">2. Target VM (Brand-New Isolated VM / Fork)</span>
+        <span id="targetStatus" class="status-ok">Waiting for .ksnap</span>
+      </div>
+      <div class="subbar">
+        <span>Portable <code>.ksnap</code> Payload</span>
+        <button id="forkResumeBtn" class="fork-btn" style="margin-left:auto;">⑂ Fork &amp; Resume A + B</button>
+      </div>
+      <textarea id="snapInput" spellcheck="false" placeholder="Freeze or Preempt on the Origin VM to populate .ksnap here..."></textarea>
+      <div class="branch-grid">
+        <div class="branch-box">
+          <div class="branch-head">
+            <strong>Branch A</strong>
+            <input id="valA" type="text" value="500" aria-label="Branch A resumeValue" />
+            <button id="resumeABtn" class="primary">Resume A</button>
+          </div>
+          <pre id="outA"></pre>
+        </div>
+        <div class="branch-box">
+          <div class="branch-head">
+            <strong>Branch B</strong>
+            <input id="valB" type="text" value="99" aria-label="Branch B resumeValue" />
+            <button id="resumeBBtn" class="primary">Resume B</button>
+          </div>
+          <pre id="outB"></pre>
+        </div>
+      </div>
+      <div class="stats">
+        <span>Branch A Steps: <strong id="stepsA">-</strong></span>
+        <span>Branch B Steps: <strong id="stepsB">-</strong></span>
+        <span>Zero-Replay: <strong>Pre-freeze steps never re-run</strong></span>
       </div>
     </section>
   </main>

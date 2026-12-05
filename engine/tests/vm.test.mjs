@@ -135,23 +135,23 @@ test('dict/set structural keys and explicit attribute allowlists deny host proto
   langError('AttributeError', () => getAttr(module, 'constructor'));
 });
 
-test('essential bilingual list, string, dictionary and set methods', () => {
+test('essential list, string, dictionary and set methods', () => {
   const vm = new VirtualMachine();
   const list = [1n];
-  assert.equal(vm.call(getAttr(list, 'thêm'), [2n]), null);
-  vm.call(getAttr(list, 'mở_rộng'), [new KynTuple([3n, 4n])]);
-  assert.equal(vm.call(getAttr(list, 'lấy_ra')), 4n);
+  assert.equal(vm.call(getAttr(list, 'append'), [2n]), null);
+  vm.call(getAttr(list, 'extend'), [new KynTuple([3n, 4n])]);
+  assert.equal(vm.call(getAttr(list, 'pop')), 4n);
   assert.deepEqual(list, [1n, 2n, 3n]);
   assert.equal(vm.call(getAttr('a😀bc', 'find'), ['b']), 2n);
-  assert.deepEqual(vm.call(getAttr(' a  b c ', 'tách'), [null, 1n]), ['a', 'b c ']);
-  assert.equal(vm.call(getAttr('-', 'nối'), [['a', '😀']]), 'a-😀');
+  assert.deepEqual(vm.call(getAttr(' a  b c ', 'split'), [null, 1n]), ['a', 'b c ']);
+  assert.equal(vm.call(getAttr('-', 'join'), [['a', '😀']]), 'a-😀');
   assert.equal(vm.call(getAttr('abc', 'replace'), ['', '_', 2n]), '_a_bc');
   const dict = new Map();
   vm.call(getAttr(dict, 'update'), [], new Map([['__proto__', 4n]]));
-  assert.equal(vm.call(getAttr(dict, 'lấy'), ['__proto__']), 4n);
+  assert.equal(vm.call(getAttr(dict, 'get'), ['__proto__']), 4n);
   const set = new Set();
-  vm.call(getAttr(set, 'thêm'), [1n]);
-  vm.call(getAttr(set, 'mở_rộng'), [[1, 2n]]);
+  vm.call(getAttr(set, 'add'), [1n]);
+  vm.call(getAttr(set, 'update'), [[1, 2n]]);
   assert.equal(set.size, 2);
 });
 

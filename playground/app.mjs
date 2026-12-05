@@ -1,109 +1,130 @@
-import { runKynSource, compileKynSource, runKynAsWasm } from './browser_runtime.mjs';
+import {
+  compileKynSource,
+  freezeKynSource,
+  forkKynSnapshot,
+  resumeKynSnapshot,
+  runKynAsWasm,
+} from './browser_runtime.mjs';
 
-const DEFAULT_SAMPLE = `hằng TÊN = "Kyn Browser VM"
+const MULTIFRAME_SAMPLE = `# Multi-frame loop with closure, LIFO defer, and suspend()
+# Steps 0..4 run ONCE on Origin VM, then resume on a brand-new Target VM!
 
-hàm giai_thừa(n):
-    nếu n <= 1:
-        trả về 1
-    trả về n * giai_thừa(n - 1)
+def make_acc(base):
+    acc = base
+    def add(x):
+        nonlocal acc
+        acc += x
+        return acc
+    return add
 
-kết_quả = [giai_thừa(i) cho i trong range(1, 8)]
-in(TÊN)
-in("Giai thừa 1..7:", kết_quả)
-in("Tổng:", 100 |> (x => x * 2))
+def inner(limit, updater):
+    defer print("defer: inner cleanup")
+    total = 0
+    for i in range(limit):
+        if i == 2:
+            print("-> suspending at i=2, waiting for resumeValue")
+            injected = suspend("wait_human")
+            total += injected
+            print(f"-> resumed with {injected}, continuing i=2")
+        else:
+            v = updater(i)
+            total += v
+            print(f"step i={i}, acc={v}, total={total}")
+    return total
+
+def outer():
+    defer print("defer: outer cleanup")
+    up = make_acc(10)
+    return inner(4, up)
+
+print("final:", outer())
 `;
 
-const WASM_OFFLOAD_SAMPLE = `# @wasm Hybrid Offload: hàm thuần số chạy trong WebAssembly i64 có Fuel Metering
-# Khi vượt ngưỡng 64-bit, VM tự động fallback sạch về BigInt!
+const AGENT_FORK_SAMPLE = `# AI Agent Forking: run up to suspend(), fork .ksnap into Branch A & B
+history = ["init"]
 
-@wasm
-hàm fib(n):
-    nếu n <= 1:
-        trả về n
-    trả về fib(n - 1) + fib(n - 2)
+def agent_step(x):
+    history.append(f"before:{x}")
+    print(f"Origin ran: before:{x}")
+    choice = suspend({"prompt": "choose_multiplier", "x": x})
+    history.append(f"after:{choice}")
+    print(f"Resumed branch -> choice={choice}, result={x * choice}, history={history}")
+    return x * choice
 
-@wasm
-hàm nhân_lớn(a, b):
-    trả về a * b
-
-in("fib(16) qua @wasm:", fib(16))
-in("100000 * 100000 (không tràn i32):", nhân_lớn(100000, 100000))
-in("2 ** 80 (tự động fallback BigInt):", nhân_lớn(2 ** 40, 2 ** 40))
+agent_step(10)
 `;
 
-const AI_SANDBOX_SAMPLE = `# AI Sandbox Policy: giới hạn bước (maxSteps), bộ nhớ & ghi Execution Trace
-# Thử chọn "maxSteps: 5,000 (Strict)" trên thanh công cụ để xem ngắt vòng lặp tức thì!
-
-hàm tính_tổng(n):
-    tổng = 0
-    cho i trong range(n):
-        tổng += i
-    trả về tổng
-
-in("Tổng 0..99:", tính_tổng(100))
-in("Tổng 0..999:", tính_tổng(1000))
+const PREEMPT_SAMPLE = `# Co-operative Auto-Preemption: select maxSteps=120 & click "Preempt (Slice)"
+total = 0
+for i in range(1, 51):
+    total += i * i
+print("Sum of squares 1..50:", total)
 `;
 
 const PRESETS = {
-  __hello__: DEFAULT_SAMPLE,
-  __wasm_offload__: WASM_OFFLOAD_SAMPLE,
-  __ai_sandbox__: AI_SANDBOX_SAMPLE,
+  __multiframe__: MULTIFRAME_SAMPLE,
+  __agent_fork__: AGENT_FORK_SAMPLE,
+  __preempt__: PREEMPT_SAMPLE,
 };
 
 const editor = document.getElementById('editor');
 const sampleSelect = document.getElementById('sampleSelect');
-const runBtn = document.getElementById('runBtn');
+const runFreezeBtn = document.getElementById('runFreezeBtn');
+const preemptBtn = document.getElementById('preemptBtn');
 const compileBtn = document.getElementById('compileBtn');
 const wasmBtn = document.getElementById('wasmBtn');
-const clearBtn = document.getElementById('clearBtn');
 const optToggle = document.getElementById('optToggle');
-const wasmOffloadToggle = document.getElementById('wasmOffloadToggle');
-const traceToggle = document.getElementById('traceToggle');
+const includeChunksToggle = document.getElementById('includeChunksToggle');
 const maxStepsSelect = document.getElementById('maxStepsSelect');
-const outputPre = document.getElementById('outputPre');
-const statusText = document.getElementById('statusText');
+const originPre = document.getElementById('originPre');
+const originStatus = document.getElementById('originStatus');
+const targetStatus = document.getElementById('targetStatus');
 const versionBadge = document.getElementById('versionBadge');
+const slimBadge = document.getElementById('slimBadge');
 const statSteps = document.getElementById('statSteps');
 const statMemory = document.getElementById('statMemory');
-const statWasmHits = document.getElementById('statWasmHits');
+const statSlimBytes = document.getElementById('statSlimBytes');
+const statFullBytes = document.getElementById('statFullBytes');
 const statTime = document.getElementById('statTime');
-const statTokens = document.getElementById('statTokens');
 const editorMeta = document.getElementById('editorMeta');
+const snapInput = document.getElementById('snapInput');
+const valA = document.getElementById('valA');
+const valB = document.getElementById('valB');
+const resumeABtn = document.getElementById('resumeABtn');
+const resumeBBtn = document.getElementById('resumeBBtn');
+const forkResumeBtn = document.getElementById('forkResumeBtn');
+const outA = document.getElementById('outA');
+const outB = document.getElementById('outB');
+const stepsA = document.getElementById('stepsA');
+const stepsB = document.getElementById('stepsB');
 const tabButtons = [...document.querySelectorAll('.tab-btn')];
 
 let activeTab = 'stdout';
 let lastStdout = '';
-let lastTrace = '';
+let lastKsnap = '';
 let lastDisassembly = '';
 
 function formatBytes(bytes) {
   if (!bytes) return '0 B';
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(2)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function formatTrace(entries) {
-  if (!entries || !entries.length) {
-    return '(Chưa có Execution Trace — hãy bật "Execution Trace" và nhấn Run)';
-  }
-  return entries
-    .map((entry, idx) => {
-      const tag = entry.wasm ? '[WASM]' : '[VM]  ';
-      const detail = entry.call
-        ? `call ${entry.call}(${Array.isArray(entry.args) ? entry.args.join(', ') : ''})`
-        : entry.stdout !== undefined
-          ? `stdout: ${JSON.stringify(entry.stdout)}`
-          : `line ${entry.line ?? '-'}`;
-      return `#${String(idx + 1).padStart(3, '0')} ${tag} step=${entry.step ?? 0} mem=${formatBytes(entry.memoryBytes || 0)} | ${detail}`;
-    })
-    .join('\n');
+function parseResumeInput(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s || s === 'None' || s === 'null') return null;
+  if (s === 'True' || s === 'true') return true;
+  if (s === 'False' || s === 'false') return false;
+  if (/^[+-]?\d+$/u.test(s)) return BigInt(s);
+  if (/^[+-]?\d+\.\d+$/u.test(s)) return Number(s);
+  try { return JSON.parse(s); } catch { return s; }
 }
 
-function renderOutput() {
-  if (activeTab === 'stdout') outputPre.textContent = lastStdout;
-  else if (activeTab === 'trace') outputPre.textContent = lastTrace;
-  else outputPre.textContent = lastDisassembly;
+function renderOrigin() {
+  if (activeTab === 'stdout') originPre.textContent = lastStdout;
+  else if (activeTab === 'ksnap') originPre.textContent = lastKsnap;
+  else originPre.textContent = lastDisassembly;
   tabButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === activeTab));
 }
 
@@ -112,60 +133,96 @@ function updateMeta() {
   editorMeta.textContent = `${lines} lines · ${editor.value.length} chars`;
 }
 
-function setStatus(ok, label) {
-  statusText.textContent = label;
-  statusText.className = ok ? 'status-ok' : 'status-err';
+function setStatus(el, cls, label) {
+  el.textContent = label;
+  el.className = cls;
 }
 
-function executeRun() {
+function runOrigin({ autoPreempt = false } = {}) {
   const optimize = optToggle.checked;
-  const wasmOffload = wasmOffloadToggle.checked;
-  const trace = traceToggle.checked;
+  const includeChunks = includeChunksToggle.checked;
   const maxSteps = Number(maxStepsSelect.value) || 1_000_000;
-  const res = runKynSource(editor.value, { optimize, wasmOffload, trace, traceLimit: 200, maxSteps });
+  const res = freezeKynSource(editor.value, { optimize, maxSteps, autoPreempt, includeChunks });
   const compiled = compileKynSource(editor.value, { optimize });
   if (compiled.ok && compiled.version && versionBadge) {
-    versionBadge.textContent = `v${compiled.version} · ESM + @wasm JIT`;
+    versionBadge.textContent = `v${compiled.version} · Trampoline VM`;
   }
-  statTokens.textContent = compiled.ok ? String(compiled.tokensCount) : '-';
   statSteps.textContent = String(res.stats?.steps ?? res.steps ?? 0);
   statMemory.textContent = formatBytes(res.stats?.memoryBytes ?? 0);
-  statWasmHits.textContent = String(res.stats?.wasmHits ?? 0);
   statTime.textContent = `${res.stats?.wallTimeMs ?? res.durationMs} ms`;
   lastDisassembly = res.disassembly || compiled.disassembly || '';
-  lastTrace = formatTrace(res.trace);
-  if (res.ok) {
-    lastStdout = res.stdout || '(no stdout)';
-    setStatus(true, 'OK');
-  } else {
+
+  if (!res.ok) {
     lastStdout = (res.stdout ? res.stdout + '\n' : '') + 'ERROR:\n' + res.error;
-    setStatus(false, 'Error');
+    lastKsnap = '';
+    setStatus(originStatus, 'status-err', 'Error');
+    renderOrigin();
+    return;
+  }
+
+  lastStdout = res.stdout || '(no stdout before suspend)';
+  if (res.status === 'suspended') {
+    lastKsnap = JSON.stringify(JSON.parse(res.snapshotJson), null, 2);
+    snapInput.value = res.snapshotJson;
+    statSlimBytes.textContent = formatBytes(res.ksnapBytes);
+    statFullBytes.textContent = formatBytes(res.fullBytes);
+    slimBadge.textContent = `Slim .ksnap: ${formatBytes(res.ksnapBytes)}`;
+    setStatus(originStatus, 'status-warn', `Frozen (${res.reason})`);
+    setStatus(targetStatus, 'status-ok', 'Ready to Resume / Fork');
+  } else {
+    lastKsnap = '(Program completed without suspend or preemption)';
+    statSlimBytes.textContent = '-';
+    statFullBytes.textContent = '-';
+    slimBadge.textContent = 'Completed';
+    setStatus(originStatus, 'status-ok', 'Completed');
   }
   activeTab = 'stdout';
-  renderOutput();
+  renderOrigin();
 }
 
-function executeCompile() {
-  const optimize = optToggle.checked;
-  const res = compileKynSource(editor.value, { optimize });
-  statTokens.textContent = res.ok ? String(res.tokensCount) : '-';
-  if (res.ok) {
-    lastDisassembly = res.disassembly;
-    setStatus(true, `Compiled (${res.astStatements} stmts)`);
-  } else {
-    lastDisassembly = 'COMPILE ERROR:\n' + res.error;
-    setStatus(false, 'SyntaxError');
+function resumeBranch(branchLabel, inputEl, outEl, stepsEl) {
+  const snapJson = snapInput.value.trim();
+  if (!snapJson) {
+    outEl.textContent = 'No .ksnap payload loaded. Click "Run / Freeze" on Origin VM first.';
+    return;
   }
-  activeTab = 'bytecode';
-  renderOutput();
+  try {
+    const forked = forkKynSnapshot(snapJson);
+    const val = parseResumeInput(inputEl.value);
+    const maxSteps = Number(maxStepsSelect.value) || 1_000_000;
+    const res = resumeKynSnapshot(forked.snapshotJson, val, {
+      source: editor.value,
+      optimize: optToggle.checked,
+      maxSteps,
+      includeChunks: includeChunksToggle.checked,
+    });
+    stepsEl.textContent = String(res.steps ?? 0);
+    if (!res.ok) {
+      outEl.textContent = `ERROR:\n${res.error}`;
+      setStatus(targetStatus, 'status-err', `${branchLabel} Error`);
+      return;
+    }
+    if (res.status === 'suspended') {
+      outEl.textContent = `${res.stdout}\n[Suspended again: ${res.reason} (${formatBytes(res.ksnapBytes)})]`;
+      setStatus(targetStatus, 'status-warn', `${branchLabel} Suspended`);
+    } else {
+      outEl.textContent = res.stdout || '(completed with no stdout)';
+      setStatus(targetStatus, 'status-ok', `${branchLabel} Completed (${res.durationMs} ms)`);
+    }
+  } catch (err) {
+    outEl.textContent = `ERROR: ${err.message}`;
+    setStatus(targetStatus, 'status-err', `${branchLabel} Error`);
+  }
 }
 
 sampleSelect.addEventListener('change', async () => {
   const choice = sampleSelect.value;
   if (Object.hasOwn(PRESETS, choice)) {
     editor.value = PRESETS[choice];
+    if (choice === '__preempt__') maxStepsSelect.value = '120';
+    else maxStepsSelect.value = '1000000';
     updateMeta();
-    executeRun();
+    runOrigin({ autoPreempt: choice === '__preempt__' });
     return;
   }
   try {
@@ -173,64 +230,46 @@ sampleSelect.addEventListener('change', async () => {
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     editor.value = await resp.text();
   } catch (err) {
-    editor.value = `# Không tải được ${choice}: ${err.message}\n` + DEFAULT_SAMPLE;
+    editor.value = `# Failed to load ${choice}: ${err.message}\n` + MULTIFRAME_SAMPLE;
   }
   updateMeta();
-  executeRun();
+  runOrigin();
 });
 
 tabButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     activeTab = btn.dataset.tab;
-    renderOutput();
+    renderOrigin();
   });
 });
 
 editor.addEventListener('input', updateMeta);
-editor.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-    e.preventDefault();
-    executeRun();
-  } else if (e.key === 'Tab') {
-    e.preventDefault();
-    const start = editor.selectionStart;
-    const end = editor.selectionEnd;
-    editor.value = editor.value.slice(0, start) + '    ' + editor.value.slice(end);
-    editor.selectionStart = editor.selectionEnd = start + 4;
-    updateMeta();
-  }
+runFreezeBtn.addEventListener('click', () => runOrigin({ autoPreempt: false }));
+preemptBtn.addEventListener('click', () => runOrigin({ autoPreempt: true }));
+compileBtn.addEventListener('click', () => {
+  const res = compileKynSource(editor.value, { optimize: optToggle.checked });
+  lastDisassembly = res.ok ? res.disassembly : `COMPILE ERROR:\n${res.error}`;
+  setStatus(originStatus, res.ok ? 'status-ok' : 'status-err', res.ok ? `Compiled (${res.astStatements} stmts)` : 'SyntaxError');
+  activeTab = 'bytecode';
+  renderOrigin();
 });
-
-runBtn.addEventListener('click', executeRun);
-compileBtn.addEventListener('click', executeCompile);
 wasmBtn.addEventListener('click', async () => {
   const res = await runKynAsWasm(editor.value);
-  statSteps.textContent = res.ok ? `${res.wasmBytes} B` : '0';
-  statMemory.textContent = '-';
-  statWasmHits.textContent = res.ok ? '1' : '0';
-  statTime.textContent = `${res.durationMs} ms`;
-  if (res.ok) {
-    lastStdout = res.stdout || `(WASM executed cleanly: ${res.wasmBytes} bytes)`;
-    setStatus(true, `WASM OK (${res.wasmBytes} B)`);
-  } else {
-    lastStdout = 'WASM ERROR:\n' + res.error;
-    setStatus(false, 'WASM Error');
-  }
+  lastStdout = res.ok ? (res.stdout || `(WASM OK: ${res.wasmBytes} B)`) : `WASM ERROR:\n${res.error}`;
+  setStatus(originStatus, res.ok ? 'status-ok' : 'status-err', res.ok ? `WASM OK (${res.wasmBytes} B)` : 'WASM Error');
   activeTab = 'stdout';
-  renderOutput();
-});
-clearBtn.addEventListener('click', () => {
-  lastStdout = '';
-  lastTrace = '';
-  lastDisassembly = '';
-  statSteps.textContent = '0';
-  statMemory.textContent = '0 B';
-  statWasmHits.textContent = '0';
-  statTime.textContent = '0 ms';
-  setStatus(true, 'Cleared');
-  renderOutput();
+  renderOrigin();
 });
 
-editor.value = DEFAULT_SAMPLE;
+resumeABtn.addEventListener('click', () => resumeBranch('Branch A', valA, outA, stepsA));
+resumeBBtn.addEventListener('click', () => resumeBranch('Branch B', valB, outB, stepsB));
+forkResumeBtn.addEventListener('click', () => {
+  resumeBranch('Branch A', valA, outA, stepsA);
+  resumeBranch('Branch B', valB, outB, stepsB);
+});
+
+editor.value = MULTIFRAME_SAMPLE;
 updateMeta();
-executeRun();
+runOrigin();
+resumeBranch('Branch A', valA, outA, stepsA);
+resumeBranch('Branch B', valB, outB, stepsB);

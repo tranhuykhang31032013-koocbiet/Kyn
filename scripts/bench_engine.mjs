@@ -16,15 +16,15 @@ const engine = pathToFileURL(path.join(root, 'engine', 'index.mjs')).href;
 const { lex, parse, compile, run } = await import(engine);
 
 const SOURCE = `
-hàm fib(n):
-    nếu n < 2:
-        trả về n
-    trả về fib(n - 1) + fib(n - 2)
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
 
-tổng = 0
-cho i trong phạm_vi(200):
-    tổng += fib(i % 12) + i * i
-in_ra(tổng)
+total = 0
+for i in range(200):
+    total += fib(i % 12) + i * i
+print(total)
 `;
 
 function median(values) {

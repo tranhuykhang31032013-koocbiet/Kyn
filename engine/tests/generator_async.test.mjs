@@ -8,52 +8,52 @@ function execute(source) {
   return { env, output };
 }
 
-test('generator supports tao_sinh alias, send, close, throw and typeName', () => {
+test('generator supports yield, send, close, throw and typeName', () => {
   const { output } = execute(`
-hàm đếm(n):
+def count_up(n):
     i = 0
-    trong khi i < n:
-        tạo_sinh i
+    while i < n:
+        yield i
         i += 1
 
-g = đếm(3)
-in(type(g).__name__, list(g))
+g = count_up(3)
+print(type(g).__name__, list(g))
 `);
   assert.equal(output, 'generator [0, 1, 2]\n');
 
   assert.throws(() => execute(`
-hàm gen():
-    sinh 1
+def gen():
+    yield 1
 g = gen()
 g.send(42)
 `), /non-None|TypeError/u);
 
   const { output: closeOut } = execute(`
-hàm gen():
-    sinh 1
-    sinh 2
+def gen():
+    yield 1
+    yield 2
 g = gen()
 x = next(g)
 g.close()
-in(x)
+print(x)
 `);
   assert.equal(closeOut, '1\n');
 });
 
 test('async coroutine reports coroutine type and rejects non-awaitable await', () => {
   const { output } = execute(`
-bất_đồng_bộ hàm ping():
-    trả về 42
+async def ping():
+    return 42
 
 c = ping()
-in(type(c).__name__, chờ c)
+print(type(c).__name__, await c)
 `);
   assert.equal(output, 'coroutine 42\n');
 
   assert.throws(() => execute(`
-bất_đồng_bộ hàm bad():
-    trả về chờ 123
-chờ bad()
+async def bad():
+    return await 123
+await bad()
 `), /TypeError|await/u);
 });
 
@@ -63,39 +63,39 @@ test('generator expression, yield expression, starred unpacking, annotations, co
 import re, asyncio, collections, random, datetime, dataclasses
 
 g = (x * 2 for x in range(5) if x % 2 == 0)
-in(list(g))
+print(list(g))
 
-hàm echo():
-    x = sinh "ready"
-    sinh x * 10
+def echo():
+    x = yield "ready"
+    yield x * 10
 e = echo()
-in(next(e), e.send(7))
+print(next(e), e.send(7))
 
 a, *b, c = [1, 2, 3, 4, 5]
-in(a, b, c)
+print(a, b, c)
 
 val: int = 1234567
-hàm add(x: int, y: int = 2) -> int:
-    trả về x + y
-in(add(val), f"{val:,}")
+def add(x: int, y: int = 2) -> int:
+    return x + y
+print(add(val), f"{val:,}")
 
-bất_đồng_bộ hàm work(n):
-    trả về n * 2
-bất_đồng_bộ hàm main():
-    trả về chờ asyncio.gather(work(3), work(4))
-in(asyncio.run(main()))
+async def work(n):
+    return n * 2
+async def main():
+    return await asyncio.gather(work(3), work(4))
+print(asyncio.run(main()))
 
-hàm xóa(ds):
-    trả về ds[:-1]
-hàm match(x):
-    trả về x + 1
+def trim_last(ds):
+    return ds[:-1]
+def match(x):
+    return x + 1
 m = re.match(r"(\\d+)", "987abc")
-in(xóa([1, 2, 3]), match(5), m.group(1))
+print(trim_last([1, 2, 3]), match(5), m.group(1))
 
 random.seed(42)
 cnt = collections.Counter(["a", "b", "a"])
 d = datetime.date(2026, 12, 3)
-in(cnt.most_common(1), random.randint(1, 100), d.isoformat())
+print(cnt.most_common(1), random.randint(1, 100), d.isoformat())
 `);
   assert.equal(
     output,

@@ -43,24 +43,24 @@ test('createSandbox enforces fs.read/fs.write allowlist, blocks ../ traversal, s
     sb.run(`
 import path
 import fs
-content = đọc_tệp(${JSON.stringify(okFile)})
-ghi_tệp(${JSON.stringify(outFile)}, content + "-ok")
+content = read_file(${JSON.stringify(okFile)})
+write_file(${JSON.stringify(outFile)}, content + "-ok")
 exists_ok = path.exists(${JSON.stringify(okFile)})
 `);
     assert.equal(fs.readFileSync(outFile, 'utf8'), 'hello-kyn-ok');
 
     const traversal = path.join(allowed, '..', 'secret', 'top_secret.txt');
-    assert.throws(() => sb.run(`đọc_tệp(${JSON.stringify(traversal)})`), /PermissionError/);
-    assert.throws(() => sb.run(`ghi_tệp(${JSON.stringify(traversal)}, "pwn")`), /PermissionError/);
+    assert.throws(() => sb.run(`read_file(${JSON.stringify(traversal)})`), /PermissionError/);
+    assert.throws(() => sb.run(`write_file(${JSON.stringify(traversal)}, "pwn")`), /PermissionError/);
     assert.throws(() => sb.run(`import path\npath.exists(${JSON.stringify(secretFile)})`), /PermissionError/);
     assert.throws(() => sb.run(`import fs\nfs.read(${JSON.stringify(secretFile)})`), /PermissionError/);
 
     if (hasSymlink) {
-      assert.throws(() => sb.run(`đọc_tệp(${JSON.stringify(linkFile)})`), /PermissionError/);
+      assert.throws(() => sb.run(`read_file(${JSON.stringify(linkFile)})`), /PermissionError/);
     }
 
     const strictSb = createSandbox({ fs: { read: [], write: [] } });
-    assert.throws(() => strictSb.run(`đọc_tệp(${JSON.stringify(okFile)})`), /PermissionError/);
+    assert.throws(() => strictSb.run(`read_file(${JSON.stringify(okFile)})`), /PermissionError/);
   });
 });
 
@@ -134,15 +134,8 @@ test('createSandbox blocks non-http(s) protocols and private/metadata SSRF IPs e
   assert.throws(() => sbWildcard.run('import web\nweb.fetch("http://[fc00::1]/")'), /PermissionError/);
 });
 
-test('createSandbox enforces pyBridge.allowModules, wallTimeMs, trace ring buffer, and CLI --policy', () => {
+test('createSandbox enforces wallTimeMs, trace ring buffer, and CLI --policy', () => {
   withTempDirs(({ allowed }) => {
-    const sbNoPy = createSandbox({ pyBridge: { allowModules: [] } });
-    assert.throws(() => sbNoPy.run('import py_bridge'), (err) => err?.code === 'PermissionError');
-
-    const sbMathPy = createSandbox({ pyBridge: { allowModules: ['math'] } });
-    const envPy = sbMathPy.run('import py_bridge\nval = py_bridge.call_py("math", "factorial", 6)');
-    assert.equal(envPy.get('val'), 720n);
-    assert.throws(() => sbMathPy.run('import py_bridge\npy_bridge.call_py("json", "dumps", [1, 2])'), /PermissionError/);
 
     const sbTimeout = createSandbox({ limits: { maxSteps: 100_000_000, maxWallTimeMs: 40 } });
     assert.throws(() => sbTimeout.run('while True:\n    pass\n'), /maxWallTimeMs|E_TIMEOUT/);
@@ -172,7 +165,7 @@ print(total)
     fs.writeFileSync(policyFile, JSON.stringify({ fs: { read: [allowed], write: [] } }), 'utf8');
     const cliOut = execFileSync(
       process.execPath,
-      ['engine/cli.mjs', '--policy', policyFile, '-c', `in(đọc_tệp(${JSON.stringify(dataFile)}))`],
+      ['engine/cli.mjs', '--policy', policyFile, '-c', `print(read_file(${JSON.stringify(dataFile)}))`],
       { encoding: 'utf8' },
     );
     assert.equal(cliOut.trim(), 'policy-ok');

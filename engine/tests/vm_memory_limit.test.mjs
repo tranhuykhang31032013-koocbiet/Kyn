@@ -15,7 +15,7 @@ test('VM enforces maxMemoryBytes on huge list repetition [0] * 10**8 with E_MEMO
 test('VM enforces maxMemoryBytes on exponential string multiplication with E_MEMORY_LIMIT', () => {
   const rt = createRuntime({ maxMemoryBytes: 65_536 });
   assert.throws(
-    () => rt.run('s = "abcd"\ncho i trong range(20):\n    s = s + s\n'),
+    () => rt.run('s = "abcd"\nfor i in range(20):\n    s = s + s\n'),
     (err) => err.code === 'E_MEMORY_LIMIT',
   );
 });

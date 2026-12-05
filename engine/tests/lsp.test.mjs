@@ -20,9 +20,9 @@ function fixture() {
 test('independent LSP initializes and never runs source during diagnostics', () => {
   const { messages, request } = fixture();
   assert.equal(messages[0].result.capabilities.positionEncoding, 'utf-16');
-  request('textDocument/didOpen', { textDocument: { uri: 'file:///demo.kyn', version: 1, text: 'in("MUST_NOT_EXECUTE")\n' } });
+  request('textDocument/didOpen', { textDocument: { uri: 'file:///demo.kyn', version: 1, text: 'print("MUST_NOT_EXECUTE")\n' } });
   assert.deepEqual(messages.at(-1).params.diagnostics, []);
-  request('textDocument/didChange', { textDocument: { uri: 'file:///demo.kyn', version: 2 }, contentChanges: [{ text: 'nếu :\n' }] });
+  request('textDocument/didChange', { textDocument: { uri: 'file:///demo.kyn', version: 2 }, contentChanges: [{ text: 'if :\n' }] });
   assert.equal(messages.at(-1).params.diagnostics.length, 1);
 });
 
@@ -48,11 +48,11 @@ test('LSP streams fragmented UTF-8 messages with byte Content-Length', () => {
 test('completion, hover and symbols use Vietnamese tokens', () => {
   const { messages, request } = fixture();
   const uri = 'file:///symbols.kyn';
-  request('textDocument/didOpen', { textDocument: { uri, version: 1, text: 'hàm tính(x):\n    trả về x\n' } });
+  request('textDocument/didOpen', { textDocument: { uri, version: 1, text: 'def tính(x):\n    return x\n' } });
   request('textDocument/completion', { textDocument: { uri }, position: { line: 0, character: 0 } }, 2);
-  assert.equal(messages.at(-1).result.items.some(item => item.label === 'trả về'), true);
+  assert.equal(messages.at(-1).result.items.some(item => item.label === 'return'), true);
   request('textDocument/hover', { textDocument: { uri }, position: { line: 0, character: 1 } }, 3);
-  assert.match(messages.at(-1).result.contents.value, /hàm.*def/u);
+  assert.match(messages.at(-1).result.contents.value, /def.*def/u);
   request('textDocument/documentSymbol', { textDocument: { uri } }, 4);
   assert.equal(messages.at(-1).result[0].name, 'tính');
 });
@@ -66,8 +66,8 @@ test('CLI LSP process exchanges byte frames, diagnoses edits and exits cleanly',
   const uri = 'file:///Việt.kyn';
   const input = Buffer.concat([
     frame({ id: 1, method: 'initialize', params: {} }),
-    frame({ method: 'textDocument/didOpen', params: { textDocument: { uri, version: 1, text: 'in("MUST_NOT_EXECUTE")\n' } } }),
-    frame({ method: 'textDocument/didChange', params: { textDocument: { uri, version: 2 }, contentChanges: [{ text: 'nếu :\n' }] } }),
+    frame({ method: 'textDocument/didOpen', params: { textDocument: { uri, version: 1, text: 'print("MUST_NOT_EXECUTE")\n' } } }),
+    frame({ method: 'textDocument/didChange', params: { textDocument: { uri, version: 2 }, contentChanges: [{ text: 'if :\n' }] } }),
     frame({ id: 2, method: 'shutdown' }),
     frame({ method: 'exit' }),
   ]);
@@ -100,7 +100,7 @@ test('LSP rejects malformed protocol and stale document changes', () => {
   assert.equal(messages.at(-1).error.code, -32600);
   const uri = 'file:///version.kyn';
   request('textDocument/didOpen', { textDocument: { uri, version: 5, text: 'x = 1' } });
-  request('textDocument/didChange', { textDocument: { uri, version: 4 }, contentChanges: [{ text: 'nếu :' }] });
+  request('textDocument/didChange', { textDocument: { uri, version: 4 }, contentChanges: [{ text: 'if :' }] });
   assert.equal(server.documents.get(uri).text, 'x = 1');
   request('shutdown', {}, 8);
   request('textDocument/completion', { textDocument: { uri } }, 9);
@@ -116,12 +116,12 @@ test('LSP supports go-to-definition, references and semanticTokens/full', () => 
 
   const uri = 'file:///nav.kyn';
   const code = [
-    'lớp Hộp:',
-    '    hàm __init__(self, giá_trị):',
+    'class Hộp:',
+    '    def __init__(self, giá_trị):',
     '        self.v = giá_trị',
-    'hàm nhân_đôi(x):',
+    'def nhân_đôi(x):',
     '    kết_quả = x * 2',
-    '    trả về kết_quả',
+    '    return kết_quả',
     'biến = nhân_đôi(21)',
   ].join('\n') + '\n';
   request('textDocument/didOpen', { textDocument: { uri, version: 1, text: code } });
