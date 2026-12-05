@@ -1,32 +1,30 @@
 # Kyn Frequently Asked Questions (FAQ)
 
-## 1. What is the difference between `kyn-engine` and `kyn-lang`?
-- **`kyn-engine` (npm / Node.js >= 18):** The zero-dependency standalone runtime written in pure ESM JavaScript. It includes the lexer, parser, compiler, Stack VM, `@wasm` JIT offload, WebAssembly `.wasm` emitter, capability sandbox (`createSandbox`), and Language Server (`engine/lsp.mjs`). No Python installation is required.
-- **`kyn-lang` (PyPI / Python 3.10–3.14):** Optional Python & AI Bridge providing bidirectional `vi` ↔ `en` source translation, linter/formatter, `kyn.ml` / `KhungDữLiệu`, and Python interop.
+## 1. What makes Kyn different from standard sandboxed JS/Python runtimes?
+Most sandboxes discard execution state when a script pauses or hits a budget. Kyn's VM (`engine/vm.mjs`) runs on an **explicit frame stack + trampoline loop** with zero V8 call-stack recursion across Kyn calls, `try/except/finally`, `with`, `defer`, or higher-order functions (`map`, `filter`, `reduce`, `sorted`). You can `vm.suspend()` or `vm.freeze()` a running program into a portable `.ksnap` artifact, `fork()` it into parallel branches, and `vm.resume()` in a brand-new VM without replaying prior steps.
 
-## 2. How do I use the short `ky` CLI & readable resource units?
-When installed via `npm install -g kyn-engine` or `pip install kyn-lang`, both `kyn` and `ky` are available:
-- **Short subcommands:** `r` (`run`), `s` (`sandbox`), `sb` (`sandbox`), `w` (`wasm`), `c` (`compile`), `f` (`format`/`fmt`), `l` (`lint`), `t` (`translate`), `d` (`doctor`), `b` (`bench`), `i` (`init`), `v` (`version`), `h` (`help`).
-- **Short flags:** `-s` (`--sandbox`), `-W` (`--wasm-jit`), `-O` (`--opt`), `-T` (`--trace`), `-p` (`--policy`), `-j` (`--json`), `-v` (`--version`).
-- **Readable units:** `--mem 64m` / `512k` / `1g`, `--steps 500k` / `5m`, `--time 50ms` / `2s`.
+## 2. How small is a `.ksnap` continuation snapshot?
+- **Slim mode (`freeze({ includeChunks: false })`, default):** Omits static bytecode chunks and embeds a SHA-256 `bytecodeHash` guard. In our `ksnap.test.mjs` benchmark, a multi-frame loop snapshot with closures and `defer` serializes to **`4,320 bytes`** (~4.2 KB).
+- **Standalone mode (`freeze({ includeChunks: true })`):** Embeds all bytecode chunks so the `.ksnap` can resume without external `.kbc` files (**`105,774 bytes`** on the same benchmark).
 
-Examples:
+## 3. What happens if code changes before resuming a slim `.ksnap`?
+`vm.resume(snapshot, resumeValue, { chunk })` verifies `computeBytecodeHash(chunk) === snapshot.bytecodeHash`. If the chunk is missing or modified, Kyn rejects resumption immediately with `E_SNAPSHOT_MISMATCH`.
+
+## 4. How do I use the `ky` / `kyn` CLI?
 ```bash
-ky s -W -O --mem 64m --steps 5m --time 500ms app.kyn
-ky w app.kyn -o app.wasm
-ky b -j
+# Preempt a long run after 500 steps into checkpoint.ksnap
+node engine/cli.mjs --preempt --max-steps 500 --freeze checkpoint.ksnap script.kyn
+
+# Resume a slim .ksnap against its source or .kbc file
+node engine/cli.mjs resume checkpoint.ksnap script.kyn --resume-val 42
+
+# Standalone self-contained snapshot
+node engine/cli.mjs --preempt --max-steps 500 --freeze full.ksnap --include-chunks script.kyn
+node engine/cli.mjs resume full.ksnap --resume-val 42
 ```
 
-## 3. Is Kyn safe for untrusted AI-generated code?
-- Use `createSandbox(policy)` (or `ky s -p policy.json`) in `kyn-engine` to enforce capability allowlists (`fs.read`/`fs.write` with `realpathSync` symlink-escape protection, `net.allowDomains` with SSRF & DNS private-IP blocking, `pyBridge.allowModules`) and deterministic limits (`maxSteps`, `maxFrames`, `maxMemoryBytes`, `maxWallTimeMs` with ReDoS guard & WASM fuel metering).
-- In the Python bridge, standard `exec` is **not** a sandbox; always use `kyn.sandbox.execute_sandboxed(...)` for untrusted snippets.
-- For hostile multi-tenant workloads, combine Kyn's in-process sandbox with OS/container isolation (seccomp, Firecracker, or separate worker processes). See [SECURITY.md](../SECURITY.md) for the full threat model.
+## 5. When does `@kernel` / `@wasm` offload apply?
+Pure numeric leaf functions (`i32`/`i64`/`f64`) marked `@kernel` or `@wasm` (no `await`, no dynamic heap allocation, no `suspend`) can compile to WebAssembly for native-speed execution, trapping cleanly back to the Stack VM if an operation overflows `i64` or hits dynamic objects.
 
-## 4. When does `@wasm` Hybrid Offload fall back to Stack VM?
-Pure numeric (`i32`/`i64`/`f64`) loops and recursive functions marked `@wasm` (or run with `-W` / `wasmOffload: true`) compile directly to WebAssembly. If an integer operation overflows `i64` or encounters dynamic objects/strings/exceptions, Kyn traps cleanly (`WASM_FALLBACK`) and resumes on the arbitrary-precision `BigInt` Stack VM without silent wraparound.
-
-## 5. Why does Kyn use the `MPL-2.0` license?
-Mozilla Public License 2.0 (`MPL-2.0`) keeps Kyn's own source files open-source (modifications to Kyn files must remain under `MPL-2.0`), while allowing you to embed Kyn inside larger proprietary or commercial projects without forcing your entire application codebase to become copyleft.
-
-## 6. How do I enable syntax highlighting & LSP in VS Code?
-Open `editors/vscode/` in VS Code (or package it with `vsce`), which provides bilingual TextMate highlighting (`source.kyn`) and JSON-RPC LSP diagnostics, completion, hover, Go-to-Definition, references, and semantic tokens.
+## 6. Why does Kyn use `MPL-2.0`?
+Mozilla Public License 2.0 keeps Kyn's own files open-source while allowing you to embed `kyn-engine` inside commercial or proprietary host applications.

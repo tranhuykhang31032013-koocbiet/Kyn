@@ -9,7 +9,7 @@ import { createRuntime, formatDiagnostic } from './engine/index.mjs';
 
 const output = [];
 const rt = createRuntime({
-  sandbox: true,                 // Blocks filesystem, web, and py_bridge
+  sandbox: true,                 // Blocks host filesystem and network
   maxSteps: 1_000_000,           // Prevents infinite loops (E_STEP_LIMIT)
   maxFrames: 64,                 // Prevents stack overflow (E_RECURSION_LIMIT)
   maxMemoryBytes: 16 * 1024 * 1024, // 16 MB allocation cap (E_MEMORY_LIMIT)
@@ -37,7 +37,7 @@ try {
 
 ### `createRuntime(options)` Reference
 
-- `sandbox` (`boolean`): When `true`, disables host filesystem, network, and Python bridge access.
+- `sandbox` (`boolean`): When `true`, disables host filesystem and network access.
 - `maxSteps` (`number`): Maximum VM instruction steps before raising `E_STEP_LIMIT`.
 - `maxFrames` (`number`): Maximum call-stack depth before raising `E_RECURSION_LIMIT`.
 - `maxMemoryBytes` (`number`): Maximum heap allocation cap before raising `E_MEMORY_LIMIT`.
