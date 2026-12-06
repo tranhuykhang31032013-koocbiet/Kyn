@@ -1,4 +1,4 @@
-name: Publish kyn-engine to npm
+name: Publish kyn-engine (npm) & kyn-vm (PyPI)
 
 on:
   push:
@@ -34,3 +34,27 @@ jobs:
           export NODE_AUTH_TOKEN="$CLEAN_TOKEN"
           export NPM_TOKEN="$CLEAN_TOKEN"
           npm publish --access public
+
+  publish-pypi:
+    name: Publish kyn-vm to PyPI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Python bridge tests before publish
+        run: PYTHONPATH=python python3 -m unittest -v python/test_kyn_vm.py
+      - name: Build and publish to PyPI (if PYPI_API_TOKEN configured)
+        env:
+          RAW_PYPI_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          CLEAN_TOKEN="$(printf '%s' "$RAW_PYPI_TOKEN" | tr -d '[:space:]')"
+          if [ -z "$CLEAN_TOKEN" ]; then
+            echo "PYPI_API_TOKEN not configured; skipping PyPI publish."
+            exit 0
+          fi
+          echo "::add-mask::$CLEAN_TOKEN"
+          python -m pip install --upgrade build twine
+          python -m build
+          TWINE_USERNAME="__token__" TWINE_PASSWORD="$CLEAN_TOKEN" python -m twine upload --skip-existing dist/*
