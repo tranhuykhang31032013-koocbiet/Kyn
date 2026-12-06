@@ -2,6 +2,12 @@
 
 All notable changes to **Kyn** (`kyn-engine`) are documented in this file.
 
+## [1.1.8] - 2026-12-07 (Ascension)
+
+### Added & Fixed
+- **Python Host Bridge (`python/kyn_vm/__init__.py`, `python/test_kyn_vm.py`):** Added `kyn_bin` / `KYN_BIN` support, automatic global `kyn`/`ky` `PATH` discovery when installed from PyPI (`pip install kyn-vm`), Windows `.cmd`/`.bat` execution via `cmd.exe /c`, and `suspend_value`/`bytes` metadata inspection in `KynVM.resume()`.
+- **Full Audit & Release Sync:** Includes all `1.1.7` runtime/trampoline/security/WASM/CLI/VS Code fixes synced cleanly across npm (`kyn-engine@1.1.8`), PyPI (`kyn-vm==1.1.8`), and GitHub Release `v1.1.8`.
+
 ## [1.1.7] - 2026-12-06 (Ascension)
 
 ### Fixed & Hardened

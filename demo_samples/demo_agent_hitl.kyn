@@ -1,4 +1,4 @@
-# Kyn v1.2.0 — Durable Human-in-the-Loop & Time-Travel Agent Demo
+# Kyn v1.1.8 — Durable Human-in-the-Loop & Time-Travel Agent Demo
 
 def run_expense_agent(request_id, amount):
     audit_log = []

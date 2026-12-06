@@ -64,11 +64,18 @@ class KynVM:
 
     def _exec(self, args: list[str]) -> subprocess.CompletedProcess[str]:
         if self.kyn_bin:
-            if not Path(self.kyn_bin).exists() and shutil.which(self.kyn_bin) is None:
-                raise RuntimeError(
-                    f"Kyn binary not found: {self.kyn_bin}. Install via 'npm install -g kyn-engine'."
-                )
-            cmd = [self.kyn_bin, *args]
+            resolved_bin = str(self.kyn_bin)
+            if not Path(resolved_bin).exists():
+                which_bin = shutil.which(resolved_bin)
+                if which_bin is None:
+                    raise RuntimeError(
+                        f"Kyn binary not found: {self.kyn_bin}. Install via 'npm install -g kyn-engine'."
+                    )
+                resolved_bin = which_bin
+            if os.name == "nt" and resolved_bin.lower().endswith((".cmd", ".bat")):
+                cmd = ["cmd.exe", "/c", resolved_bin, *args]
+            else:
+                cmd = [resolved_bin, *args]
         else:
             if not self.cli_path or not Path(self.cli_path).exists():
                 raise RuntimeError(
