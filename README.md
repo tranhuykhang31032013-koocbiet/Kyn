@@ -10,6 +10,7 @@
 [![CodeQL](https://github.com/tranhuykhang31032013-koocbiet/Kyn/actions/workflows/codeql.yml/badge.svg)](https://github.com/tranhuykhang31032013-koocbiet/Kyn/actions/workflows/codeql.yml)
 [![Deploy Kyn Playground](https://github.com/tranhuykhang31032013-koocbiet/Kyn/actions/workflows/pages.yml/badge.svg)](https://github.com/tranhuykhang31032013-koocbiet/Kyn/actions/workflows/pages.yml)
 [![npm version](https://img.shields.io/npm/v/kyn-engine.svg)](https://www.npmjs.com/package/kyn-engine)
+[![PyPI version](https://img.shields.io/pypi/v/kyn-vm.svg)](https://pypi.org/project/kyn-vm/)
 [![Version](https://img.shields.io/badge/version-v1.1.5-blue.svg)](https://github.com/tranhuykhang31032013-koocbiet/Kyn/releases/tag/v1.1.5)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](./LICENSE)
 
@@ -49,7 +50,7 @@ npm test
 
 ### Python Host Bridge
 ```bash
-PYTHONPATH=python python3 -m unittest -v python/test_kyn_vm.py
+pip install kyn-vm
 ```
 
 ## Usage
