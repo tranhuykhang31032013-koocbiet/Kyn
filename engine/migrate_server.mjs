@@ -1,5 +1,6 @@
 import http from 'node:http';
-import { compile, Snapshot, createRuntime, computeBytecodeHash, HostResourceRegistry } from './index.mjs';
+import crypto from 'node:crypto';
+import { compile, Snapshot, createRuntime, computeBytecodeHash, HostResourceRegistry, KynError } from './index.mjs';
 import { signSnapshot, verifySnapshotCustody, DEFAULT_DEV_SEAL_KEY } from './migrate.mjs';
 import { FileSnapshotStore } from './agent.mjs';
 
@@ -11,6 +12,13 @@ export class LiquidHostNode {
     builtins = {},
     walDir = null,
     allowClientEntry = true,
+    sandbox = true,
+    policy = null,
+    maxSteps = 100_000,
+    maxMemoryBytes = 64 * 1024 * 1024,
+    maxWallTimeMs = 5_000,
+    authToken = null,
+    preventReplay = true,
   } = {}) {
     this.hostId = hostId;
     this.hmacSecret = hmacSecret;
@@ -19,6 +27,14 @@ export class LiquidHostNode {
     this.hostRegistry = new HostResourceRegistry();
     this.chunkCache = new Map();
     this.allowClientEntry = allowClientEntry;
+    this.sandbox = sandbox;
+    this.policy = policy;
+    this.maxSteps = maxSteps;
+    this.maxMemoryBytes = maxMemoryBytes;
+    this.maxWallTimeMs = maxWallTimeMs;
+    this.authToken = authToken;
+    this.preventReplay = preventReplay;
+    this.consumedSnapshots = new Set();
     this.walStore = walDir ? new FileSnapshotStore(walDir) : null;
   }
 
@@ -27,6 +43,21 @@ export class LiquidHostNode {
     const hash = computeBytecodeHash(chunk);
     this.chunkCache.set(hash, chunk);
     return { chunk, hash };
+  }
+
+  _recordSnapshotOnce(snap) {
+    if (!this.preventReplay || !snap.hmac) return;
+    const token = crypto.createHash('sha256')
+      .update(`${snap.hmac}|${snap.bytecodeHash}|${JSON.stringify(snap.frames || [])}`)
+      .digest('hex');
+    if (this.consumedSnapshots.has(token)) {
+      throw new KynError('E_SNAPSHOT_REPLAY', 'Snapshot has already been consumed on this host');
+    }
+    if (this.consumedSnapshots.size >= 10_000) {
+      const oldest = this.consumedSnapshots.values().next().value;
+      this.consumedSnapshots.delete(oldest);
+    }
+    this.consumedSnapshots.add(token);
   }
 
   handleMigrate({ snapshot, chunkSource = null, chunk = null, resumeValue = null, runId = null } = {}) {
@@ -45,6 +76,8 @@ export class LiquidHostNode {
       allowClientEntry: this.allowClientEntry,
     });
 
+    this._recordSnapshotOnce(snap);
+
     if (this.walStore && runId) {
       this.walStore.save(runId, {
         runId,
@@ -61,6 +94,11 @@ export class LiquidHostNode {
       hostRegistry: this.hostRegistry,
       sealedKey: this.sealedKey,
       builtins: this.builtins,
+      sandbox: this.sandbox,
+      policy: this.policy,
+      maxSteps: this.maxSteps,
+      maxMemoryBytes: this.maxMemoryBytes,
+      maxWallTimeMs: this.maxWallTimeMs,
       stdout: (s) => out.push(s),
     });
 
@@ -111,7 +149,7 @@ export class LiquidHostNode {
   }
 }
 
-export function createMigrateServer(node, { port = 0, host = '127.0.0.1' } = {}) {
+export function createMigrateServer(node, { port = 0, host = '127.0.0.1', maxBodyBytes = 1024 * 1024 } = {}) {
   const server = http.createServer((req, res) => {
     const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
     if (req.method === 'GET' && url.pathname === '/kyn/health') {
@@ -120,16 +158,39 @@ export function createMigrateServer(node, { port = 0, host = '127.0.0.1' } = {})
       return;
     }
     if (req.method === 'POST' && url.pathname === '/kyn/migrate') {
+      if (node.authToken) {
+        const auth = String(req.headers.authorization || '');
+        if (auth !== `Bearer ${node.authToken}`) {
+          res.writeHead(401, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, code: 'E_UNAUTHORIZED', error: 'Unauthorized' }));
+          return;
+        }
+      }
       const chunks = [];
-      req.on('data', c => chunks.push(c));
+      let totalBytes = 0;
+      let tooLarge = false;
+      req.on('data', c => {
+        if (tooLarge) return;
+        totalBytes += c.length;
+        if (totalBytes > maxBodyBytes) {
+          tooLarge = true;
+          res.writeHead(413, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, code: 'E_PAYLOAD_TOO_LARGE', error: `Payload exceeds ${maxBodyBytes} bytes` }));
+          req.destroy();
+          return;
+        }
+        chunks.push(c);
+      });
       req.on('end', () => {
+        if (tooLarge) return;
         try {
           const payload = JSON.parse(Buffer.concat(chunks).toString('utf8'));
           const result = node.handleMigrate(payload);
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify(result));
         } catch (err) {
-          res.writeHead(err?.code?.startsWith('E_') ? 400 : 500, { 'Content-Type': 'application/json' });
+          const status = err?.code === 'E_SNAPSHOT_REPLAY' ? 409 : err?.code?.startsWith('E_') ? 400 : 500;
+          res.writeHead(status, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: false, code: err?.code || 'Error', error: String(err?.message || err) }));
         }
       });

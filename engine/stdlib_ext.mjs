@@ -97,26 +97,24 @@ export function createExtendedStdlib({
     if (Number.isSafeInteger(vm?.maxMemoryBytes) && vm.maxMemoryBytes > 0 && vm.maxMemoryBytes < maxBytes) {
       maxBytes = vm.maxMemoryBytes;
     }
-    const allowDomains = vm?.policy?.net?.allowDomains ?? [];
-    const reqHost = parsedUrl.hostname.replace(/^\[|\]$/g, '').toLowerCase();
-    const explicitHostAllowed = !vm?._policyChecker || allowDomains.some((pat) => pat !== '*' && !pat.startsWith('*.') && pat === reqHost);
+    const allowPrivate = Boolean(vm?.policy?.net?.allowPrivate);
     const script = [
       'const http = require("node:http"), https = require("node:https"), dns = require("node:dns");',
       'const u = new URL(process.argv[1]);',
       'if (u.protocol !== "http:" && u.protocol !== "https:") { process.stderr.write("Unsupported protocol"); process.exit(1); }',
-      'const explicit = process.argv[3] === "1";',
+      'const allowPrivate = process.argv[3] === "1";',
       'const maxBytes = Number(process.argv[4]);',
       'function isPriv4(a, b) { return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254); }',
       'function isPriv(ip) {',
-      '  const s = String(ip).replace(/^\[|\]$/g, "").split("%")[0].replace(/\.+$/, "").toLowerCase();',
+      '  const s = String(ip).replace(/^\\[|\\]$/g, "").split("%")[0].replace(/\\.+$/, "").toLowerCase();',
       '  if (!s || s === "::1" || s === "::" || s === "0:0:0:0:0:0:0:1" || s === "0:0:0:0:0:0:0:0" || /^(fc|fd)[0-9a-f]{2}:/.test(s) || /^fe[89ab][0-9a-f]:/.test(s) || /^ff[0-9a-f]{2}:/.test(s)) return true;',
       '  const mh = /^(?:::ffff:|0:0:0:0:0:ffff:)([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(s);',
       '  if (mh) { const hi = parseInt(mh[1], 16); return isPriv4((hi >> 8) & 0xff, hi & 0xff); }',
-      '  const m4 = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(s.replace(/^(?:::ffff:|0:0:0:0:0:ffff:)/, ""));',
+      '  const m4 = /^(\\d+)\\.(\\d+)\\.\\d+\\.\\d+$/.exec(s.replace(/^(?:::ffff:|0:0:0:0:0:ffff:)/, ""));',
       '  if (!m4) return false;',
       '  return isPriv4(Number(m4[1]), Number(m4[2]));',
       '}',
-      'const lookup = explicit ? undefined : (host, opts, cb) => {',
+      'const lookup = allowPrivate ? undefined : (host, opts, cb) => {',
       '  dns.lookup(host, opts, (err, addr, fam) => {',
       '    if (err) return cb(err);',
       '    const addrs = Array.isArray(addr) ? addr.map(x => x.address) : [addr];',
@@ -140,7 +138,7 @@ export function createExtendedStdlib({
     ].join('\n');
     let parsed;
     try {
-      const raw = execFileSync(process.execPath, ['-e', script, url, String(timeoutMs), explicitHostAllowed ? '1' : '0', String(maxBytes)], {
+      const raw = execFileSync(process.execPath, ['-e', script, url, String(timeoutMs), allowPrivate ? '1' : '0', String(maxBytes)], {
         encoding: 'utf8',
         timeout: timeoutMs + 500,
         maxBuffer: Math.max(1024 * 1024, maxBytes * 2 + 65536),

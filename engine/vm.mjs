@@ -7,7 +7,7 @@ import {
   Environment, NativeFunction, KynFunction, KynBoundMethod, KynClass, KynInstance, HostResourceRegistry,
   KynTuple, KynSlice, KynException, KynExceptionType, KynIterator, KynGenerator, KynCoroutine, integer, typeName,
   truthy, repr, strValue, binary, unary, compare, iterate, getItem, setItem,
-  getSlice, getAttr, setAttr, dictSet, setAdd, markModule, withValueContext,
+  getSlice, getAttr, special, setAttr, dictSet, setAdd, markModule, withValueContext,
   inplace, setSlice, deleteAttr, deleteItem, floatValue,
 } from './values.mjs';
 
@@ -441,7 +441,7 @@ export class VirtualMachine {
       }
       if (callable._kynHofKind === 'sorted') {
         const keyFn = kwargs.get('key') ?? null;
-        if (keyFn instanceof KynFunction && args.length === 1) {
+        if ((keyFn instanceof KynFunction || keyFn instanceof KynBoundMethod) && args.length === 1) {
           const items = [...iterate(args[0], this)];
           const reverse = truthy(kwargs.get('reverse') ?? false, this);
           this._pushFrame(this._makeFrame({
@@ -638,6 +638,7 @@ export class VirtualMachine {
     }
     try {
       const res = this._trampoline(stopDepth);
+      if (this._suspended) return { done: false, value: null, suspended: true };
       if (res && res.__kynYielded) {
         return { done: false, value: res.value };
       }
@@ -738,6 +739,13 @@ export class VirtualMachine {
       } else if (caller.kind === 'with_ctrl' && caller.withPhase === 'exit') {
         caller.hofState = { exitResult: value };
       } else {
+        if (caller.pendingPostOp === 'bool') {
+          value = truthy(value, this);
+          caller.pendingPostOp = null;
+        } else if (caller.pendingPostOp === 'not_bool') {
+          value = !truthy(value, this);
+          caller.pendingPostOp = null;
+        }
         caller.stack.push(value);
       }
     }
@@ -802,6 +810,10 @@ export class VirtualMachine {
 
       if (top.kind === 'with_ctrl') {
         if (top.withPhase !== 'exit') {
+          if (top.withPhase === 'enter_wait') {
+            top.withEntered.pop();
+            top.hofState = null;
+          }
           top.withPendingError = error;
           top.withPendingReturn = null;
           top.withPhase = 'exit';
@@ -1025,16 +1037,25 @@ export class VirtualMachine {
         // 3. Handle with_ctrl state machine
         if (frame.kind === 'with_ctrl') {
           const desc = frame.withDescriptor;
+          if (frame.withPhase === 'enter_wait') {
+            const val = frame.stack.length ? frame.stack.pop() : null;
+            const target = frame.hofState?.target || null;
+            frame.hofState = null;
+            if (target) frame.env.set(target, val);
+            frame.withPhase = 'enter';
+            continue;
+          }
           if (frame.withPhase === 'enter') {
             if (frame.withItemIdx < desc.items.length) {
               const item = desc.items[frame.withItemIdx++];
               const context = this._evalInline(item.context, frame.env);
               const enter = getAttr(context, '__enter__', this);
               const exit = getAttr(context, '__exit__', this);
-              const val = this._callInline(enter, [], EMPTY_MAP);
-              if (this._suspended) return null;
               frame.withEntered.push(exit);
-              if (item.target) frame.env.set(item.target, val);
+              frame.withPhase = 'enter_wait';
+              frame.hofState = { target: item.target || null };
+              this._dispatchCall(enter, [], EMPTY_MAP, { callerFrame: frame });
+              if (this._suspended) return null;
               continue;
             }
             frame.withPhase = 'body';
@@ -1116,6 +1137,7 @@ export class VirtualMachine {
             if (st.idx < st.items.length) {
               st.waitingForKey = true;
               this._dispatchCall(st.keyFn, [st.items[st.idx]], EMPTY_MAP, { callerFrame: frame });
+              if (this._suspended) return null;
               continue;
             }
             const pairs = st.items.map((value, i) => ({ value, key: st.keys[i] }));
@@ -1280,7 +1302,33 @@ export class VirtualMachine {
             case 'BINARY': { const right = pop(), left = pop(); stack.push(binary(arg, left, right, this)); break; }
             case 'INPLACE': { const right = pop(), left = pop(); stack.push(inplace(arg, left, right, this)); break; }
             case 'UNARY': stack.push(unary(arg, pop(), this)); break;
-            case 'COMPARE': { const right = pop(), left = pop(); stack.push(compare(arg, left, right, this)); break; }
+            case 'COMPARE': {
+              const right = pop(), left = pop();
+              if ((arg === '==' || arg === '!=') && (left instanceof KynInstance || right instanceof KynInstance)) {
+                let method = left instanceof KynInstance ? special(left, '__eq__', this) : null;
+                let other = right;
+                if (!method && right instanceof KynInstance) {
+                  method = special(right, '__eq__', this);
+                  other = left;
+                }
+                if (method instanceof KynFunction || method instanceof KynBoundMethod) {
+                  const depthBefore = this.frames.length;
+                  frame.pendingPostOp = arg === '==' ? 'bool' : 'not_bool';
+                  this._dispatchCall(method, [other], EMPTY_MAP, { callerFrame: frame });
+                  if (this._suspended) return null;
+                  if (this.frames.length > depthBefore) {
+                    yieldedOrSwitched = true;
+                  } else if (frame.pendingPostOp) {
+                    const raw = pop();
+                    stack.push(frame.pendingPostOp === 'bool' ? truthy(raw, this) : !truthy(raw, this));
+                    frame.pendingPostOp = null;
+                  }
+                  break;
+                }
+              }
+              stack.push(compare(arg, left, right, this));
+              break;
+            }
             case 'JUMP': frame.ip = arg; break;
             case 'JUMP_IF_FALSE': if (!truthy(pop(), this)) frame.ip = arg; break;
             case 'JUMP_IF_TRUE': if (truthy(pop(), this)) frame.ip = arg; break;

@@ -463,6 +463,7 @@ export function strValue(value, vm = currentVM) {
   const method = special(value, '__str__', vm);
   if (method && vm) {
     const result = vm.call(method, []);
+    if (vm._suspended) return '';
     if (typeof result !== 'string') throw new KynException('TypeError', '__str__ returned non-string');
     return result;
   }

@@ -552,9 +552,11 @@ export function emitWasmFromAst(ast, filename = '<wasm>', options = {}) {
         code.push(
           OP.LOCAL_SET, ...uleb128(tb),
           OP.LOCAL_SET, ...uleb128(ta),
+          OP.LOCAL_GET, ...uleb128(tb), OP.I64_EQZ,
           OP.LOCAL_GET, ...uleb128(ta), OP.I64_CONST, ...sleb128BigInt(INT64_MIN), OP.I64_EQ,
           OP.LOCAL_GET, ...uleb128(tb), OP.I64_CONST, ...sleb128BigInt(-1n), OP.I64_EQ,
           OP.I32_AND,
+          OP.I32_OR,
           OP.IF, VOID_BLOCK,
         );
         emitTrapOverflow();
@@ -562,8 +564,33 @@ export function emitWasmFromAst(ast, filename = '<wasm>', options = {}) {
           OP.END,
           OP.LOCAL_GET, ...uleb128(ta),
           OP.LOCAL_GET, ...uleb128(tb),
-          op === '//' ? OP.I64_DIV_S : OP.I64_REM_S,
+          OP.I64_REM_S,
+          OP.LOCAL_TEE, ...uleb128(tr),
+          OP.I64_CONST, ...sleb128BigInt(0n), OP.I64_NE,
+          OP.LOCAL_GET, ...uleb128(tr),
+          OP.LOCAL_GET, ...uleb128(tb),
+          OP.I64_XOR,
+          OP.I64_CONST, ...sleb128BigInt(0n), OP.I64_LT_S,
+          OP.I32_AND,
         );
+        if (op === '//') {
+          code.push(
+            OP.IF, VALTYPE_I64,
+            OP.LOCAL_GET, ...uleb128(ta), OP.LOCAL_GET, ...uleb128(tb), OP.I64_DIV_S,
+            OP.I64_CONST, ...sleb128BigInt(1n), OP.I64_SUB,
+            OP.ELSE,
+            OP.LOCAL_GET, ...uleb128(ta), OP.LOCAL_GET, ...uleb128(tb), OP.I64_DIV_S,
+            OP.END,
+          );
+        } else {
+          code.push(
+            OP.IF, VALTYPE_I64,
+            OP.LOCAL_GET, ...uleb128(tr), OP.LOCAL_GET, ...uleb128(tb), OP.I64_ADD,
+            OP.ELSE,
+            OP.LOCAL_GET, ...uleb128(tr),
+            OP.END,
+          );
+        }
         return;
       }
 
@@ -763,9 +790,50 @@ export function emitWasmFromAst(ast, filename = '<wasm>', options = {}) {
           }
           emitAsType(expr.left, VALTYPE_I32);
           emitAsType(expr.right, VALTYPE_I32);
+          if (expr.op === '//' || expr.op === '%') {
+            const ta = freshTemp('i32_da', VALTYPE_I32);
+            const tb = freshTemp('i32_db', VALTYPE_I32);
+            const tr = freshTemp('i32_dr', VALTYPE_I32);
+            code.push(
+              OP.LOCAL_SET, ...uleb128(tb),
+              OP.LOCAL_SET, ...uleb128(ta),
+              OP.LOCAL_GET, ...uleb128(tb), OP.I32_EQZ,
+              OP.LOCAL_GET, ...uleb128(ta), OP.I32_CONST, ...sleb128(-2147483648), OP.I32_EQ,
+              OP.LOCAL_GET, ...uleb128(tb), OP.I32_CONST, ...sleb128(-1), OP.I32_EQ,
+              OP.I32_AND,
+              OP.I32_OR,
+              OP.IF, VOID_BLOCK,
+              OP.UNREACHABLE,
+              OP.END,
+              OP.LOCAL_GET, ...uleb128(ta), OP.LOCAL_GET, ...uleb128(tb), OP.I32_REM_S,
+              OP.LOCAL_TEE, ...uleb128(tr),
+              OP.I32_CONST, ...sleb128(0), OP.I32_NE,
+              OP.LOCAL_GET, ...uleb128(tr), OP.LOCAL_GET, ...uleb128(tb), OP.I32_XOR,
+              OP.I32_CONST, ...sleb128(0), OP.I32_LT_S,
+              OP.I32_AND,
+            );
+            if (expr.op === '//') {
+              code.push(
+                OP.IF, VALTYPE_I32,
+                OP.LOCAL_GET, ...uleb128(ta), OP.LOCAL_GET, ...uleb128(tb), OP.I32_DIV_S,
+                OP.I32_CONST, ...sleb128(1), OP.I32_SUB,
+                OP.ELSE,
+                OP.LOCAL_GET, ...uleb128(ta), OP.LOCAL_GET, ...uleb128(tb), OP.I32_DIV_S,
+                OP.END,
+              );
+            } else {
+              code.push(
+                OP.IF, VALTYPE_I32,
+                OP.LOCAL_GET, ...uleb128(tr), OP.LOCAL_GET, ...uleb128(tb), OP.I32_ADD,
+                OP.ELSE,
+                OP.LOCAL_GET, ...uleb128(tr),
+                OP.END,
+              );
+            }
+            return VALTYPE_I32;
+          }
           const binMap = {
             '+': OP.I32_ADD, '-': OP.I32_SUB, '*': OP.I32_MUL,
-            '//': OP.I32_DIV_S, '%': OP.I32_REM_S,
             '&': OP.I32_AND, '|': OP.I32_OR, '^': OP.I32_XOR,
             '<<': OP.I32_SHL, '>>': OP.I32_SHR_S,
           };

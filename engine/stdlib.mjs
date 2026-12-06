@@ -591,6 +591,7 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
   register(['next'], (args, kwargs, vm) => {
     count(args, 1, 2, kwargs);
     const item = advanceIterator(args[0], vm);
+    if (vm?._suspended) return null;
     if (!item.done) return item.value;
     if (args.length === 2) return args[1];
     fail('StopIteration', '');

@@ -580,6 +580,7 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
     if (f.deferPushedException) out.deferPushedException = true;
     if (f.hofState) out.hofState = encodePlainState(f.hofState);
     if (f.genState) out.genState = encodeValue(f.genState);
+    if (f.pendingPostOp) out.pendingPostOp = f.pendingPostOp;
     return out;
   }
   const encodedFrames = vm.frames.map(encodeFrame);
@@ -900,6 +901,7 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
     deferPushedException: Boolean(f.deferPushedException),
     hofState: f.hofState ? decodePlainState(f.hofState) : null,
     genState: f.genState ? decodeValue(f.genState) : null,
+    pendingPostOp: f.pendingPostOp ?? null,
     };
   }
   const frames = snap.frames.map(decodeFrame);
