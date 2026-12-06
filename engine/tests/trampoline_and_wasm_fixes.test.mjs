@@ -58,7 +58,7 @@ print(events)
 
   let out = '';
   const rt2 = createRuntime({ stdout: t => { out += t; } });
-  const r2 = rt2.vm.resume(snap, 21, { chunk });
+  const r2 = rt2.vm.resume(snap, 21n, { chunk });
   assert.equal(r2.status, 'completed');
   assert.equal(out, "['entered:21', 'body:42', 'exited']\n");
 });
@@ -90,7 +90,7 @@ print(log)
 
   let out = '';
   const rt2 = createRuntime({ stdout: t => { out += t; } });
-  const r2 = rt2.vm.resume(snap, 42, { chunk });
+  const r2 = rt2.vm.resume(snap, 42n, { chunk });
   assert.equal(r2.status, 'completed');
   assert.equal(out, "['inside_eq:42', 'after_eq:True']\n");
 });

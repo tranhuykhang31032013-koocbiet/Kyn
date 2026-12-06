@@ -24,7 +24,7 @@ test('LiquidHostNode & createMigrateServer enforce authToken, maxBodyBytes, sand
     maxSteps: 50,
     allowClientEntry: true,
   });
-  const srv = createMigrateServer(node, { maxBodyBytes: 512 });
+  const srv = createMigrateServer(node, { maxBodyBytes: 8192 });
   const { port } = await srv.listen();
 
   try {
@@ -41,7 +41,7 @@ test('LiquidHostNode & createMigrateServer enforce authToken, maxBodyBytes, sand
         'Content-Type': 'application/json',
         'Authorization': 'Bearer secret-bearer',
       },
-      body: JSON.stringify({ pad: 'x'.repeat(600) }),
+      body: JSON.stringify({ pad: 'x'.repeat(9000) }),
     });
     assert.equal(tooBig.status, 413);
 
