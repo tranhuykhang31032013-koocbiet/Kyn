@@ -23,7 +23,7 @@ export class Parser {
 
   get current() { return this.tokens[this.index] ?? this.tokens.at(-1); }
   peek(n = 1) { return this.tokens[this.index + n] ?? this.tokens.at(-1); }
-  at(value) { return this.current?.value === value; }
+  at(value) { const t = this.current; return t !== undefined && t.type !== 'STRING' && t.type !== 'FSTRING' && t.type !== 'NUMBER' && t.value === value; }
   kind(type) { return this.current?.type === type; }
   advance() { const token = this.current; this.index++; return token; }
   match(value) { if (this.at(value)) return this.advance(); return null; }
@@ -104,6 +104,7 @@ export class Parser {
   }
 
   statement() {
+    if (this.kind('STRING') || this.kind('FSTRING') || this.kind('NUMBER')) return this.simpleLine();
     if (UNSUPPORTED.has(this.current?.value)) this.error(`Chưa hỗ trợ cú pháp '${this.current.value}'.`);
     if (this.at('@')) return [this.decorated()];
     if (this.contextualName() === 'khác' && this.peek().value !== ':') return this.simpleLine();

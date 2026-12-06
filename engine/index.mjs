@@ -16,6 +16,7 @@ export { parse, Parser } from './parser.mjs';
 export { compile, Compiler, disassemble } from './compiler.mjs';
 export { VirtualMachine } from './vm.mjs';
 export { Snapshot, computeBytecodeHash, KSNAP_FORMAT, KSNAP_VERSION } from './snapshot.mjs';
+export { DurableAgentRunner, MemorySnapshotStore, FileSnapshotStore, createAgentBuiltins, toJsPlain, toKynValue } from './agent.mjs';
 export { Environment, NativeFunction, KynTuple, KynRange, KynClass, KynInstance } from './values.mjs';
 export { KynError, formatDiagnostic, suggest, levenshtein } from './diagnostics.mjs';
 export { formatSource, checkStyle } from './formatter.mjs';

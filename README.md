@@ -37,6 +37,17 @@ node engine/cli.mjs --preempt --max-steps 500 --freeze checkpoint.ksnap script.k
 node engine/cli.mjs resume checkpoint.ksnap --resume-val 42
 ```
 
+
+## Durable Agent SDK & Time-Travel (`v1.1.4`)
+
+- **High-Level Agent Primitives (`engine/agent.mjs`):** `DurableAgentRunner` wraps `.ksnap` continuations with `ask_human(prompt, options)`, `checkpoint(label)`, and `durable_call(name, payload)` plus `MemorySnapshotStore` / `FileSnapshotStore`, `fork()`, and `rewind()`.
+- **Snapshot CLI (`engine/cli.mjs`):**
+  ```bash
+  node engine/cli.mjs snap inspect checkpoint.ksnap --json
+  node engine/cli.mjs snap fork checkpoint.ksnap -o branch_a.ksnap
+  ```
+- **Python Host Bridge (`python/kyn_vm/`):** Zero-dependency `KynVM` wrapper for running, freezing, inspecting, forking, and resuming `.ksnap` workflows from Python.
+
 ## License
 
 MPL-2.0

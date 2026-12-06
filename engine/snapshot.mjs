@@ -3,7 +3,7 @@ import { KynError } from './diagnostics.mjs';
 import {
   Environment, NativeFunction, KynFunction, KynBoundMethod, KynClass, KynInstance,
   KynTuple, KynSlice, KynRange, KynException, KynExceptionType, KynIterator,
-  KynGenerator, KynCoroutine, KynSuper, KynNaN, floatValue, markModule, typeName,
+  KynGenerator, KynCoroutine, KynSuper, KynNaN, floatValue, markModule, typeName, getAttr,
 } from './values.mjs';
 
 const isNode = typeof process !== 'undefined' && Boolean(process.versions?.node);
@@ -381,6 +381,12 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
       return { $ref: entry.id };
     }
     if (val instanceof NativeFunction) {
+      if (val._boundReceiver !== undefined && val._boundMethodName) {
+        const entry = allocArena(val, 'bound_native_method');
+        entry.receiver = encodeValue(val._boundReceiver);
+        entry.methodName = val._boundMethodName;
+        return { $ref: entry.id };
+      }
       const entry = allocArena(val, 'native_fn');
       entry.name = val.name;
       return { $ref: entry.id };
@@ -610,6 +616,7 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
       case 'range': objects[i] = Object.create(KynRange.prototype); break;
       case 'slice': objects[i] = Object.create(KynSlice.prototype); break;
       case 'env': objects[i] = new Environment(null); break;
+      case 'bound_native_method': objects[i] = new NativeFunction(entry.methodName, () => {}); break;
       case 'native_fn': {
         const resolved = vm._resolveNativeFunction(entry.name);
         if (!resolved) throw new KynError('E_SNAPSHOT', `Unknown native function '${entry.name}' during resume`);
@@ -668,6 +675,14 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
     const entry = snap.arena[i];
     const obj = objects[i];
     switch (entry.kind) {
+      case 'bound_native_method': {
+        const recv = decodeValue(entry.receiver);
+        const resolved = getAttr(recv, entry.methodName, vm);
+        obj.callback = resolved.callback;
+        obj._boundReceiver = recv;
+        obj._boundMethodName = entry.methodName;
+        break;
+      }
       case 'list':
         for (const item of entry.items) obj.push(decodeValue(item));
         break;

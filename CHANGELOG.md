@@ -2,6 +2,12 @@
 
 All notable changes to **Kyn** (`kyn-engine`) are documented in this file.
 
+## [1.1.4] - 2026-12-06
+
+- **Durable Agent SDK & Time-Travel (`engine/agent.mjs`):** Added `DurableAgentRunner`, `MemorySnapshotStore`, `FileSnapshotStore`, and host builtins (`ask_human`, `checkpoint`, `durable_call`) supporting zero-replay Human-in-the-Loop approvals, host effect execution, parallel `fork()`, and `rewind()` time-travel across `.ksnap` timelines.
+- **Snapshot Time-Travel CLI (`engine/cli.mjs`):** Added `kyn snap inspect <file.ksnap> [--json]` and `kyn snap fork <file.ksnap> -o <branch.ksnap>`.
+- **Zero-Dependency Python Host Bridge (`python/kyn_vm/`):** Added `KynVM` and `KynRunResult` allowing Python hosts to run, preempt-freeze, inspect, fork, and resume `.ksnap` workflows.
+
 ## [1.1.2] - 2026-12-05
 
 - **Slim `.ksnap` Continuations (`includeChunks: false`):** Added deterministic chunk tree indexing (`indexChunkTree`) and external chunk verification via `computeBytecodeHash(chunk)` on `vm.resume(snapshot, resumeValue, { chunk })` (throwing `E_SNAPSHOT_MISMATCH` on missing/mismatched chunks), reducing `.ksnap` snapshot size from `105,774 bytes` to `4,320 bytes` (~24.5x smaller) while keeping `includeChunks: true` for standalone snapshots.

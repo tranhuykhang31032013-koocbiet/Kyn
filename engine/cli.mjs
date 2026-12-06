@@ -312,7 +312,7 @@ export async function main(argv = process.argv.slice(2)) {
       process.stdout.write(t('cli.help', VERSION) + '\n');
       return 0;
     }
-    const helpable = new Set(['fmt', 'lint', 'test', 'doctor', 'bench', 'check', 'compile', 'wasm', 'build', 'init', 'dis', 'tokens', 'ast', 'run', 'repl', 'lsp', 'info']);
+    const helpable = new Set(['fmt', 'lint', 'test', 'doctor', 'bench', 'check', 'compile', 'wasm', 'build', 'init', 'dis', 'tokens', 'ast', 'run', 'repl', 'lsp', 'info', 'snap']);
     if (argv.length >= 2 && helpable.has(argv[0]) && ['--help', '-h', 'help'].includes(argv[1])) { process.stdout.write(t('cli.help', VERSION) + '\n'); return 0; }
     if (argv.length === 1 && ['--version', '-V', '-v', 'version', 'v'].includes(argv[0])) { process.stdout.write(`Kyn ${VERSION}\n`); return 0; }
     const { options, positional } = argumentsOf(argv);
@@ -352,6 +352,56 @@ export async function main(argv = process.argv.slice(2)) {
       return 0;
     }
     if (command === 'repl') return await repl(options);
+    if (command === 'snap') {
+      const sub = positional[1];
+      const snapPath = positional[2];
+      if (!sub || !['inspect', 'fork'].includes(sub) || !snapPath) {
+        throw new KynError('E_CLI', 'Usage: kyn snap <inspect|fork> <file.ksnap> [-o <out.ksnap>] [--json]');
+      }
+      const raw = fs.readFileSync(snapPath, 'utf8');
+      const snap = Snapshot.deserialize(raw);
+      const bytes = Buffer.byteLength(raw, 'utf8');
+      if (sub === 'inspect') {
+        const info = {
+          format: snap.format,
+          version: snap.version,
+          bytecodeVersion: snap.bytecodeVersion,
+          bytecodeHash: snap.bytecodeHash,
+          reason: snap.reason,
+          suspendValue: snap.suspendValue,
+          includeChunks: snap.includeChunks,
+          frameCount: snap.frames.length,
+          arenaCount: snap.arena.length,
+          bytes,
+          stats: snap.stats,
+        };
+        if (options.json) {
+          process.stdout.write(JSON.stringify(info, null, 2) + '\n');
+        } else {
+          process.stdout.write(
+            `Snapshot: ${snapPath} (${bytes} bytes)\n` +
+            `Format: ${info.format} v${info.version} (bytecode v${info.bytecodeVersion})\n` +
+            `Hash: ${info.bytecodeHash}\n` +
+            `Reason: ${info.reason} | Frames: ${info.frameCount} | Arena: ${info.arenaCount} | Chunks: ${info.includeChunks ? 'standalone' : 'slim'}\n`
+          );
+        }
+        return 0;
+      }
+      const outPath = options.output || positional[3];
+      if (!outPath) {
+        throw new KynError('E_CLI', 'Usage: kyn snap fork <file.ksnap> -o <branch.ksnap>');
+      }
+      const forked = snap.fork();
+      const serialized = forked.serialize();
+      atomicWrite(outPath, serialized);
+      const forkBytes = Buffer.byteLength(serialized, 'utf8');
+      if (options.json) {
+        process.stdout.write(JSON.stringify({ status: 'forked', source: snapPath, output: outPath, bytes: forkBytes }) + '\n');
+      } else {
+        process.stdout.write(`Forked ${snapPath} -> ${outPath} (${forkBytes} bytes)\n`);
+      }
+      return 0;
+    }
     if (command === 'resume' || options.resumeFile) {
       const snapPath = options.resumeFile || positional[1];
       if (!snapPath) throw new KynError('E_CLI', 'resume requires <file.ksnap> [source.kyn|bytecode.kbc]');

@@ -1279,7 +1279,13 @@ export function getAttr(target, name, vm = currentVM) {
       : typeof target === 'string' ? stringMethod(target, canonical)
       : target instanceof Map ? dictMethod(target, canonical)
       : target instanceof Set ? setMethod(target, canonical) : null;
-    if (result) return result;
+    if (result) {
+      if (result instanceof NativeFunction) {
+        result._boundReceiver = target;
+        result._boundMethodName = canonical;
+      }
+      return result;
+    }
   }
   throw new KynException('AttributeError', `'${typeName(target)}' object has no attribute '${name}'`);
 }

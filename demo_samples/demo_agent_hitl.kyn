@@ -1,0 +1,27 @@
+# Kyn v1.2.0 — Durable Human-in-the-Loop & Time-Travel Agent Demo
+
+def run_expense_agent(request_id, amount):
+    audit_log = []
+    audit_log.append(f"init:{request_id}")
+
+    # Step 1: Deterministic checkpoint for Time-Travel debugging
+    checkpoint("pre_risk_check")
+
+    # Step 2: Durable external host call (LLM / Risk API) — zero replay on resume
+    risk = durable_call("risk_score", {"request_id": request_id, "amount": amount})
+    audit_log.append(f"risk:{risk}")
+
+    # Step 3: Suspend for human approval if amount > 500
+    if amount > 500:
+        decision = ask_human(
+            f"Approve expense #{request_id} for ${amount}?",
+            ["approve", "reject"]
+        )
+        audit_log.append(f"human:{decision}")
+        return {"status": decision, "log": audit_log}
+
+    audit_log.append("auto_approved")
+    return {"status": "approve", "log": audit_log}
+
+outcome = run_expense_agent("REQ-42", 1200)
+print("Outcome:", outcome)

@@ -1,4 +1,4 @@
-export const VERSION = '1.1.2';
+export const VERSION = '1.1.4';
 export const BYTECODE_VERSION = 2;
 
 export const OPCODES = Object.freeze([

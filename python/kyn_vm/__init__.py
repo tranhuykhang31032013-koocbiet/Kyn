@@ -1,0 +1,159 @@
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Optional
+
+
+@dataclass
+class KynRunResult:
+    status: str
+    stdout: str
+    stderr: str
+    exit_code: int
+    snapshot_path: Optional[str] = None
+    suspend_value: Any = None
+    bytes: Optional[int] = None
+
+
+class KynVM:
+    """Zero-dependency Python Host Bridge for Kyn's Continuation VM (.ksnap)."""
+
+    def __init__(
+        self,
+        node_bin: str = "node",
+        cli_path: Optional[str] = None,
+        timeout: int = 30,
+    ) -> None:
+        self.node_bin = node_bin
+        self.timeout = timeout
+        if cli_path:
+            self.cli_path = str(Path(cli_path).resolve())
+        elif os.environ.get("KYN_CLI_PATH"):
+            self.cli_path = str(Path(os.environ["KYN_CLI_PATH"]).resolve())
+        else:
+            repo_cli = Path(__file__).resolve().parents[2] / "engine" / "cli.mjs"
+            self.cli_path = str(repo_cli)
+
+    def _exec(self, args: list[str]) -> subprocess.CompletedProcess[str]:
+        if not Path(self.cli_path).exists():
+            raise RuntimeError(f"Kyn CLI not found at {self.cli_path}")
+        return subprocess.run(
+            [self.node_bin, self.cli_path, *args],
+            capture_output=True,
+            text=True,
+            timeout=self.timeout,
+            check=False,
+        )
+
+    def run(
+        self,
+        source: str,
+        *,
+        max_steps: Optional[int] = None,
+        preempt: bool = False,
+        freeze_path: Optional[str] = None,
+        sandbox: bool = False,
+        include_chunks: bool = False,
+    ) -> KynRunResult:
+        with tempfile.NamedTemporaryFile("w", suffix=".kyn", delete=False, encoding="utf-8") as tmp:
+            tmp.write(source)
+            tmp_path = tmp.name
+
+        try:
+            args: list[str] = []
+            if sandbox:
+                args.append("--sandbox")
+            if max_steps is not None:
+                args.extend(["--max-steps", str(max_steps)])
+            if preempt:
+                args.append("--preempt")
+            if freeze_path:
+                args.extend(["--freeze", str(freeze_path)])
+            if include_chunks:
+                args.append("--include-chunks")
+            args.append(tmp_path)
+
+            proc = self._exec(args)
+            if proc.returncode == 0:
+                return KynRunResult(
+                    status="completed",
+                    stdout=proc.stdout,
+                    stderr=proc.stderr,
+                    exit_code=0,
+                )
+            if proc.returncode == 2:
+                suspend_val = None
+                snap_bytes = None
+                if freeze_path and Path(freeze_path).exists():
+                    meta = self.inspect(freeze_path)
+                    suspend_val = meta.get("suspendValue")
+                    snap_bytes = meta.get("bytes")
+                return KynRunResult(
+                    status="suspended",
+                    stdout=proc.stdout,
+                    stderr=proc.stderr,
+                    exit_code=2,
+                    snapshot_path=freeze_path,
+                    suspend_value=suspend_val,
+                    bytes=snap_bytes,
+                )
+            return KynRunResult(
+                status="error",
+                stdout=proc.stdout,
+                stderr=proc.stderr,
+                exit_code=proc.returncode,
+            )
+        finally:
+            try:
+                Path(tmp_path).unlink(missing_ok=True)
+            except OSError:
+                pass
+
+    def resume(
+        self,
+        snapshot_path: str,
+        *,
+        source_path: Optional[str] = None,
+        resume_val: Any = None,
+        freeze_path: Optional[str] = None,
+        include_chunks: bool = False,
+    ) -> KynRunResult:
+        args = ["resume", str(snapshot_path)]
+        if source_path:
+            args.append(str(source_path))
+        if resume_val is not None:
+            args.extend(["--resume-val", json.dumps(resume_val) if not isinstance(resume_val, str) else resume_val])
+        if freeze_path:
+            args.extend(["--freeze", str(freeze_path)])
+        if include_chunks:
+            args.append("--include-chunks")
+
+        proc = self._exec(args)
+        if proc.returncode == 0:
+            return KynRunResult(status="completed", stdout=proc.stdout, stderr=proc.stderr, exit_code=0)
+        if proc.returncode == 2:
+            return KynRunResult(
+                status="suspended",
+                stdout=proc.stdout,
+                stderr=proc.stderr,
+                exit_code=2,
+                snapshot_path=freeze_path,
+            )
+        return KynRunResult(status="error", stdout=proc.stdout, stderr=proc.stderr, exit_code=proc.returncode)
+
+    def fork(self, snapshot_path: str, out_path: str) -> str:
+        proc = self._exec(["snap", "fork", str(snapshot_path), "-o", str(out_path)])
+        if proc.returncode != 0:
+            raise RuntimeError(f"Kyn snap fork failed: {proc.stderr or proc.stdout}")
+        return str(out_path)
+
+    def inspect(self, snapshot_path: str) -> dict[str, Any]:
+        proc = self._exec(["snap", "inspect", str(snapshot_path), "--json"])
+        if proc.returncode != 0:
+            raise RuntimeError(f"Kyn snap inspect failed: {proc.stderr or proc.stdout}")
+        return json.loads(proc.stdout)
