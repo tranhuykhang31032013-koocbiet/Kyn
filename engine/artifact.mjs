@@ -308,6 +308,7 @@ export function validateChunk(code) {
             if (!operators.has(arg)) fail('Toán tử bytecode không hợp lệ.');
             return [op === 'UNARY' ? 1 : 2, 1];
           }
+          case 'UNPACK_STARRED': return [1, 1];
           case 'BUILD_LIST': case 'BUILD_TUPLE': case 'BUILD_SET': case 'BUILD_DICT':
             count(arg); return [arg * (op === 'BUILD_DICT' ? 2 : 1), 1];
           case 'UNPACK': count(arg); return [1, arg];
@@ -413,7 +414,8 @@ export function serializeArtifact(code, source = '') {
       }
       return value;
     }, 2) + '\n';
-    if (Buffer.byteLength(serialized) > MAX_BYTES) fail('Tệp bytecode quá lớn.');
+    const byteLen = typeof Buffer !== 'undefined' ? Buffer.byteLength(serialized, 'utf8') : new TextEncoder().encode(serialized).length;
+    if (byteLen > MAX_BYTES) fail('Tệp bytecode quá lớn.');
     return serialized;
   });
 }
@@ -438,7 +440,8 @@ function decodeNumbers(value) {
 
 export function deserializeArtifact(serialized) {
   return bytecodeErrors(() => {
-    if (typeof serialized !== 'string' || Buffer.byteLength(serialized) > MAX_BYTES) fail('Tệp bytecode quá lớn hoặc không hợp lệ.');
+    const byteLen = typeof serialized === 'string' ? (typeof Buffer !== 'undefined' ? Buffer.byteLength(serialized, 'utf8') : new TextEncoder().encode(serialized).length) : 0;
+    if (typeof serialized !== 'string' || byteLen > MAX_BYTES) fail('Tệp bytecode quá lớn hoặc không hợp lệ.');
     let artifact;
     try { artifact = JSON.parse(serialized); }
     catch { fail('Không đọc được JSON bytecode.'); }

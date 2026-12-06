@@ -1,0 +1,25 @@
+def mask_pii_fast(text):
+    # Pure leaf helper (can be @wasm on numeric/byte kernels)
+    return text.replace("SSN:", "[REDACTED]:")
+
+def hybrid_audit_pipeline(doc_id, raw_clauses, risk_scores, user_decisions):
+    log = []
+    safe_clauses = [mask_pii_fast(c) for c in raw_clauses]
+    try:
+        for i, clause in enumerate(safe_clauses):
+            switch_host("cloud:python")
+            risk = risk_scores[i]
+            log.append(f"cloud:score:{i}:{risk}")
+            if risk > 80:
+                switch_host("browser")
+                decision = user_decisions[i]
+                log.append(f"browser:confirm:{i}:{decision}")
+                if decision == "abort":
+                    return {"status": "aborted", "stopped_at": i, "log": log}
+        switch_host("cloud:python")
+        log.append(f"cloud:commit:{doc_id}")
+        switch_host("browser")
+        log.append(f"browser:receipt:{doc_id}")
+        return {"status": "committed", "log": log}
+    finally:
+        log.append(f"finally:{current_host()}")

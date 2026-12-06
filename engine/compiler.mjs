@@ -31,6 +31,7 @@ function walkStatements(body, visit) {
         if (statement.final) walkStatements(statement.final, visit);
         break;
       case 'With': walkStatements(statement.body, visit); break;
+      case 'Match': statement.cases.forEach(c => walkStatements(c.body, visit)); break;
     }
   }
 }
@@ -932,7 +933,30 @@ export class Compiler {
     this.emit('DELETE', subj, span);
   }
 
+  findPureLeafViolation(nodes) {
+    const forbidden = new Set(['switch_host', 'suspend', 'ask_human', 'checkpoint', 'durable_call']);
+    let hit = null;
+    const scan = (node) => {
+      if (!node || typeof node !== 'object' || hit) return;
+      if (Array.isArray(node)) { node.forEach(scan); return; }
+      if (node.type === 'Function' || node.type === 'Class' || node.type === 'Lambda') return;
+      if (node.type === 'Call' && node.callee?.type === 'Name' && forbidden.has(node.callee.name)) {
+        hit = { name: node.callee.name, span: node.span };
+        return;
+      }
+      for (const [k, v] of Object.entries(node)) if (k !== 'span') scan(v);
+    };
+    scan(nodes);
+    return hit;
+  }
+
   functionDefinition(statement) {
+    if ((statement.decorators || []).some(d => d.type === 'Name' && (d.name === 'wasm' || d.name === 'kernel'))) {
+      const violation = this.findPureLeafViolation(statement.body);
+      if (violation) {
+        throw new KynError('SyntaxError', `@wasm pure-leaf function '${statement.name}' cannot call '${violation.name}'.`, violation.span);
+      }
+    }
     const names = this.decoratorTemps(statement.decorators);
     const code = this.functionCode(statement.name, statement.params, statement.body);
     FUNCTION_AST.set(code, statement);
@@ -996,9 +1020,30 @@ export class Compiler {
         return;
       }
       case 'List': case 'Tuple': case 'Set':
-        expression.elements.forEach(element => this.expression(element));
+        expression.elements.forEach(element => {
+          if (element.type === 'Starred') {
+            this.expression(element.value);
+            this.emit('UNPACK_STARRED', null, element.span);
+          } else {
+            this.expression(element);
+          }
+        });
         this.emit(`BUILD_${expression.type.toUpperCase()}`, expression.elements.length, span);
         return;
+      case 'Starred':
+        this.error("can't use starred expression here", expression);
+      case 'YieldFrom': {
+        this.expression(expression.value);
+        this.emit('ITER', null, span);
+        const loopStart = this.instructions.length;
+        const doneJump = this.emit('FOR_NEXT', null, span);
+        this.emit('YIELD', null, span);
+        this.emit('POP', null, span);
+        this.emit('JUMP', loopStart, span);
+        this.patch(doneJump);
+        this.emit('CONST', null, span);
+        return;
+      }
       case 'Dict':
         expression.pairs.forEach(pair => { this.expression(pair.key); this.expression(pair.value); });
         this.emit('BUILD_DICT', expression.pairs.length, span);

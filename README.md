@@ -38,6 +38,11 @@ node engine/cli.mjs resume checkpoint.ksnap --resume-val 42
 ```
 
 
+## Liquid Cross-Boundary Continuation (`v1.1.5`)
+
+- **Continuation-as-Transport (`engine/migrate.mjs`, `engine/migrate_server.mjs`):** Migrate live `.ksnap` execution across Browser, Edge, and Cloud hosts with `current_host()`, idempotent `switch_host(target, **policy)`, `host_ref()` / `resolve_ref()`, and AES-256-GCM + HMAC-SHA256 custody (`seal_box` / `unseal_box`).
+- **Compiler & Runtime Hardening:** `@wasm` pure-leaf guard, parenthesized `match` patterns, starred literal unpacking (`[0, *xs, 3]`), `yield from` expressions, generator `try/finally`/`with`/`gen.throw()` + snapshot `_savedFrames`, and Pythonic `collections` (`Counter`, `defaultdict`, `deque`).
+
 ## Durable Agent SDK & Time-Travel (`v1.1.4`)
 
 - **High-Level Agent Primitives (`engine/agent.mjs`):** `DurableAgentRunner` wraps `.ksnap` continuations with `ask_human(prompt, options)`, `checkpoint(label)`, and `durable_call(name, payload)` plus `MemorySnapshotStore` / `FileSnapshotStore`, `fork()`, and `rewind()`.

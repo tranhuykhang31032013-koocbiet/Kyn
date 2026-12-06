@@ -237,7 +237,8 @@ export class Parser {
       const token = this.name();
       if (names.has(token.value)) this.error(`Tham số '${token.value}' bị khai báo trùng.`, token);
       names.add(token.value);
-      if (end !== ':' && this.match(':')) this.expression();
+      let annotation = null;
+      if (end !== ':' && this.match(':')) annotation = this.expression();
       let defaultValue = null;
       if (this.match('=')) {
         if (kind === 'vararg' || kind === 'kwarg') this.error('Tham số *args/**kwargs không được có giá trị mặc định.');
@@ -247,7 +248,7 @@ export class Parser {
         this.error('Tham số không có mặc định không được đứng sau tham số có mặc định.', token);
       }
       if (kind === 'keyword') keywordCount++;
-      params.push({ name: token.value, kind, defaultValue, span: token.span });
+      params.push({ name: token.value, kind, defaultValue, annotation, span: token.span });
       if (!this.match(',')) break;
     }
     if (bareStar && !keywordCount) this.error('Sau dấu * phải có tham số chỉ nhận theo tên.');
@@ -260,8 +261,9 @@ export class Parser {
     this.expect('(');
     const params = this.parameters(')');
     this.expect(')');
-    if (this.match('->')) this.expression();
-    return node('Function', start.span, { name, params, body: this.suite(), decorators: [], isAsync });
+    let returnAnnotation = null;
+    if (this.match('->')) returnAnnotation = this.expression();
+    return node('Function', start.span, { name, params, returnAnnotation, body: this.suite(), decorators: [], isAsync });
   }
 
   classStatement() {
@@ -406,7 +408,13 @@ export class Parser {
       return node('MatchSeq', token.span, { elements });
     }
     if (this.match('(')) {
-      const elements = [];
+      if (this.match(')')) return node('MatchSeq', token.span, { elements: [] });
+      const first = this.matchPattern();
+      if (!this.match(',')) {
+        this.expect(')');
+        return first;
+      }
+      const elements = [first];
       while (!this.at(')')) {
         elements.push(this.matchPattern());
         if (!this.match(',')) break;

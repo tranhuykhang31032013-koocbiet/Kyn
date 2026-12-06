@@ -4,7 +4,7 @@ import { validateChunk } from './artifact.mjs';
 import { tryCompileWasmFunction, WASM_FALLBACK } from './wasm_offload.mjs';
 import { captureSnapshot, restoreSnapshot, Snapshot, NO_ERROR } from './snapshot.mjs';
 import {
-  Environment, NativeFunction, KynFunction, KynBoundMethod, KynClass, KynInstance,
+  Environment, NativeFunction, KynFunction, KynBoundMethod, KynClass, KynInstance, HostResourceRegistry,
   KynTuple, KynSlice, KynException, KynExceptionType, KynIterator, KynGenerator, KynCoroutine, integer, typeName,
   truthy, repr, strValue, binary, unary, compare, iterate, getItem, setItem,
   getSlice, getAttr, setAttr, dictSet, setAdd, markModule, withValueContext,
@@ -27,6 +27,7 @@ export class VirtualMachine {
     builtins = {}, stdout, maxSteps = 1e7, maxFrames = 256, maxMemoryBytes = 128 * 1024 * 1024,
     maxWallTimeMs = null, moduleLoader, sandbox = false, policy = null, policyChecker = null,
     wasmOffload = false, autoPreempt = false, trace = false, traceLimit = 1000,
+    hostId = 'local', hostRegistry = null, sealedKey = null,
   } = {}) {
     if (!Number.isSafeInteger(maxSteps) || maxSteps < 1 || !Number.isSafeInteger(maxFrames) || maxFrames < 1 || !Number.isSafeInteger(maxMemoryBytes) || maxMemoryBytes < 1) {
       throw new KynError('E_VM_LIMIT', 'VM limits must be positive safe integers', null);
@@ -68,6 +69,9 @@ export class VirtualMachine {
     this._lastWallTimeMs = 0;
     this._wasmCache = new WeakMap();
     this._suspended = null;
+    this.hostId = typeof hostId === 'string' && hostId.trim() ? hostId.trim() : 'local';
+    this.hostRegistry = hostRegistry || new HostResourceRegistry();
+    this.sealedKey = sealedKey || null;
     this._nativeRegistry = new Map();
     this._indexBuiltins();
   }
@@ -101,8 +105,14 @@ export class VirtualMachine {
     return this._suspended !== null;
   }
 
-  suspend(value = null) {
-    this._suspended = { reason: 'suspend', value, pushResumeValue: true };
+  suspend(value = null, reason = 'suspend', extra = {}) {
+    this._suspended = {
+      reason,
+      value,
+      pushResumeValue: true,
+      targetHost: extra?.targetHost ?? null,
+      sourceHost: extra?.sourceHost ?? this.hostId,
+    };
     return null;
   }
 
@@ -113,13 +123,16 @@ export class VirtualMachine {
       suspendValue: info.value ?? null,
       pushResumeValue: Boolean(info.pushResumeValue),
       includeChunks: Boolean(includeChunks),
+      sourceHost: info.sourceHost ?? this.hostId,
+      targetHost: info.targetHost ?? null,
     });
   }
 
   allocateMemory(bytes) {
     if (!Number.isFinite(bytes) || bytes < 0 || this.memoryBytes + bytes > this.maxMemoryBytes) {
+      const attempted = this.memoryBytes + bytes;
       this.memoryBytes = this.maxMemoryBytes + 1;
-      throw this._error('E_MEMORY_LIMIT', t('vm.memory_limit', this.memoryBytes + bytes, this.maxMemoryBytes));
+      throw this._error('E_MEMORY_LIMIT', t('vm.memory_limit', attempted, this.maxMemoryBytes));
     }
     this.memoryBytes += bytes;
   }
@@ -327,7 +340,7 @@ export class VirtualMachine {
         lastVal = this._trampoline(0);
       });
       if (this._suspended) {
-        return { status: 'suspended', reason: this._suspended.reason, snapshot: this.freeze({ includeChunks: Boolean(options.includeChunks) }) };
+        return { status: 'suspended', reason: this._suspended.reason, targetHost: this._suspended.targetHost ?? null, snapshot: this.freeze({ includeChunks: Boolean(options.includeChunks) }) };
       }
       return { status: 'completed', env: moduleEnv, result: lastVal };
     } finally {
@@ -338,6 +351,9 @@ export class VirtualMachine {
   resume(snapshot, resumeValue = null, options = {}) {
     const prevPreempt = this.autoPreempt;
     if (options.autoPreempt !== undefined) this.autoPreempt = Boolean(options.autoPreempt);
+    if (typeof options.hostId === 'string' && options.hostId.trim()) this.hostId = options.hostId.trim();
+    if (options.hostRegistry) this.hostRegistry = options.hostRegistry;
+    if (options.sealedKey !== undefined) this.sealedKey = options.sealedKey;
     try {
       let result = null;
       let rootEnv = null;
@@ -356,7 +372,7 @@ export class VirtualMachine {
         result = this._trampoline(0);
       });
       if (this._suspended) {
-        return { status: 'suspended', reason: this._suspended.reason, snapshot: this.freeze({ includeChunks: Boolean(options.includeChunks) }) };
+        return { status: 'suspended', reason: this._suspended.reason, targetHost: this._suspended.targetHost ?? null, snapshot: this.freeze({ includeChunks: Boolean(options.includeChunks) }) };
       }
       return { status: 'completed', env: rootEnv, result };
     } finally {
@@ -575,27 +591,51 @@ export class VirtualMachine {
     return undefined;
   }
 
-  _stepGenerator(gen, sentValue = null) {
-    if (gen._done) return { done: true, value: undefined };
-    if (!gen._started && sentValue !== null) {
+  _stepGenerator(gen, sentValue = null, throwExc = null) {
+    if (gen._done) {
+      if (throwExc) throw throwExc;
+      return { done: true, value: undefined };
+    }
+    if (!gen._started && sentValue !== null && !throwExc) {
       throw new KynException('TypeError', "can't send non-None value to a just-started generator");
     }
     const stopDepth = this.frames.length;
-    const frame = this._makeFrame({
-      kind: 'function',
-      name: gen._fn.name || '<generator>',
-      fn: gen._fn,
-      chunk: gen._chunk,
-      ip: gen._pc,
-      stack: gen._stack,
-      env: gen._env,
-      isActivation: true,
-      isFunc: true,
-      genState: gen,
-    });
-    if (gen._started) frame.stack.push(sentValue);
-    else gen._started = true;
-    this._pushFrame(frame);
+    if (gen._savedFrames && gen._savedFrames.length) {
+      for (const sf of gen._savedFrames) this._pushFrame(sf);
+      gen._savedFrames = null;
+    } else {
+      const frame = this._makeFrame({
+        kind: 'function',
+        name: gen._fn.name || '<generator>',
+        fn: gen._fn,
+        chunk: gen._chunk,
+        ip: gen._pc,
+        stack: gen._stack,
+        env: gen._env,
+        isActivation: true,
+        isFunc: true,
+        genState: gen,
+      });
+      this._pushFrame(frame);
+    }
+    if (throwExc) {
+      if (!gen._started) {
+        this.frames.length = stopDepth;
+        gen._done = true;
+        throw throwExc;
+      }
+      try {
+        this._unwindError(throwExc, stopDepth);
+      } catch (uncaught) {
+        this.frames.length = stopDepth;
+        gen._done = true;
+        throw uncaught;
+      }
+    } else if (gen._started) {
+      this.frames[this.frames.length - 1].stack.push(sentValue);
+    } else {
+      gen._started = true;
+    }
     try {
       const res = this._trampoline(stopDepth);
       if (res && res.__kynYielded) {
@@ -1239,12 +1279,43 @@ export class VirtualMachine {
             case 'JUMP_IF_FALSE': if (!truthy(pop(), this)) frame.ip = arg; break;
             case 'JUMP_IF_TRUE': if (truthy(pop(), this)) frame.ip = arg; break;
             case 'JUMP_IF_NOT_NULL': if (pop() !== null) frame.ip = arg; break;
-            case 'BUILD_LIST': { this.allocateMemory(arg * 8); stack.push(take(arg)); break; }
-            case 'BUILD_TUPLE': { this.allocateMemory(arg * 8); stack.push(new KynTuple(take(arg))); break; }
+            case 'UNPACK_STARRED': {
+              const items = [...iterate(pop(), this)];
+              stack.push({ __kynStarred: items });
+              break;
+            }
+            case 'BUILD_LIST': {
+              const raw = take(arg);
+              const out = [];
+              for (const x of raw) {
+                if (x && typeof x === 'object' && x.__kynStarred) out.push(...x.__kynStarred);
+                else out.push(x);
+              }
+              this.allocateMemory(out.length * 8);
+              stack.push(out);
+              break;
+            }
+            case 'BUILD_TUPLE': {
+              const raw = take(arg);
+              const out = [];
+              for (const x of raw) {
+                if (x && typeof x === 'object' && x.__kynStarred) out.push(...x.__kynStarred);
+                else out.push(x);
+              }
+              this.allocateMemory(out.length * 8);
+              stack.push(new KynTuple(out));
+              break;
+            }
             case 'BUILD_SET': {
-              this.allocateMemory(arg * 16);
+              const raw = take(arg);
+              const out = [];
+              for (const x of raw) {
+                if (x && typeof x === 'object' && x.__kynStarred) out.push(...x.__kynStarred);
+                else out.push(x);
+              }
+              this.allocateMemory(out.length * 16);
               const result = new Set();
-              for (const item of take(arg)) setAdd(result, item, this);
+              for (const item of out) setAdd(result, item, this);
               stack.push(result);
               break;
             }
@@ -1370,10 +1441,17 @@ export class VirtualMachine {
               break;
             }
             case 'YIELD': {
-              if (!frame.genState) throw new KynException('SyntaxError', "'yield' outside generator function");
+              let genIdx = -1;
+              for (let fi = this.frames.length - 1; fi >= 0; fi--) {
+                if (this.frames[fi].genState) { genIdx = fi; break; }
+                if (this.frames[fi].isActivation) break;
+              }
+              if (genIdx < 0) throw new KynException('SyntaxError', "'yield' outside generator function");
+              const genObj = this.frames[genIdx].genState;
               const yielded = pop();
-              frame.genState._pc = frame.ip;
-              this.frames.pop();
+              genObj._pc = this.frames[genIdx].ip;
+              genObj._savedFrames = this.frames.slice(genIdx);
+              this.frames.length = genIdx;
               return { __kynYielded: true, value: yielded };
             }
             case 'AWAIT': {

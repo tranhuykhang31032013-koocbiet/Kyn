@@ -31,9 +31,9 @@ export function toJsPlain(val, seen = new WeakSet()) {
     return obj;
   }
   if (val instanceof KynInstance) {
-    const obj = { __class__: val.klass?.name || 'Instance' };
-    if (val.fields instanceof Map) {
-      for (const [k, v] of val.fields.entries()) {
+    const obj = { __class__: val.cls?.name || 'Instance' };
+    if (val.attributes instanceof Map) {
+      for (const [k, v] of val.attributes.entries()) {
         obj[String(k)] = toJsPlain(v, seen);
       }
     }

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import http from 'node:http';
-import { KynTuple, floatValue, iterate } from './values.mjs';
+import { KynTuple, KynClass, KynInstance, KynIterator, floatValue, iterate, dictSet, findKey, repr, strValue } from './values.mjs';
 
 export function createExtendedStdlib({
   fail,
@@ -370,55 +370,187 @@ export function createExtendedStdlib({
   }));
 
   // ── 7. Module collections ─────────────────────────────────────────────────
+  const iterList = (arr, vm) => {
+    let idx = 0;
+    return new KynIterator(() => (idx < arr.length ? { done: false, value: arr[idx++] } : { done: true }), vm);
+  };
   const collectionsMod = markModule(new Map());
-  collectionsMod.set('Counter', native('collections.Counter', (args) => {
-    const counts = markModule(new Map());
+  const counterData = new WeakMap();
+  const CounterClass = new KynClass('Counter', new Map([
+    ['__getitem__', native('Counter.__getitem__', ([self, key], _k, vm) => {
+      const m = counterData.get(self);
+      const found = findKey(m, key, vm);
+      return found.found ? m.get(found.key) : 0n;
+    })],
+    ['__setitem__', native('Counter.__setitem__', ([self, key, val], _k, vm) => {
+      const m = counterData.get(self);
+      dictSet(m, key, typeof val === 'bigint' ? val : BigInt(Number(val)), vm);
+      return null;
+    })],
+    ['__contains__', native('Counter.__contains__', ([self, key], _k, vm) => {
+      const m = counterData.get(self);
+      return findKey(m, key, vm).found;
+    })],
+    ['__len__', native('Counter.__len__', ([self]) => BigInt(counterData.get(self).size))],
+    ['__iter__', native('Counter.__iter__', ([self], _k, vm) => iterList([...counterData.get(self).keys()], vm))],
+    ['__repr__', native('Counter.__repr__', ([self], _k, vm) => {
+      const entries = [...counterData.get(self).entries()].map(([k, v]) => `${repr(k, vm)}: ${repr(v, vm)}`);
+      return `Counter({${entries.join(', ')}})`;
+    })],
+    ['keys', native('Counter.keys', ([self]) => [...counterData.get(self).keys()])],
+    ['values', native('Counter.values', ([self]) => [...counterData.get(self).values()])],
+    ['items', native('Counter.items', ([self]) => [...counterData.get(self).entries()].map(([k, v]) => new KynTuple([k, v])))],
+    ['get', native('Counter.get', ([self, key, defVal = 0n], _k, vm) => {
+      const m = counterData.get(self);
+      const found = findKey(m, key, vm);
+      return found.found ? m.get(found.key) : defVal;
+    })],
+    ['most_common', native('Counter.most_common', ([self, ...rest]) => {
+      const entries = [...counterData.get(self).entries()]
+        .sort((a, b) => (b[1] > a[1] ? 1 : b[1] < a[1] ? -1 : 0))
+        .map(([k, v]) => new KynTuple([k, v]));
+      return rest.length && rest[0] !== null ? entries.slice(0, Number(rest[0])) : entries;
+    })],
+    ['elements', native('Counter.elements', ([self]) => {
+      const out = [];
+      for (const [k, v] of counterData.get(self).entries()) {
+        for (let i = 0n; i < v; i++) out.push(k);
+      }
+      return out;
+    })],
+    ['update', native('Counter.update', ([self, src], _k, vm) => {
+      const m = counterData.get(self);
+      if (src instanceof Map) {
+        for (const [k, v] of src.entries()) {
+          const found = findKey(m, k, vm);
+          const prev = found.found ? m.get(found.key) : 0n;
+          dictSet(m, k, prev + (typeof v === 'bigint' ? v : BigInt(Number(v))), vm);
+        }
+      } else {
+        for (const item of iterate(src, vm)) {
+          const found = findKey(m, item, vm);
+          const prev = found.found ? m.get(found.key) : 0n;
+          dictSet(m, item, prev + 1n, vm);
+        }
+      }
+      return null;
+    })],
+  ]));
+  collectionsMod.set('Counter', native('collections.Counter', (args, _kw, vm) => {
+    const inst = new KynInstance(CounterClass);
+    const m = new Map();
+    counterData.set(inst, m);
     if (args.length) {
       const srcVal = args[0];
       if (srcVal instanceof Map) {
-        for (const [k, v] of srcVal.entries()) counts.set(k, typeof v === 'bigint' ? v : BigInt(Number(v)));
+        for (const [k, v] of srcVal.entries()) dictSet(m, k, typeof v === 'bigint' ? v : BigInt(Number(v)), vm);
       } else {
-        for (const item of iterate(srcVal)) counts.set(item, (counts.get(item) ?? 0n) + 1n);
+        for (const item of iterate(srcVal, vm)) {
+          const found = findKey(m, item, vm);
+          dictSet(m, item, (found.found ? m.get(found.key) : 0n) + 1n, vm);
+        }
       }
     }
-    counts.set('most_common', native('Counter.most_common', (cargs) => {
-      const entries = [...counts.entries()]
-        .filter(([k]) => !['most_common', 'elements', 'update'].includes(k))
-        .sort((a, b) => (b[1] > a[1] ? 1 : b[1] < a[1] ? -1 : 0))
-        .map(([k, v]) => new KynTuple([k, v]));
-      return cargs.length ? entries.slice(0, Number(cargs[0])) : entries;
-    }));
-    return counts;
+    return inst;
   }));
-  collectionsMod.set('defaultdict', native('collections.defaultdict', (args, _kw, vm) => {
-    const factory = args.length ? args[0] : null;
-    const m = new Map();
-    m.set('setdefault_get', native('defaultdict.get', (gargs) => {
-      const k = gargs[0];
-      if (m.has(k)) return m.get(k);
-      if (factory) { const v = vm.call(factory, []); m.set(k, v); return v; }
+
+  const ddData = new WeakMap();
+  const DefaultDictClass = new KynClass('defaultdict', new Map([
+    ['__getitem__', native('defaultdict.__getitem__', ([self, key], _k, vm) => {
+      const { map, factory } = ddData.get(self);
+      const found = findKey(map, key, vm);
+      if (found.found) return map.get(found.key);
+      if (factory) {
+        const val = vm.call(factory, []);
+        dictSet(map, key, val, vm);
+        return val;
+      }
+      fail('KeyError', strValue(key, vm));
+    })],
+    ['__setitem__', native('defaultdict.__setitem__', ([self, key, val], _k, vm) => {
+      dictSet(ddData.get(self).map, key, val, vm);
       return null;
-    }));
-    return m;
+    })],
+    ['__contains__', native('defaultdict.__contains__', ([self, key], _k, vm) => findKey(ddData.get(self).map, key, vm).found)],
+    ['__len__', native('defaultdict.__len__', ([self]) => BigInt(ddData.get(self).map.size))],
+    ['__iter__', native('defaultdict.__iter__', ([self], _k, vm) => iterList([...ddData.get(self).map.keys()], vm))],
+    ['__repr__', native('defaultdict.__repr__', ([self], _k, vm) => {
+      const { map, factory } = ddData.get(self);
+      const entries = [...map.entries()].map(([k, v]) => `${repr(k, vm)}: ${repr(v, vm)}`);
+      return `defaultdict(${factory ? repr(factory, vm) : 'None'}, {${entries.join(', ')}})`;
+    })],
+    ['get', native('defaultdict.get', ([self, key, defVal = null], _k, vm) => {
+      const { map } = ddData.get(self);
+      const found = findKey(map, key, vm);
+      return found.found ? map.get(found.key) : defVal;
+    })],
+    ['keys', native('defaultdict.keys', ([self]) => [...ddData.get(self).map.keys()])],
+    ['values', native('defaultdict.values', ([self]) => [...ddData.get(self).map.values()])],
+    ['items', native('defaultdict.items', ([self]) => [...ddData.get(self).map.entries()].map(([k, v]) => new KynTuple([k, v])))],
+    ['setdefault_get', native('defaultdict.setdefault_get', ([self, key], _k, vm) => {
+      const { map, factory } = ddData.get(self);
+      const found = findKey(map, key, vm);
+      if (found.found) return map.get(found.key);
+      if (factory) {
+        const v = vm.call(factory, []);
+        dictSet(map, key, v, vm);
+        return v;
+      }
+      return null;
+    })],
+  ]));
+  collectionsMod.set('defaultdict', native('collections.defaultdict', (args) => {
+    const inst = new KynInstance(DefaultDictClass);
+    ddData.set(inst, { map: new Map(), factory: args.length ? args[0] : null });
+    return inst;
   }));
-  collectionsMod.set('deque', native('collections.deque', (args) => {
-    const arr = args.length ? [...iterate(args[0])] : [];
-    const dq = markModule(new Map());
-    dq.set('_items', arr);
-    dq.set('append', native('deque.append', (a) => { arr.push(a[0]); return null; }));
-    dq.set('appendleft', native('deque.appendleft', (a) => { arr.unshift(a[0]); return null; }));
-    dq.set('pop', native('deque.pop', () => {
+
+  const dequeData = new WeakMap();
+  const DequeClass = new KynClass('deque', new Map([
+    ['append', native('deque.append', ([self, x]) => { dequeData.get(self).push(x); return null; })],
+    ['appendleft', native('deque.appendleft', ([self, x]) => { dequeData.get(self).unshift(x); return null; })],
+    ['pop', native('deque.pop', ([self]) => {
+      const arr = dequeData.get(self);
       if (!arr.length) fail('IndexError', 'pop from an empty deque');
       return arr.pop();
-    }));
-    dq.set('popleft', native('deque.popleft', () => {
+    })],
+    ['popleft', native('deque.popleft', ([self]) => {
+      const arr = dequeData.get(self);
       if (!arr.length) fail('IndexError', 'pop from an empty deque');
       return arr.shift();
-    }));
-    dq.set('extend', native('deque.extend', (a) => { for (const x of iterate(a[0])) arr.push(x); return null; }));
-    dq.set('clear', native('deque.clear', () => { arr.length = 0; return null; }));
-    dq.set('to_list', native('deque.to_list', () => [...arr]));
-    return dq;
+    })],
+    ['extend', native('deque.extend', ([self, src], _k, vm) => {
+      const arr = dequeData.get(self);
+      for (const x of iterate(src, vm)) arr.push(x);
+      return null;
+    })],
+    ['clear', native('deque.clear', ([self]) => { dequeData.get(self).length = 0; return null; })],
+    ['rotate', native('deque.rotate', ([self, n = 1n]) => {
+      const arr = dequeData.get(self);
+      if (!arr.length) return null;
+      const k = ((Number(n) % arr.length) + arr.length) % arr.length;
+      if (k > 0) {
+        const tail = arr.splice(arr.length - k, k);
+        arr.unshift(...tail);
+      }
+      return null;
+    })],
+    ['to_list', native('deque.to_list', ([self]) => [...dequeData.get(self)])],
+    ['__len__', native('deque.__len__', ([self]) => BigInt(dequeData.get(self).length))],
+    ['__iter__', native('deque.__iter__', ([self], _k, vm) => iterList([...dequeData.get(self)], vm))],
+    ['__getitem__', native('deque.__getitem__', ([self, idx]) => {
+      const arr = dequeData.get(self);
+      let i = Number(idx);
+      if (i < 0) i += arr.length;
+      if (i < 0 || i >= arr.length) fail('IndexError', 'deque index out of range');
+      return arr[i];
+    })],
+    ['__repr__', native('deque.__repr__', ([self], _k, vm) => `deque([${dequeData.get(self).map(x => repr(x, vm)).join(', ')}])`)],
+  ]));
+  collectionsMod.set('deque', native('collections.deque', (args, _kw, vm) => {
+    const inst = new KynInstance(DequeClass);
+    dequeData.set(inst, args.length ? [...iterate(args[0], vm)] : []);
+    return inst;
   }));
 
   // ── 8. Module random ──────────────────────────────────────────────────────

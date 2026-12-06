@@ -2,6 +2,13 @@
 
 All notable changes to **Kyn** (`kyn-engine`) are documented in this file.
 
+## [1.1.5] - 2026-12-06
+
+- **Liquid Cross-Boundary Continuation (`engine/migrate.mjs`, `engine/migrate_server.mjs`):** Added `current_host()`, idempotent `switch_host(target, **policy)`, `host_ref()` / `resolve_ref()`, AES-256-GCM `seal_box()` / `unseal_box()`, HMAC-SHA256 snapshot custody verification (`verifySnapshotCustody`), and `LiquidHostNode` HTTP migration endpoints (`/kyn/migrate`, `/kyn/health`) backed by `FileSnapshotStore`.
+- **Parser, Compiler & `@wasm` Guard (`engine/parser.mjs`, `engine/compiler.mjs`, `engine/wasm_offload.mjs`):** Preserved parameter/return type annotations on AST `Function` nodes, fixed parenthesized `match` patterns (`(1 | 2)` vs `(1, 2)`), added `UNPACK_STARRED` for starred list/tuple/set literals and `yield from` expression compilation, and enforced static `@wasm` pure-leaf checks.
+- **VM, Generators & Snapshots (`engine/vm.mjs`, `engine/values.mjs`, `engine/snapshot.mjs`):** Supported `yield` inside `try/finally` and `with` blocks via `_savedFrames`, routed `gen.throw()` into generator `try/except` handlers, fixed `KynGenerator._initBindings()` and `try`/`with`/`defer` exception state across `.ksnap` freeze/resume, and fixed `indexChunkTree(chunk).idToChunk` custody checks on slim `.ksnap` payloads.
+- **Standard Library & Tooling (`engine/stdlib_ext.mjs`, `engine/cli.mjs`, `python/kyn_vm/`):** Rebuilt `collections.Counter`, `defaultdict`, and `deque` as proper `KynClass`/`KynInstance` types, added `kyn run --resume`, and fixed Python bridge `resume_val` JSON serialization.
+
 ## [1.1.4] - 2026-12-06
 
 - **Durable Agent SDK & Time-Travel (`engine/agent.mjs`):** Added `DurableAgentRunner`, `MemorySnapshotStore`, `FileSnapshotStore`, and host builtins (`ask_human`, `checkpoint`, `durable_call`) supporting zero-replay Human-in-the-Loop approvals, host effect execution, parallel `fork()`, and `rewind()` time-travel across `.ksnap` timelines.

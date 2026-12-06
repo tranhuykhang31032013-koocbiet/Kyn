@@ -645,7 +645,7 @@ test('duplicate parameters, invalid argument ordering and malformed blocks are s
     'f(a=1, a=2)', 'f(a=1, 2)', 'f(**kw, *args)', 'f(**kw, 2)',
     'if True\n    pass', 'if True:\npass', 'elif True: pass', 'try: pass',
     'try: pass\nelse: pass\nfinally: pass', 'try: pass\nexcept: pass\nexcept ValueError: pass',
-    '1 = x', 'a + b = 2', 'a?.x = 2', 'a?[0] = 2', 'a, b += [1, 2]',
+    '1 = x', 'a + b = 2', 'x = *xs', 'a?.x = 2', 'a?[0] = 2', 'a, b += [1, 2]',
     'const a, a = [1, 2]', 'const obj.x = 2', 'a = (1 + )', 'f(,)', 'x = 1 + not False', 'x = 1 + lambda: 2',
     'x = f"{}"', 'x = f"}"', 'x = f"{x!a}"', 'x = f"{x:{width}}"',
   ]) syntaxError(source);
@@ -653,7 +653,7 @@ test('duplicate parameters, invalid argument ordering and malformed blocks are s
 
 test('unsupported features fail explicitly with clear diagnostics', () => {
   for (const source of [
-    'x = [*xs]', 'x = {**kw}',
+    'x = {**kw}',
     'with manager() as (a, b): pass',
   ]) syntaxError(source, /Chưa hỗ trợ|chưa hỗ trợ|hiện chỉ hỗ trợ|Giao thức|not supported|Unsupported|Protocol/iu);
 });

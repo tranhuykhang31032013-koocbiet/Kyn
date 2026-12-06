@@ -75,8 +75,11 @@ export function tryCompileWasmFunction(fn, vm = null) {
       for (const item of node) collectCalls(item, localScopeNames, closureEnv);
       return;
     }
-    if (node.type === 'Assign' && node.target?.type === 'Name') {
-      localScopeNames.add(node.target.name);
+    if (node.type === 'Assign') {
+      const targets = Array.isArray(node.targets) ? node.targets : (node.target ? [node.target] : []);
+      for (const tgt of targets) {
+        if (tgt?.type === 'Name') localScopeNames.add(tgt.name);
+      }
     } else if (node.type === 'For' && node.target?.type === 'Name') {
       localScopeNames.add(node.target.name);
     } else if (node.type === 'Call' && node.callee?.type === 'Name') {

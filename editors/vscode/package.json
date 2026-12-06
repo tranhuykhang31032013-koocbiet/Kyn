@@ -2,7 +2,7 @@
   "name": "kyn-vscode",
   "displayName": "Kyn Language Support",
   "description": "Syntax highlighting, diagnostics, completion, hover, go-to-definition, and semantic tokens for Kyn (.kyn)",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "publisher": "kyn-lang",
   "icon": "icon.png",
   "license": "MPL-2.0",

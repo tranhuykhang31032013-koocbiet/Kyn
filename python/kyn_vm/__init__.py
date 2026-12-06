@@ -127,7 +127,7 @@ class KynVM:
         if source_path:
             args.append(str(source_path))
         if resume_val is not None:
-            args.extend(["--resume-val", json.dumps(resume_val) if not isinstance(resume_val, str) else resume_val])
+            args.extend(["--resume-val", json.dumps(resume_val)])
         if freeze_path:
             args.extend(["--freeze", str(freeze_path)])
         if include_chunks:

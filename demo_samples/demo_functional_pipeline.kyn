@@ -6,7 +6,7 @@ scores = [72, 85, 91, 60, 95, 88]
 passed = [s for s in scores if s >= 80]
 print("Passed scores:", passed)
 
-sum_sq = (1..=5) |> (r => [x * x for x in r]) |> sum
+sum_sq = (1..=5) |> (lambda r: [x * x for x in r]) |> sum
 print("Sum of squares 1..5:", sum_sq)
 
 def process_resource():

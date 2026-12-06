@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
+import { sealValue, unsealValue } from './migrate.mjs';
 import {
   NativeFunction, KynTuple, KynRange, KynException, KynClass, KynInstance,
   KynExceptionType, KynIterator, KynSlice, truthy, repr, strValue, iterate, binary, compare,
@@ -535,6 +536,39 @@ export function createBuiltins({ stdout = value => process.stdout.write(value), 
   register(['suspend'], (args, kwargs, vm) => {
     count(args, 0, 1, kwargs);
     return vm.suspend(args.length ? args[0] : null);
+  });
+  register(['current_host'], (args, kwargs, vm) => {
+    count(args, 0, 0, kwargs);
+    return vm.hostId || 'local';
+  });
+  register(['switch_host'], (args, kwargs, vm) => {
+    if (args.length < 1 || args.length > 1) fail('TypeError', 'switch_host(target, **policy) requires 1 positional argument.');
+    const target = args[0];
+    if (typeof target !== 'string' || !target.trim()) fail('ValueError', 'switch_host() target must be a non-empty string.');
+    if (target === vm.hostId) return null;
+    const policy = kwargs && kwargs.size ? kwargs : null;
+    const meta = new Map([['type', 'migrate'], ['targetHost', target], ['sourceHost', vm.hostId]]);
+    if (policy) meta.set('policy', policy);
+    return vm.suspend(meta, 'migrate', { targetHost: target, sourceHost: vm.hostId });
+  });
+  register(['host_ref'], (args, kwargs, vm) => {
+    count(args, 1, 3, kwargs);
+    const ttlMs = args.length >= 2 && args[1] !== null ? Number(args[1]) : 60_000;
+    const typeTag = args.length >= 3 && args[2] !== null ? String(args[2]) : null;
+    return vm.hostRegistry.register(vm.hostId, args[0], ttlMs, typeTag);
+  });
+  register(['resolve_ref'], (args, kwargs, vm) => {
+    count(args, 1, 1, kwargs);
+    return vm.hostRegistry.resolve(args[0], vm.hostId);
+  });
+  register(['seal_box'], (args, kwargs, vm) => {
+    count(args, 1, 2, kwargs);
+    const keyId = args.length >= 2 && args[1] !== null ? String(args[1]) : 'default';
+    return sealValue(args[0], vm.sealedKey, keyId);
+  });
+  register(['unseal_box'], (args, kwargs, vm) => {
+    count(args, 1, 1, kwargs);
+    return unsealValue(args[0], vm.sealedKey);
   });
   register(['iter'], (args, kwargs, vm) => {
     count(args, 1, 2, kwargs);

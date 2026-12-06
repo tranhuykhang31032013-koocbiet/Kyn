@@ -3,7 +3,7 @@ import { KynError } from './diagnostics.mjs';
 import {
   Environment, NativeFunction, KynFunction, KynBoundMethod, KynClass, KynInstance,
   KynTuple, KynSlice, KynRange, KynException, KynExceptionType, KynIterator,
-  KynGenerator, KynCoroutine, KynSuper, KynNaN, floatValue, markModule, typeName, getAttr,
+  KynGenerator, KynCoroutine, KynSuper, KynHostRef, KynSealedBox, KynNaN, floatValue, markModule, typeName, getAttr,
 } from './values.mjs';
 
 const isNode = typeof process !== 'undefined' && Boolean(process.versions?.node);
@@ -147,7 +147,7 @@ function canonicalizeChunk(chunk) {
 }
 
 
-function indexChunkTree(rootChunk) {
+export function indexChunkTree(rootChunk) {
   const chunkToId = new Map();
   const idToChunk = [];
   const visit = (val) => {
@@ -189,6 +189,9 @@ export class Snapshot {
     this.bytecodeVersion = payload.bytecodeVersion ?? BYTECODE_VERSION;
     this.bytecodeHash = payload.bytecodeHash;
     this.reason = payload.reason || 'suspend';
+    this.sourceHost = payload.sourceHost ?? null;
+    this.targetHost = payload.targetHost ?? null;
+    this.custody = payload.custody ?? null;
     this.suspendValue = payload.suspendValue ?? null;
     this.pushResumeValue = Boolean(payload.pushResumeValue);
     this.includeChunks = payload.includeChunks !== undefined ? Boolean(payload.includeChunks) : Array.isArray(payload.chunks);
@@ -218,6 +221,9 @@ export class Snapshot {
       bytecodeVersion: snapshot.bytecodeVersion,
       bytecodeHash: snapshot.bytecodeHash,
       reason: snapshot.reason,
+      ...(snapshot.sourceHost ? { sourceHost: snapshot.sourceHost } : {}),
+      ...(snapshot.targetHost ? { targetHost: snapshot.targetHost } : {}),
+      ...(snapshot.custody ? { custody: snapshot.custody } : {}),
       suspendValue: snapshot.suspendValue,
       pushResumeValue: snapshot.pushResumeValue,
       includeChunks: snapshot.includeChunks,
@@ -271,7 +277,7 @@ export class Snapshot {
   }
 }
 
-export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, pushResumeValue = false, includeChunks = false } = {}) {
+export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, pushResumeValue = false, includeChunks = false, sourceHost = null, targetHost = null } = {}) {
   if (!vm.frames || !vm.frames.length) {
     throw new KynError('E_SNAPSHOT', 'Cannot freeze VM with an empty frame stack');
   }
@@ -422,6 +428,22 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
       entry.attributes = Array.from(val.attributes.entries()).map(([k, v]) => [k, encodeValue(v)]);
       return { $ref: entry.id };
     }
+    if (val instanceof KynHostRef) {
+      const entry = allocArena(val, 'host_ref');
+      entry.hostId = val.hostId;
+      entry.handleId = val.handleId;
+      entry.expiresAtMs = val.expiresAtMs;
+      entry.typeTag = val.typeTag;
+      return { $ref: entry.id };
+    }
+    if (val instanceof KynSealedBox) {
+      const entry = allocArena(val, 'sealed_box');
+      entry.ciphertext = val.ciphertext;
+      entry.keyId = val.keyId;
+      entry.iv = val.iv;
+      entry.tag = val.tag;
+      return { $ref: entry.id };
+    }
     if (val instanceof KynSuper) {
       const entry = allocArena(val, 'super');
       entry.startClass = encodeValue(val.startClass);
@@ -455,6 +477,9 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
       entry.done = Boolean(val._done);
       entry.started = Boolean(val._started);
       entry.sentValue = encodeValue(val._sentValue);
+      if (val._savedFrames && val._savedFrames.length) {
+        entry.savedFrames = val._savedFrames.map(encodeFrame);
+      }
       return { $ref: entry.id };
     }
     if (val instanceof KynCoroutine) {
@@ -524,7 +549,7 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
     return null;
   };
 
-  const encodedFrames = vm.frames.map(f => {
+  function encodeFrame(f) {
     const out = { kind: f.kind, name: f.name, ip: f.ip };
     if (f.fn) out.fn = encodeValue(f.fn);
     if (f.chunk) out.chunkId = registerChunk(f.chunk);
@@ -540,19 +565,24 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
     if (f.tryCompleted) out.tryCompleted = true;
     if (f.tryPendingError !== undefined && f.tryPendingError !== null && f.tryPendingError !== NO_ERROR) out.tryPendingError = encodeValue(f.tryPendingError);
     if (f.tryPendingReturn) out.tryPendingReturn = { active: f.tryPendingReturn.active, value: encodeValue(f.tryPendingReturn.value) };
+    if (f.tryBoundHandlerName) out.tryBoundHandlerName = f.tryBoundHandlerName;
+    if (f.tryPushedException) out.tryPushedException = true;
     if (f.withDescriptor) out.withDescriptor = encodeDescriptor(f.withDescriptor, 'with');
     if (f.withPhase) out.withPhase = f.withPhase;
     if (f.withEntered && f.withEntered.length) out.withEntered = f.withEntered.map(encodeValue);
     if (f.withItemIdx) out.withItemIdx = f.withItemIdx;
     if (f.withPendingError !== undefined && f.withPendingError !== null && f.withPendingError !== NO_ERROR) out.withPendingError = encodeValue(f.withPendingError);
     if (f.withPendingReturn) out.withPendingReturn = { active: f.withPendingReturn.active, value: encodeValue(f.withPendingReturn.value) };
+    if (f.withPushedException) out.withPushedException = true;
     if (f.deferActive) out.deferActive = true;
     if (f.deferPendingError !== undefined && f.deferPendingError !== null && f.deferPendingError !== NO_ERROR) out.deferPendingError = encodeValue(f.deferPendingError);
     if (f.deferPendingReturn) out.deferPendingReturn = { active: f.deferPendingReturn.active, value: encodeValue(f.deferPendingReturn.value) };
+    if (f.deferPushedException) out.deferPushedException = true;
     if (f.hofState) out.hofState = encodePlainState(f.hofState);
     if (f.genState) out.genState = encodeValue(f.genState);
     return out;
-  });
+  }
+  const encodedFrames = vm.frames.map(encodeFrame);
 
   return new Snapshot({
     format: KSNAP_FORMAT,
@@ -560,6 +590,8 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
     bytecodeVersion: BYTECODE_VERSION,
     bytecodeHash,
     reason,
+    sourceHost,
+    targetHost,
     suspendValue: encodeValue(suspendValue),
     pushResumeValue,
     includeChunks: Boolean(includeChunks),
@@ -628,6 +660,8 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
       case 'class': objects[i] = Object.create(KynClass.prototype); break;
       case 'instance': objects[i] = Object.create(KynInstance.prototype); break;
       case 'super': objects[i] = Object.create(KynSuper.prototype); break;
+      case 'host_ref': objects[i] = new KynHostRef(entry.hostId, entry.handleId, entry.expiresAtMs, entry.typeTag); break;
+      case 'sealed_box': objects[i] = new KynSealedBox(entry.ciphertext, entry.keyId, entry.iv, entry.tag); break;
       case 'exc_type': objects[i] = new KynExceptionType(entry.name, typeof entry.baseName === 'string' ? entry.baseName : null); break;
       case 'exc': objects[i] = new KynException(entry.excType, entry.message); break;
       case 'generator': objects[i] = Object.create(KynGenerator.prototype); break;
@@ -675,14 +709,8 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
     const entry = snap.arena[i];
     const obj = objects[i];
     switch (entry.kind) {
-      case 'bound_native_method': {
-        const recv = decodeValue(entry.receiver);
-        const resolved = getAttr(recv, entry.methodName, vm);
-        obj.callback = resolved.callback;
-        obj._boundReceiver = recv;
-        obj._boundMethodName = entry.methodName;
+      case 'bound_native_method':
         break;
-      }
       case 'list':
         for (const item of entry.items) obj.push(decodeValue(item));
         break;
@@ -749,6 +777,9 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
         obj.instanceOrClass = decodeValue(entry.instanceOrClass);
         obj.owner = obj.instanceOrClass instanceof KynInstance ? obj.instanceOrClass.cls : obj.instanceOrClass;
         break;
+      case 'host_ref':
+      case 'sealed_box':
+        break;
       case 'exc_type':
         obj.baseName = typeof entry.baseName === 'string' || entry.baseName === null ? entry.baseName : decodeValue(entry.baseName);
         obj.attributes = new Map(entry.attributes.map(([k, v]) => [k, decodeValue(v)]));
@@ -762,7 +793,6 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
       case 'generator': {
         const fn = decodeValue(entry.fn);
         const env = decodeValue(entry.env);
-        const gen = new KynGenerator(vm, fn, env);
         obj._vm = vm;
         obj._fn = fn;
         obj._chunk = decodedChunks[entry.chunkId];
@@ -772,9 +802,8 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
         obj._done = Boolean(entry.done);
         obj._started = Boolean(entry.started);
         obj._sentValue = decodeValue(entry.sentValue);
-        obj.attributes = gen.attributes;
-        obj.advance = gen.advance;
-        obj.vm = vm;
+        obj._savedFrames = entry.savedFrames ? entry.savedFrames.map(decodeFrame) : null;
+        obj._initBindings();
         break;
       }
       case 'coroutine':
@@ -795,7 +824,7 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
     }
   }
 
-  const decodeDescriptor = (desc) => {
+  function decodeDescriptor(desc) {
     if (!desc) return null;
     if (desc.kind === 'try') {
       return {
@@ -819,9 +848,26 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
       };
     }
     return null;
-  };
+  }
 
-  const frames = snap.frames.map(f => ({
+  for (let i = 0; i < snap.arena.length; i++) {
+    const entry = snap.arena[i];
+    if (entry.kind === 'class') {
+      const cls = objects[i];
+      const fresh = new KynClass(cls.name, cls.attributes, cls.bases);
+      cls.mro = fresh.mro;
+    } else if (entry.kind === 'bound_native_method') {
+      const obj = objects[i];
+      const recv = decodeValue(entry.receiver);
+      const resolved = getAttr(recv, entry.methodName, vm);
+      obj.callback = resolved.callback;
+      obj._boundReceiver = recv;
+      obj._boundMethodName = entry.methodName;
+    }
+  }
+
+  function decodeFrame(f) {
+    return {
     kind: f.kind,
     name: f.name,
     fn: f.fn ? decodeValue(f.fn) : null,
@@ -839,18 +885,24 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
     tryCompleted: Boolean(f.tryCompleted),
     tryPendingError: f.tryPendingError !== null && f.tryPendingError !== undefined ? decodeValue(f.tryPendingError) : NO_ERROR,
     tryPendingReturn: f.tryPendingReturn ? { active: f.tryPendingReturn.active, value: decodeValue(f.tryPendingReturn.value) } : null,
+    tryBoundHandlerName: f.tryBoundHandlerName ?? null,
+    tryPushedException: Boolean(f.tryPushedException),
     withDescriptor: f.withDescriptor ? decodeDescriptor(f.withDescriptor) : null,
     withPhase: f.withPhase,
     withEntered: (f.withEntered || []).map(decodeValue),
     withItemIdx: f.withItemIdx ?? 0,
     withPendingError: f.withPendingError !== null && f.withPendingError !== undefined ? decodeValue(f.withPendingError) : NO_ERROR,
     withPendingReturn: f.withPendingReturn ? { active: f.withPendingReturn.active, value: decodeValue(f.withPendingReturn.value) } : null,
+    withPushedException: Boolean(f.withPushedException),
     deferActive: Boolean(f.deferActive),
     deferPendingError: f.deferPendingError !== null && f.deferPendingError !== undefined ? decodeValue(f.deferPendingError) : NO_ERROR,
     deferPendingReturn: f.deferPendingReturn ? { active: f.deferPendingReturn.active, value: decodeValue(f.deferPendingReturn.value) } : null,
+    deferPushedException: Boolean(f.deferPushedException),
     hofState: f.hofState ? decodePlainState(f.hofState) : null,
     genState: f.genState ? decodeValue(f.genState) : null,
-  }));
+    };
+  }
+  const frames = snap.frames.map(decodeFrame);
 
   return {
     frames,

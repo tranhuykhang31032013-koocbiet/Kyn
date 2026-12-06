@@ -405,7 +405,7 @@ export async function main(argv = process.argv.slice(2)) {
     if (command === 'resume' || options.resumeFile) {
       const snapPath = options.resumeFile || positional[1];
       if (!snapPath) throw new KynError('E_CLI', 'resume requires <file.ksnap> [source.kyn|bytecode.kbc]');
-      const srcPath = options.resumeFile ? positional[0] : positional[2];
+      const srcPath = options.resumeFile ? (positional[0] === 'run' ? positional[1] : positional[0]) : positional[2];
       let chunk = null;
       if (srcPath) {
         const rawSrc = fs.readFileSync(srcPath, 'utf8');

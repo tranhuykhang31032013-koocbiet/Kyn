@@ -223,6 +223,67 @@ export class KynSuper {
   }
 }
 
+export class KynHostRef {
+  constructor(hostId, handleId, expiresAtMs = 0, typeTag = null) {
+    this.hostId = String(hostId);
+    this.handleId = String(handleId);
+    this.expiresAtMs = Number(expiresAtMs) || 0;
+    this.typeTag = typeTag == null ? null : String(typeTag);
+  }
+}
+
+export class KynSealedBox {
+  constructor(ciphertext, keyId = 'default', iv = '', tag = '') {
+    this.ciphertext = String(ciphertext);
+    this.keyId = String(keyId);
+    this.iv = String(iv);
+    this.tag = String(tag);
+  }
+}
+
+export class HostResourceRegistry {
+  constructor() {
+    this._seq = 0;
+    this._items = new Map();
+  }
+  register(hostId, value, ttlMs = 60_000, typeTag = null) {
+    this.pruneExpired();
+    const handleId = `href_${++this._seq}_${Math.random().toString(36).slice(2, 8)}`;
+    const expiresAtMs = ttlMs > 0 ? Date.now() + Number(ttlMs) : 0;
+    this._items.set(handleId, { hostId: String(hostId), value, expiresAtMs });
+    return new KynHostRef(hostId, handleId, expiresAtMs, typeTag);
+  }
+  resolve(ref, currentHostId) {
+    if (!(ref instanceof KynHostRef)) {
+      throw new KynException('TypeError', 'resolve_ref() expects a HostRef.');
+    }
+    if (ref.hostId !== String(currentHostId)) {
+      throw new KynException('PermissionError', `E_HOST_CAPABILITY: HostRef belongs to '${ref.hostId}', cannot access from '${currentHostId}'.`);
+    }
+    const entry = this._items.get(ref.handleId);
+    const effectiveExpiry = entry ? entry.expiresAtMs : ref.expiresAtMs;
+    if (effectiveExpiry > 0 && Date.now() > effectiveExpiry) {
+      this._items.delete(ref.handleId);
+      throw new KynException('RuntimeError', `E_LEASE_EXPIRED: HostRef '${ref.handleId}' lease expired.`);
+    }
+    if (!entry) {
+      throw new KynException('RuntimeError', `E_LEASE_EXPIRED: HostRef '${ref.handleId}' is not active on '${currentHostId}'.`);
+    }
+    return entry.value;
+  }
+  pruneExpired(now = Date.now()) {
+    let removed = 0;
+    for (const [id, entry] of this._items.entries()) {
+      if (entry.expiresAtMs > 0 && now > entry.expiresAtMs) {
+        this._items.delete(id);
+        removed++;
+      }
+    }
+    return removed;
+  }
+  get size() { return this._items.size; }
+}
+
 const modules = new WeakMap();
 export function markModule(module, environment = null) {
   if (!(module instanceof Map)) throw new KynException('TypeError', 'module exports must be a Map');
@@ -245,6 +306,8 @@ export function typeName(value) {
   if (value instanceof KynCoroutine) return 'coroutine';
   if (value instanceof KynIterator) return 'iterator';
   if (value instanceof KynSuper) return 'super';
+  if (value instanceof KynHostRef) return 'host_ref';
+  if (value instanceof KynSealedBox) return 'sealed_box';
   if (value instanceof KynInstance) return value.cls.name;
   if (value instanceof KynException) return value.type;
   if (value instanceof KynClass || value instanceof KynExceptionType) return 'type';
@@ -363,6 +426,8 @@ export function repr(value, vm = currentVM, seen = new Set()) {
   if (value instanceof KynException) return `${value.type}(${value.args.items.map(x => repr(x, vm, seen)).join(', ')})`;
   if (value instanceof KynExceptionType || value instanceof KynClass) return `<class '${value.name}'>`;
   if (value instanceof KynSuper) return `<super: <class '${value.startClass.name}'>, ${repr(value.instanceOrClass, vm, seen)}>`;
+  if (value instanceof KynHostRef) return `<host_ref ${value.hostId}:${value.handleId}>`;
+  if (value instanceof KynSealedBox) return `<sealed_box key=${value.keyId}>`;
   if (value instanceof NativeFunction || value instanceof KynFunction || value instanceof KynBoundMethod) return `<function ${value.name}>`;
   if (value instanceof KynInstance) {
     const method = special(value, '__repr__', vm);
@@ -448,7 +513,7 @@ function hashable(key, vm) {
   }
   charge(vm);
 }
-function findKey(container, key, vm) {
+export function findKey(container, key, vm) {
   hashable(key, vm);
   if (container.has(key)) return { found: true, key };
   for (const existing of container.keys()) if (equals(existing, key, vm)) return { found: true, key: existing };
@@ -1228,7 +1293,18 @@ export function getAttr(target, name, vm = currentVM) {
   charge(vm);
   if (typeof name !== 'string') throw new KynException('TypeError', 'attribute name must be a string');
   if (target instanceof KynGenerator && target.attributes.has(name)) return target.attributes.get(name);
-  if (target instanceof KynSuper) {
+  if (target instanceof KynHostRef) {
+    if (vm && vm.hostId && target.hostId !== vm.hostId) {
+      throw new KynException('PermissionError', `E_HOST_CAPABILITY: HostRef belongs to '${target.hostId}', cannot inspect from '${vm.hostId}'.`);
+    }
+    if (name === 'host_id') return target.hostId;
+    if (name === 'handle_id') return target.handleId;
+    if (name === 'type_tag') return target.typeTag;
+    if (name === 'expires_at') return BigInt(target.expiresAtMs);
+  } else if (target instanceof KynSealedBox) {
+    if (name === 'key_id') return target.keyId;
+    if (name === 'ciphertext') return target.ciphertext;
+  } else if (target instanceof KynSuper) {
     if (name === '__thisclass__') return target.startClass;
     if (name === '__self__') return target.instanceOrClass;
     if (name === '__self_class__') return target.owner;
@@ -1345,7 +1421,7 @@ export function deleteAttr(target, name, vm = currentVM) {
 
 export class KynGenerator extends KynIterator {
   constructor(vm, fn, env) {
-    super(() => vm._stepGenerator(this, null), vm);
+    super(null, vm);
     this._vm = vm;
     this._fn = fn;
     this._chunk = fn.code;
@@ -1355,6 +1431,13 @@ export class KynGenerator extends KynIterator {
     this._done = false;
     this._started = false;
     this._sentValue = null;
+    this._savedFrames = null;
+    this._initBindings();
+  }
+  _initBindings() {
+    const vm = this._vm;
+    this.vm = vm;
+    this.advance = () => vm._stepGenerator(this, null);
     this.attributes = new Map([
       ['send', new NativeFunction('generator.send', (args) => {
         const res = this.send(args.length ? args[0] : null);
@@ -1381,11 +1464,10 @@ export class KynGenerator extends KynIterator {
     this._stack.length = 0;
   }
   throw(exc) {
-    this._done = true;
     const err = exc instanceof KynException ? exc
       : exc instanceof KynExceptionType ? this._vm.call(exc, [])
       : new KynException('RuntimeError', strValue(exc, this._vm));
-    throw err;
+    return this._vm._stepGenerator(this, null, err);
   }
 }
 
