@@ -351,7 +351,7 @@ function lookupAttribute(cls, name, start = 0) {
   }
   return { found: false };
 }
-function special(value, name, vm = currentVM) {
+export function special(value, name, vm = currentVM) {
   if (!(value instanceof KynInstance)) return null;
   const found = lookupAttribute(value.cls, name);
   return found.found ? descriptorGet(found.value, value, value.cls, vm) : null;
