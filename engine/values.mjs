@@ -471,7 +471,7 @@ export function strValue(value, vm = currentVM) {
 
 export function equals(a, b, vm = currentVM, seen = null) {
   charge(vm);
-  if (a === b && typeof a !== 'number' && !(a instanceof KynInstance)) return true;
+  if (a === b && (typeof a === 'string' || typeof a === 'bigint' || typeof a === 'boolean' || a === null)) return true;
   if (numeric(a) && numeric(b)) {
     if (isNaNValue(a) || isNaNValue(b)) return false;
     if (integral(a) && integral(b)) return integer(a) === integer(b);
