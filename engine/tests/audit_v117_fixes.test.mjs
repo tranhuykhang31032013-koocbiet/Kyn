@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import http from 'node:http';
 import {
   compile,
   createRuntime,
@@ -153,8 +154,15 @@ test('2.1 & 2.2 DurableAgentRunner moduleLoader, custody checks, and persistent 
     const srv1 = createMigrateServer(node1);
     const { port } = await srv1.listen();
     try {
-      const badHost = await fetch(`http://127.0.0.1:${port}/kyn/health`, { headers: { Host: 'bad host name!' } });
-      assert.equal(badHost.status, 400);
+      const badHostStatus = await new Promise((resolve, reject) => {
+        const req = http.request({ host: '127.0.0.1', port, path: '/kyn/health', headers: { Host: 'bad host name!' } }, (res) => {
+          res.resume();
+          resolve(res.statusCode);
+        });
+        req.on('error', reject);
+        req.end();
+      });
+      assert.equal(badHostStatus, 400);
       node1.handleMigrate({ snapshot: snap, chunkSource: src, resumeValue: 1 });
     } finally {
       await srv1.close();
