@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Advisories
+    url: https://github.com/tranhuykhang31032013-koocbiet/Kyn/security/advisories/new
+    about: Report security vulnerabilities privately via GitHub Security Advisories.
+  - name: Live Playground
+    url: https://tranhuykhang31032013-koocbiet.github.io/Kyn/playground/
+    about: Try Kyn in the browser before filing an issue.

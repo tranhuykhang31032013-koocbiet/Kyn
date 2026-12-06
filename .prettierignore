@@ -1,0 +1,5 @@
+node_modules/
+*.ksnap
+*.kbc
+assets/
+coverage/
