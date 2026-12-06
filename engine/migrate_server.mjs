@@ -46,9 +46,10 @@ export class LiquidHostNode {
   }
 
   _recordSnapshotOnce(snap) {
-    if (!this.preventReplay || !snap.hmac) return;
+    if (!this.preventReplay) return;
+    const sig = snap?.custody?.sig || snap?.hmac || '';
     const token = crypto.createHash('sha256')
-      .update(`${snap.hmac}|${snap.bytecodeHash}|${JSON.stringify(snap.frames || [])}`)
+      .update(`${sig}|${snap.bytecodeHash || ''}|${snap.reason || ''}|${JSON.stringify(snap.frames || [])}`)
       .digest('hex');
     if (this.consumedSnapshots.has(token)) {
       throw new KynError('E_SNAPSHOT_REPLAY', 'Snapshot has already been consumed on this host');
