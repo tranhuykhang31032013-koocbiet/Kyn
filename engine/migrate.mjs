@@ -138,7 +138,16 @@ export function isValidResumeInstructionPointer(chunk, ip) {
   if (!chunk || !Array.isArray(chunk.instructions)) return false;
   if (!Number.isInteger(ip) || ip < 1 || ip > chunk.instructions.length) return false;
   const prev = chunk.instructions[ip - 1];
-  return Boolean(prev && (prev.op === 'CALL' || prev.op === 'CALL_METHOD' || prev.op === 'CALL_KW'));
+  return Boolean(
+    prev && (
+      prev.op === 'CALL' ||
+      prev.op === 'COMPARE' ||
+      prev.op === 'FOR_NEXT' ||
+      (prev.op === 'BINARY' && prev.arg === '|>') ||
+      prev.op === 'CALL_METHOD' ||
+      prev.op === 'CALL_KW'
+    )
+  );
 }
 
 export function verifySnapshotCustody(snapshot, {
@@ -151,7 +160,7 @@ export function verifySnapshotCustody(snapshot, {
   if (snap.format !== 'ksnap') {
     throw new KynError('E_CUSTODY_INVALID', 'Invalid snapshot format.');
   }
-  if (expectedTargetHost && snap.targetHost && snap.targetHost !== expectedTargetHost) {
+  if (expectedTargetHost && ((snap.targetHost && snap.targetHost !== expectedTargetHost) || (snap.reason === 'switch_host' && !snap.targetHost))) {
     throw new KynError('E_CUSTODY_INVALID', `Snapshot targetHost '${snap.targetHost}' does not match '${expectedTargetHost}'.`);
   }
   if (chunk) {
@@ -159,7 +168,8 @@ export function verifySnapshotCustody(snapshot, {
     if (expectedHash !== snap.bytecodeHash) {
       throw new KynError('E_SNAPSHOT_MISMATCH', `Bytecode hash mismatch: expected ${expectedHash}, got ${snap.bytecodeHash}.`);
     }
-    const frameChunks = snap.chunks || indexChunkTree(chunk).idToChunk;
+    const idToChunk = indexChunkTree(chunk).idToChunk;
+    const frameChunks = snap.chunks || (Array.isArray(snap.extraChunks) ? [...idToChunk, ...snap.extraChunks] : idToChunk);
     const isPreempt = snap.reason === 'preempt';
     const frames = snap.frames || [];
     for (let idx = 0; idx < frames.length; idx++) {

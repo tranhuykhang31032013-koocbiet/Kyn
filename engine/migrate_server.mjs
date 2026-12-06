@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { compile, Snapshot, createRuntime, computeBytecodeHash, HostResourceRegistry, KynError } from './index.mjs';
@@ -35,7 +37,15 @@ export class LiquidHostNode {
     this.authToken = authToken;
     this.preventReplay = preventReplay;
     this.consumedSnapshots = new Set();
+    this.walDir = walDir;
     this.walStore = walDir ? new FileSnapshotStore(walDir) : null;
+    this._replayPath = walDir ? path.join(walDir, 'consumed_snapshots.json') : null;
+    if (this._replayPath && fs.existsSync(this._replayPath)) {
+      try {
+        const saved = JSON.parse(fs.readFileSync(this._replayPath, 'utf8'));
+        if (Array.isArray(saved)) for (const t of saved) this.consumedSnapshots.add(t);
+      } catch {}
+    }
   }
 
   registerSource(source, filename = '<liquid>') {
@@ -59,6 +69,12 @@ export class LiquidHostNode {
       this.consumedSnapshots.delete(oldest);
     }
     this.consumedSnapshots.add(token);
+    if (this._replayPath) {
+      try {
+        fs.mkdirSync(path.dirname(this._replayPath), { recursive: true });
+        fs.writeFileSync(this._replayPath, JSON.stringify(Array.from(this.consumedSnapshots)), 'utf8');
+      } catch {}
+    }
   }
 
   handleMigrate({ snapshot, chunkSource = null, chunk = null, resumeValue = null, runId = null } = {}) {
@@ -152,7 +168,14 @@ export class LiquidHostNode {
 
 export function createMigrateServer(node, { port = 0, host = '127.0.0.1', maxBodyBytes = 1024 * 1024 } = {}) {
   const server = http.createServer((req, res) => {
-    const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
+    let url;
+    try {
+      url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: false, code: 'E_BAD_REQUEST', error: 'Invalid request URL or Host header' }));
+      return;
+    }
     if (req.method === 'GET' && url.pathname === '/kyn/health') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: true, hostId: node.hostId, cachedChunks: node.chunkCache.size }));
@@ -161,7 +184,10 @@ export function createMigrateServer(node, { port = 0, host = '127.0.0.1', maxBod
     if (req.method === 'POST' && url.pathname === '/kyn/migrate') {
       if (node.authToken) {
         const auth = String(req.headers.authorization || '');
-        if (auth !== `Bearer ${node.authToken}`) {
+        const expected = `Bearer ${node.authToken}`;
+        const h1 = crypto.createHash('sha256').update(auth, 'utf8').digest();
+        const h2 = crypto.createHash('sha256').update(expected, 'utf8').digest();
+        if (!crypto.timingSafeEqual(h1, h2)) {
           res.writeHead(401, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: false, code: 'E_UNAUTHORIZED', error: 'Unauthorized' }));
           return;

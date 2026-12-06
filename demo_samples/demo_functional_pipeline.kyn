@@ -25,6 +25,8 @@ def deep_sum(n, acc=0):
 print("Deep sum(100):", deep_sum(100))
 
 def safe_div(a, b):
+    if b == 0:
+        return None
     return a / b
 
 res = safe_div(10, 0) ?? -1

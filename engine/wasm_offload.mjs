@@ -1,6 +1,6 @@
 import { emitWasmFromAst } from './wasm_emitter.mjs';
 import { FUNCTION_AST } from './compiler.mjs';
-import { KynException, KynFunction, floatValue } from './values.mjs';
+import { KynException, KynFunction, floatValue, KynNaN, strValue } from './values.mjs';
 import { t } from './i18n.mjs';
 
 export const WASM_FALLBACK = Symbol('wasm_fallback');
@@ -135,11 +135,16 @@ export function tryCompileWasmFunction(fn, vm = null) {
   if (!sig) return null;
 
   let instance;
+  let bufferedLines = null;
   try {
     const mod = new WebAssembly.Module(bytes);
     let memRef = null;
     const decoder = new TextDecoder();
     const writeLine = (line) => {
+      if (bufferedLines) {
+        bufferedLines.push(line);
+        return;
+      }
       if (vm && typeof vm.stdout === 'function') {
         vm.stdout(line + '\n');
         if (vm.traceEnabled && typeof vm._recordTrace === 'function') {
@@ -147,11 +152,18 @@ export function tryCompileWasmFunction(fn, vm = null) {
         }
       }
     };
+    const formatPyF64 = (v) => {
+      if (Number.isNaN(v)) return 'nan';
+      if (v === Infinity) return 'inf';
+      if (v === -Infinity) return '-inf';
+      if (Object.is(v, -0)) return '-0.0';
+      return strValue(floatValue(v), vm);
+    };
     const imports = {
       env: {
         print_i32: (v) => writeLine(String(v)),
         print_i64: (v) => writeLine(String(v)),
-        print_f64: (v) => writeLine(String(v)),
+        print_f64: (v) => writeLine(formatPyF64(v)),
         print_str: (ptr, len) => {
           const view = new Uint8Array(memRef.buffer, ptr, len);
           writeLine(decoder.decode(view));
@@ -208,7 +220,8 @@ export function tryCompileWasmFunction(fn, vm = null) {
           return WASM_FALLBACK;
         }
       } else if (paramTypes[i] === VALTYPE_F64) {
-        if (typeof a === 'number') wasmArgs[i] = a;
+        if (a instanceof KynNaN) wasmArgs[i] = NaN;
+        else if (typeof a === 'number') wasmArgs[i] = a;
         else if (typeof a === 'bigint' || typeof a === 'boolean') wasmArgs[i] = Number(a);
         else return WASM_FALLBACK;
       } else {
@@ -231,10 +244,29 @@ export function tryCompileWasmFunction(fn, vm = null) {
       }
     };
 
+    bufferedLines = [];
+    const flushStdout = () => {
+      const lines = bufferedLines;
+      bufferedLines = null;
+      if (lines && vm && typeof vm.stdout === 'function') {
+        for (const line of lines) {
+          vm.stdout(line + '\n');
+          if (vm.traceEnabled && typeof vm._recordTrace === 'function') {
+            vm._recordTrace({ step: vm.steps, line: vm._span?.line ?? null, stdout: line + '\n', memoryBytes: vm.memoryBytes });
+          }
+        }
+      }
+    };
     let rawResult;
     try {
       rawResult = exportedFn(...wasmArgs);
     } catch (err) {
+      const trapReason = trapGlobal ? trapGlobal.value : 0;
+      if (typeof WebAssembly.RuntimeError === 'function' && err instanceof WebAssembly.RuntimeError && trapReason === 2) {
+        bufferedLines = null;
+        return WASM_FALLBACK;
+      }
+      flushStdout();
       syncFuel();
       if (err instanceof RangeError) {
         if (callVm && typeof callVm._checkWallTime === 'function') callVm._checkWallTime();
@@ -263,6 +295,7 @@ export function tryCompileWasmFunction(fn, vm = null) {
       throw err;
     }
 
+    flushStdout();
     syncFuel();
     if (callVm && typeof callVm._checkWallTime === 'function') callVm._checkWallTime();
 

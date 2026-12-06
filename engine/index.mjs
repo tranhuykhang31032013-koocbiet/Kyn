@@ -22,7 +22,8 @@ export { signSnapshot, verifySnapshotCustody, isValidResumeInstructionPointer, s
 export { KynError, formatDiagnostic, suggest, levenshtein } from './diagnostics.mjs';
 export { formatSource, checkStyle } from './formatter.mjs';
 export { serializeArtifact, deserializeArtifact, validateChunk } from './artifact.mjs';
-export { VERSION, BYTECODE_VERSION } from './protocol.mjs';
+export { VERSION,
+  VERSION_NAME, BYTECODE_VERSION } from './protocol.mjs';
 export { optimizeBytecode } from './optimizer.mjs';
 export { t, getLocale, setLocale } from './i18n.mjs';
 export { emitWasm, emitWasmFromAst, instantiateWasm } from './wasm_emitter.mjs';

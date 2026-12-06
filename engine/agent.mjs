@@ -6,6 +6,7 @@ import { VirtualMachine } from './vm.mjs';
 import { Snapshot } from './snapshot.mjs';
 import { KynError } from './diagnostics.mjs';
 import { createBuiltins, createStandardModules } from './stdlib.mjs';
+import { createPolicyChecker } from './policy.mjs';
 import { NativeFunction, KynTuple, KynInstance, Environment } from './values.mjs';
 
 export function toJsPlain(val, seen = new WeakSet()) {
@@ -160,6 +161,8 @@ export class DurableAgentRunner {
     maxSteps = 10_000_000,
     maxFrames = 256,
     maxMemoryBytes = 128 * 1024 * 1024,
+    maxWallTimeMs = null,
+    moduleLoader = null,
     autoPreempt = false,
     includeChunks = false,
     store = new MemorySnapshotStore(),
@@ -178,6 +181,8 @@ export class DurableAgentRunner {
     this.maxSteps = maxSteps;
     this.maxFrames = maxFrames;
     this.maxMemoryBytes = maxMemoryBytes;
+    this.maxWallTimeMs = maxWallTimeMs;
+    this.moduleLoader = moduleLoader;
     this.autoPreempt = Boolean(autoPreempt);
     this.includeChunks = Boolean(includeChunks);
     this.store = store;
@@ -195,8 +200,11 @@ export class DurableAgentRunner {
       maxSteps: this.maxSteps,
       maxFrames: this.maxFrames,
       maxMemoryBytes: this.maxMemoryBytes,
+      maxWallTimeMs: this.maxWallTimeMs,
+      moduleLoader: this.moduleLoader,
       sandbox: this.sandbox,
       policy: this.policy,
+      policyChecker: this.policy ? createPolicyChecker(this.policy) : null,
       autoPreempt: this.autoPreempt,
     });
     vm.registerNativeModules(createStandardModules());

@@ -133,6 +133,16 @@ export class Compiler {
       if (statement.type === 'Try') statement.handlers.forEach(handler => { if (handler.name) scope.locals.add(handler.name); });
       if (statement.type === 'Import') statement.imports.forEach(item => scope.locals.add(item.alias ?? item.module.split('.')[0]));
       if (statement.type === 'FromImport') statement.names.forEach(item => { if (item.name !== '*') scope.locals.add(item.alias ?? item.name); });
+      if (statement.type === 'Match') {
+        const recPat = (pat) => {
+          if (!pat) return;
+          if (pat.type === 'MatchCapture') scope.locals.add(pat.name);
+          else if (pat.type === 'MatchOr') pat.patterns.forEach(recPat);
+          else if (pat.type === 'MatchSeq') pat.elements.forEach(recPat);
+          else if (pat.type === 'MatchMap') pat.entries.forEach(e => recPat(e.pattern));
+        };
+        statement.cases.forEach(c => recPat(c.pattern));
+      }
     });
     const parameterNames = new Set(params.map(param => param.name));
     const accesses = scopeAccesses(body);

@@ -387,6 +387,13 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
       return { $ref: entry.id };
     }
     if (val instanceof NativeFunction) {
+      if (val._kynPartial) {
+        const entry = allocArena(val, 'partial_fn');
+        entry.fn = encodeValue(val._kynPartial.fn);
+        entry.boundArgs = val._kynPartial.boundArgs.map(encodeValue);
+        entry.boundKwargs = Array.from(val._kynPartial.boundKwargs.entries()).map(([k, v]) => [k, encodeValue(v)]);
+        return { $ref: entry.id };
+      }
       if (val._boundReceiver !== undefined && val._boundMethodName) {
         const entry = allocArena(val, 'bound_native_method');
         entry.receiver = encodeValue(val._boundReceiver);
@@ -546,6 +553,19 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
         bodyChunkId: registerChunk(desc.body),
       };
     }
+    if (kindHint === 'comprehension' || desc.clauses) {
+      return {
+        kind: 'comprehension',
+        compKind: desc.kind,
+        elementChunkId: registerChunk(desc.element),
+        keyChunkId: desc.key ? registerChunk(desc.key) : null,
+        clauses: (desc.clauses || []).map(c => ({
+          iterChunkId: registerChunk(c.iter),
+          target: c.target,
+          filterChunkIds: (c.filters || []).map(registerChunk),
+        })),
+      };
+    }
     return null;
   };
 
@@ -579,6 +599,19 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
     if (f.deferPendingReturn) out.deferPendingReturn = { active: f.deferPendingReturn.active, value: encodeValue(f.deferPendingReturn.value) };
     if (f.deferPushedException) out.deferPushedException = true;
     if (f.hofState) out.hofState = encodePlainState(f.hofState);
+    if (f.compDescriptor) out.compDescriptor = encodeDescriptor(f.compDescriptor, 'comprehension');
+    if (f.compState) {
+      out.compState = {
+        result: encodeValue(f.compState.result),
+        levels: f.compState.levels.map(l => ({
+          clauseIdx: l.clauseIdx,
+          phase: l.phase,
+          iter: l.iter ? encodeValue(l.iter) : null,
+          filterIdx: l.filterIdx ?? 0,
+        })),
+        pendingKey: f.compState.pendingKey !== undefined ? encodeValue(f.compState.pendingKey) : null,
+      };
+    }
     if (f.genState) out.genState = encodeValue(f.genState);
     if (f.pendingPostOp) out.pendingPostOp = f.pendingPostOp;
     return out;
@@ -650,6 +683,7 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
       case 'slice': objects[i] = Object.create(KynSlice.prototype); break;
       case 'env': objects[i] = new Environment(null); break;
       case 'bound_native_method': objects[i] = new NativeFunction(entry.methodName, () => {}); break;
+      case 'partial_fn': objects[i] = new NativeFunction('functools.partial_fn', () => {}); break;
       case 'native_fn': {
         const resolved = vm._resolveNativeFunction(entry.name);
         if (!resolved) throw new KynError('E_SNAPSHOT', `Unknown native function '${entry.name}' during resume`);
@@ -760,13 +794,21 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
         obj.name = obj.callable?.name;
         break;
       case 'class': {
-        const bases = entry.bases.map(decodeValue);
-        const attrs = new Map(entry.attributes.map(([k, v]) => [k, decodeValue(v)]));
-        const fresh = new KynClass(entry.name, attrs, bases);
-        obj.name = fresh.name;
-        obj.attributes = fresh.attributes;
-        obj.bases = fresh.bases;
-        obj.mro = fresh.mro;
+        obj.name = entry.name;
+        obj.bases = entry.bases.map(decodeValue);
+        obj.attributes = new Map(entry.attributes.map(([k, v]) => [k, decodeValue(v)]));
+        break;
+      }
+      case 'partial_fn': {
+        const fn = decodeValue(entry.fn);
+        const boundArgs = (entry.boundArgs || []).map(decodeValue);
+        const boundKwargs = new Map((entry.boundKwargs || []).map(([k, v]) => [k, decodeValue(v)]));
+        obj._kynPartial = { fn, boundArgs, boundKwargs };
+        obj.callback = (callArgs, callKwargs, callVm) => {
+          const mergedKw = new Map(boundKwargs);
+          for (const [k, v] of callKwargs) mergedKw.set(k, v);
+          return (callVm || vm).call(fn, [...boundArgs, ...callArgs], mergedKw);
+        };
         break;
       }
       case 'instance':
@@ -848,15 +890,39 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
         body: decodedChunks[desc.bodyChunkId],
       };
     }
+    if (desc.kind === 'comprehension') {
+      return {
+        kind: desc.compKind,
+        element: decodedChunks[desc.elementChunkId],
+        key: desc.keyChunkId !== null && desc.keyChunkId !== undefined ? decodedChunks[desc.keyChunkId] : null,
+        clauses: (desc.clauses || []).map(c => ({
+          iter: decodedChunks[c.iterChunkId],
+          target: c.target,
+          filters: (c.filterChunkIds || []).map(id => decodedChunks[id]),
+        })),
+      };
+    }
     return null;
   }
 
+  const ensureClassMro = (cls, visiting = new Set()) => {
+    if (Array.isArray(cls.mro) && cls.mro.length > 0) return cls.mro;
+    if (visiting.has(cls)) throw new KynError('E_SNAPSHOT', `Cyclic class inheritance in '${cls.name}'`);
+    visiting.add(cls);
+    for (const base of cls.bases || []) {
+      ensureClassMro(base, visiting);
+    }
+    visiting.delete(cls);
+    const fresh = new KynClass(cls.name, cls.attributes, cls.bases);
+    cls.mro = fresh.mro;
+    return cls.mro;
+  };
+
+  let restoredBytes = 0;
   for (let i = 0; i < snap.arena.length; i++) {
     const entry = snap.arena[i];
     if (entry.kind === 'class') {
-      const cls = objects[i];
-      const fresh = new KynClass(cls.name, cls.attributes, cls.bases);
-      cls.mro = fresh.mro;
+      ensureClassMro(objects[i]);
     } else if (entry.kind === 'bound_native_method') {
       const obj = objects[i];
       const recv = decodeValue(entry.receiver);
@@ -864,8 +930,18 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
       obj.callback = resolved.callback;
       obj._boundReceiver = recv;
       obj._boundMethodName = entry.methodName;
+    } else if (entry.kind === 'list' || entry.kind === 'tuple') {
+      restoredBytes += 8 + (entry.items?.length || 0) * 8;
+    } else if (entry.kind === 'dict') {
+      restoredBytes += 8 + (entry.entries?.length || 0) * 16;
+    } else if (entry.kind === 'set') {
+      restoredBytes += 8 + (entry.items?.length || 0) * 8;
+    } else if (entry.kind === 'instance') {
+      restoredBytes += 16 + (entry.attributes?.length || 0) * 16;
     }
   }
+  const baseMemory = Math.max(Number(snap.stats?.memoryBytes) || 0, restoredBytes);
+  if (baseMemory > 0) vm.allocateMemory(baseMemory);
 
   function decodeFrame(f) {
     return {
@@ -900,6 +976,17 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
     deferPendingReturn: f.deferPendingReturn ? { active: f.deferPendingReturn.active, value: decodeValue(f.deferPendingReturn.value) } : null,
     deferPushedException: Boolean(f.deferPushedException),
     hofState: f.hofState ? decodePlainState(f.hofState) : null,
+    compDescriptor: f.compDescriptor ? decodeDescriptor(f.compDescriptor) : null,
+    compState: f.compState ? {
+      result: decodeValue(f.compState.result),
+      levels: (f.compState.levels || []).map(l => ({
+        clauseIdx: l.clauseIdx,
+        phase: l.phase,
+        iter: l.iter ? decodeValue(l.iter) : null,
+        filterIdx: l.filterIdx ?? 0,
+      })),
+      pendingKey: f.compState.pendingKey !== null && f.compState.pendingKey !== undefined ? decodeValue(f.compState.pendingKey) : null,
+    } : null,
     genState: f.genState ? decodeValue(f.genState) : null,
     pendingPostOp: f.pendingPostOp ?? null,
     };

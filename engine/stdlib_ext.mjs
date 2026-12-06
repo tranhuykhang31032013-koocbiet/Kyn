@@ -90,7 +90,12 @@ export function createExtendedStdlib({
     } else {
       ensureNotSandbox(vm, 'web.fetch');
     }
-    const timeoutMs = vm?.policy?.net?.timeoutMs ?? 5000;
+    let timeoutMs = vm?.policy?.net?.timeoutMs ?? 5000;
+    const remWall = vm && typeof vm.remainingWallTimeMs === 'function' ? vm.remainingWallTimeMs() : null;
+    if (remWall !== null) {
+      if (remWall <= 0) vm._checkWallTime();
+      timeoutMs = Math.min(timeoutMs, Math.max(1, Math.ceil(remWall)));
+    }
     let maxBytes = Number.isSafeInteger(vm?.policy?.net?.maxResponseBytes) && vm.policy.net.maxResponseBytes > 0
       ? vm.policy.net.maxResponseBytes
       : 4 * 1024 * 1024;
@@ -107,10 +112,10 @@ export function createExtendedStdlib({
       'function isPriv4(a, b) { return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254); }',
       'function isPriv(ip) {',
       '  const s = String(ip).replace(/^\\[|\\]$/g, "").split("%")[0].replace(/\\.+$/, "").toLowerCase();',
-      '  if (!s || s === "::1" || s === "::" || s === "0:0:0:0:0:0:0:1" || s === "0:0:0:0:0:0:0:0" || /^(fc|fd)[0-9a-f]{2}:/.test(s) || /^fe[89ab][0-9a-f]:/.test(s) || /^ff[0-9a-f]{2}:/.test(s)) return true;',
-      '  const mh = /^(?:::ffff:|0:0:0:0:0:ffff:)([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(s);',
+      '  if (!s || s === "::1" || s === "::" || /^(?:0{1,4}:){7}0{0,3}[01]$/.test(s) || /^(fc|fd)[0-9a-f]{2}:/.test(s) || /^fe[89ab][0-9a-f]:/.test(s) || /^ff[0-9a-f]{2}:/.test(s)) return true;',
+      '  const mh = /^(?:::ffff:|(?:0{1,4}:){5}ffff:|::|(?:0{1,4}:){6})([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(s);',
       '  if (mh) { const hi = parseInt(mh[1], 16); return isPriv4((hi >> 8) & 0xff, hi & 0xff); }',
-      '  const m4 = /^(\\d+)\\.(\\d+)\\.\\d+\\.\\d+$/.exec(s.replace(/^(?:::ffff:|0:0:0:0:0:ffff:)/, ""));',
+      '  const m4 = /^(\\d+)\\.(\\d+)\\.\\d+\\.\\d+$/.exec(s.replace(/^(?:::ffff:|(?:0{1,4}:){5}ffff:|::|(?:0{1,4}:){6})/, ""));',
       '  if (!m4) return false;',
       '  return isPriv4(Number(m4[1]), Number(m4[2]));',
       '}',
@@ -151,8 +156,8 @@ export function createExtendedStdlib({
     if (vm && typeof vm.allocateMemory === 'function') vm.allocateMemory(Buffer.byteLength(body, 'utf8'));
     return new Map([['status', BigInt(parsed.status ?? 200)], ['body', body]]);
   };
-  webMod.set('fetch', native('web.fetch', (args, kw, vm) => httpFetchSync(text(args[0]), kw, vm)));
-  webMod.set('get', native('web.get', (args, kw, vm) => httpFetchSync(text(args[0]), kw, vm).get('body')));
+  webMod.set('fetch', native('web.fetch', (args, kw, vm) => { if (args.length < 1) fail('TypeError', 'web.fetch() requires a URL argument.'); return httpFetchSync(text(args[0]), kw, vm); }));
+  webMod.set('get', native('web.get', (args, kw, vm) => { if (args.length < 1) fail('TypeError', 'web.get() requires a URL argument.'); return httpFetchSync(text(args[0]), kw, vm).get('body'); }));
   webMod.set('MáyChủWeb', webCtor);
   webMod.set('tạo_máy_chủ', webCtor);
 

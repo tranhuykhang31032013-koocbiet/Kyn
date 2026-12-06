@@ -458,7 +458,7 @@ export function compileKynSource(source, { optimize = false, filename = '<playgr
       error: null,
     };
   } catch (err) {
-    const message = err instanceof KynError ? formatDiagnostic(err, source, filename, { color: false }) : (err?.message || String(err));
+    const message = err instanceof KynError ? formatDiagnostic(err, source, { color: false }) : (err?.message || String(err));
     return { ok: false, tokensCount: 0, astStatements: 0, bytecode: null, disassembly: '', error: message };
   }
 }
@@ -505,7 +505,7 @@ export function runKynSource(
       error: null,
     };
   } catch (err) {
-    const message = err instanceof KynError ? formatDiagnostic(err, source, filename, { color: false }) : (err?.message || String(err));
+    const message = err instanceof KynError ? formatDiagnostic(err, source, { color: false }) : (err?.message || String(err));
     const stats = vm ? vm.getStats() : { steps: 0, memoryBytes: 0, wasmHits: 0, wallTimeMs: 0 };
     return {
       ok: false,
@@ -601,7 +601,7 @@ export function freezeKynSource(
       error: null,
     };
   } catch (err) {
-    const message = err instanceof KynError ? formatDiagnostic(err, source, filename, { color: false }) : (err?.message || String(err));
+    const message = err instanceof KynError ? formatDiagnostic(err, source, { color: false }) : (err?.message || String(err));
     const stats = vm ? vm.getStats() : { steps: 0, memoryBytes: 0, wasmHits: 0, wallTimeMs: 0 };
     return {
       ok: false,
@@ -694,7 +694,7 @@ export function resumeKynSnapshot(
       error: null,
     };
   } catch (err) {
-    const message = err instanceof KynError ? formatDiagnostic(err, source || '', filename, { color: false }) : (err?.message || String(err));
+    const message = err instanceof KynError ? formatDiagnostic(err, source || '', { color: false }) : (err?.message || String(err));
     const stats = vm ? vm.getStats() : { steps: 0, memoryBytes: 0, wasmHits: 0, wallTimeMs: 0 };
     return {
       ok: false,

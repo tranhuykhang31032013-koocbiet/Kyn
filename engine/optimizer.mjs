@@ -239,16 +239,6 @@ export function optimizeBytecode(input) {
         }
       }
 
-      // 3.4) Peephole: LOAD x + STORE x -> eliminate no-op self-assignment
-      if (!unreachable && a.op === 'LOAD' && b?.op === 'STORE' && a.arg === b.arg && !targets.has(index + 1)) {
-        addresses.set(index + 1, result.length);
-        index += 1;
-        stats.peepholeRemoved += 2;
-        stats.removedInstructions += 2;
-        changed = true;
-        continue;
-      }
-
       // 3.45) Peephole: JUMP_IF_FALSE/TRUE to the immediately following instruction -> POP
       if (!unreachable && (a.op === 'JUMP_IF_FALSE' || a.op === 'JUMP_IF_TRUE') && a.arg === index + 1) {
         push({ op: 'POP', arg: null, span: a.span });

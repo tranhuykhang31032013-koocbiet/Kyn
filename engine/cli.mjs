@@ -6,47 +6,18 @@ import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline/promises';
 import { performance } from 'node:perf_hooks';
 import { pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { knownNamesFromSource } from './diagnostics.mjs';
+import { startLSP } from './lsp.mjs';
+import { formatSource, checkStyle } from './formatter.mjs';
 import { Environment } from './values.mjs';
 import { emitWasm } from './wasm_emitter.mjs';
 import { t, setLocale } from './i18n.mjs';
 import {
   createRuntime, compile, parse, lex, disassemble, formatDiagnostic,
-  serializeArtifact, deserializeArtifact, optimizeBytecode, Snapshot, VERSION, BYTECODE_VERSION, KynError,
+  serializeArtifact, deserializeArtifact, optimizeBytecode, Snapshot, VERSION, VERSION_NAME, BYTECODE_VERSION, KynError,
 } from './index.mjs';
 
-const HELP = `Kyn ${VERSION} — lõi ngôn ngữ độc lập, không cần Python
-
-  kyn <tệp.kyn> [-- đối_số...]    Chạy tệp nguồn hoặc bytecode .kbc
-  kyn -c "mã tiếng Việt" [--check] Chạy mã trực tiếp (như python -c)
-  kyn check <tệp.kyn>              Chỉ kiểm tra cú pháp, không thực thi
-  kyn compile <tệp.kyn> -o <tệp.kbc>
-                                    Biên dịch sang bytecode có kiểm tra
-  kyn run <tệp.kyn|tệp.kbc>        Chạy rõ ràng (tương đương mặc định)
-  kyn dis <tệp.kyn|tệp.kbc>        Disassemble bytecode ra màn hình
-  kyn tokens|ast <tệp.kyn>         Xuất tokens/AST dạng JSON (cho tool)
-  kyn fmt <tệp.kyn> [--check] [--write]
-                                    Định dạng nhẹ (LF, 4 spaces, newline cuối)
-  kyn repl                         REPL tương tác (lịch sử + Tab completion)
-  kyn lsp                          Máy chủ ngôn ngữ (stdio, JSON-RPC)
-  kyn build <tệp.kyn> --target wasm [-o out.wasm]
-                                    Biên dịch tập con số học/vòng lặp sang WebAssembly (.wasm)
-  kyn bench [--json]               Benchmark VM (trung vị, 3 warmups + 7 samples)
-  kyn doctor [--json]              Bác sĩ chẩn đoán lõi (Node, compile, artifact)
-  kyn info                         Thông tin phiên bản/tính năng (JSON)
-  kyn version                      In phiên bản (alias --version)
-
-  --max-steps N       Ngân sách opcode mỗi lần chạy (mặc định 10000000)
-  --max-frames N      Giới hạn lời gọi lồng nhau (mặc định 256)
-  --max-memory N      Giới hạn bộ nhớ VM tính theo byte (mặc định 134217728 = 128MB)
-  --check             Biên dịch nhưng không thực thi
-  --opt               Gấp hằng số + loại bỏ mã chết bytecode (an toàn)
-  --json              Xuất JSON cho bench/doctor
-  --version           Phiên bản lõi
-
-REPL: :help xem lệnh, :clear xóa màn hình, :info thông tin, :quit thoát.
-Bridge hệ sinh thái cũ: python -m kyn <tệp.kyn>
-Lõi mới không tự chuyển sang Python khi gặp tính năng chưa hỗ trợ.
-`;
 
 function atomicWrite(filename, content) {
   const target = path.resolve(filename);
@@ -113,7 +84,7 @@ function argumentsOf(argv) {
       const v = argv[++index];
       if (arg === '--freeze') options.freezeOut = v;
       else if (arg === '--resume') options.resumeFile = v;
-      else options.resumeVal = JSON.parse(v);
+      else { try { options.resumeVal = JSON.parse(v); } catch { options.resumeVal = v; } }
       continue;
     }
     if (['-c', '--command', '-e', '--eval', '-o', '--output', '--max-steps', '--steps', '--max-frames', '--frames', '--max-memory', '--mem', '--max-wall-time', '--time', '--timeout', '--target', '--lang'].includes(arg)) {
@@ -220,7 +191,6 @@ async function repl(options) {
       let code;
       try { code = compile(source, '<repl>'); } catch (error) {
         if (line.trim() && (error.code === 'E_INDENT' || /chưa.*đóng|expected.*(?:INDENT|DEDENT)|cần.*(?:khối|thụt)/iu.test(error.message))) { prompt(); continue; }
-        const { knownNamesFromSource } = await import('./diagnostics.mjs');
         process.stderr.write(formatDiagnostic(error, source, { knownNames: knownNamesFromSource(source) }) + '\n');
         source = '';
         prompt();
@@ -229,7 +199,6 @@ async function repl(options) {
       try {
         runtime.runBytecode(code, globals);
       } catch (error) {
-        const { knownNamesFromSource } = await import('./diagnostics.mjs');
         process.stderr.write(formatDiagnostic(error, source, { knownNames: knownNamesFromSource(source) }) + '\n');
       }
       source = '';
@@ -326,7 +295,7 @@ export async function main(argv = process.argv.slice(2)) {
     }
     const command = CLI_CMD_ALIASES[rawCmd] ?? rawCmd;
     if (command === 'info') {
-      process.stdout.write(JSON.stringify({ version: VERSION, bytecodeVersion: BYTECODE_VERSION, host: process.version, architecture: 'Lexer → AST → Verified Bytecode → Trampoline Continuation VM (.ksnap)', requiresPython: false, features: ['Process-as-a-Value .ksnap freeze/fork/resume', 'Co-operative --preempt step-slice execution', 'SHA-256 bytecodeHash snapshot guard', 'Cycle-safe Arena ID heap serializer', 'lazy iterators and itertools', 'async/await and generators/yield', 'match/case pattern matching', 'isolated @kernel/@wasm leaf offload', 'optional --sandbox isolation mode'], sandbox: Boolean(options.sandbox), sandboxModeSupported: true }, null, 2) + '\n');
+      process.stdout.write(JSON.stringify({ version: VERSION, versionName: VERSION_NAME, bytecodeVersion: BYTECODE_VERSION, host: process.version, architecture: 'Lexer → AST → Verified Bytecode → Trampoline Continuation VM (.ksnap)', requiresPython: false, features: ['Process-as-a-Value .ksnap freeze/fork/resume', 'Co-operative --preempt step-slice execution', 'SHA-256 bytecodeHash snapshot guard', 'Cycle-safe Arena ID heap serializer', 'lazy iterators and itertools', 'async/await and generators/yield', 'match/case pattern matching', 'isolated @kernel/@wasm leaf offload', 'optional --sandbox isolation mode'], sandbox: Boolean(options.sandbox), sandboxModeSupported: true }, null, 2) + '\n');
       return 0;
     }
     if (command === 'init') {
@@ -343,11 +312,10 @@ export async function main(argv = process.argv.slice(2)) {
       process.stdout.write(t('cli.init_created', targetDir) + '\n');
       return 0;
     }
-    if (command === 'version') { process.stdout.write(options.json ? JSON.stringify({ name: 'kyn-engine', version: VERSION }) + '\n' : `Kyn ${VERSION}\n`); return 0; }
+    if (command === 'version') { process.stdout.write(options.json ? JSON.stringify({ name: 'kyn-engine', version: VERSION, versionName: VERSION_NAME }) + '\n' : `Kyn ${VERSION}\n`); return 0; }
     if (command === 'bench') return benchmark(options.json);
     if (command === 'doctor') return doctor(options.json);
     if (command === 'lsp') {
-      const { startLSP } = await import('./lsp.mjs');
       startLSP();
       return 0;
     }
@@ -429,7 +397,6 @@ export async function main(argv = process.argv.slice(2)) {
       return 0;
     }
     if (command === 'fmt') {
-      const { formatSource, checkStyle } = await import('./formatter.mjs');
       const filename = positional[1];
       if (!filename) throw new KynError('E_CLI', 'fmt yêu cầu <tệp.kyn>. Dùng --help để xem cách chạy.');
       const text = fs.readFileSync(filename, 'utf8');
@@ -450,7 +417,6 @@ export async function main(argv = process.argv.slice(2)) {
       return 0;
     }
     if (command === 'lint') {
-      const { checkStyle } = await import('./formatter.mjs');
       const filename = positional[1];
       if (!filename) throw new KynError('E_CLI', t('cli.missing_file'));
       const text = fs.readFileSync(filename, 'utf8');
@@ -468,7 +434,6 @@ export async function main(argv = process.argv.slice(2)) {
       return styleIssues.length ? 1 : 0;
     }
     if (command === 'test') {
-      const { spawnSync } = await import('node:child_process');
       const target = positional[1];
       if (target && target.endsWith('.kyn')) {
         const text = fs.readFileSync(target, 'utf8');
@@ -478,7 +443,7 @@ export async function main(argv = process.argv.slice(2)) {
         return 0;
       }
       const testArgs = target ? ['--test', target] : ['--test', 'engine/tests/*.test.mjs'];
-      const res = spawnSync(process.execPath, testArgs, { stdio: 'inherit', shell: process.platform === 'win32' });
+      const res = spawnSync(process.execPath, testArgs, { stdio: 'inherit' });
       return res.status ?? 1;
     }
     const commands = new Set(['run', 'check', 'compile', 'dis', 'tokens', 'ast', 'build', 'wasm']);
@@ -495,7 +460,7 @@ export async function main(argv = process.argv.slice(2)) {
     if (action === 'build' || action === 'wasm') {
       const target = (options.target || 'wasm').toLowerCase();
       if (target !== 'wasm') throw new KynError('E_CLI', t('cli.unsupported_target', options.target));
-      const outPath = options.output || filename.replace(/\.kyn$/iu, '') + '.wasm';
+      const outPath = options.output || (isStdin ? 'out.wasm' : filename.replace(/\.kyn$/iu, '') + '.wasm');
       const bytes = emitWasm(source, filename);
       fs.writeFileSync(path.resolve(outPath), Buffer.from(bytes));
       process.stdout.write(t('cli.built_wasm', outPath, bytes.length) + '\n');
@@ -537,6 +502,10 @@ export async function main(argv = process.argv.slice(2)) {
   }
 }
 
-if (process.argv[1] && typeof import.meta !== 'undefined' && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  main().then((code) => { process.exitCode = code; });
+if (process.argv[1] && typeof import.meta !== 'undefined') {
+  let resolvedArg = path.resolve(process.argv[1]);
+  try { resolvedArg = fs.realpathSync(resolvedArg); } catch {}
+  if (import.meta.url === pathToFileURL(resolvedArg).href) {
+    main().then((code) => { process.exitCode = code; });
+  }
 }

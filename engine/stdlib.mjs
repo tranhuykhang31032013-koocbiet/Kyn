@@ -1076,11 +1076,13 @@ export function createStandardModules() {
       const fn = args[0];
       const boundArgs = args.slice(1);
       const boundKwargs = new Map(kwargs);
-      return native('functools.partial_fn', (callArgs, callKwargs, callVm) => {
+      const pfn = native('functools.partial_fn', (callArgs, callKwargs, callVm) => {
         const mergedKw = new Map(boundKwargs);
         for (const [k, v] of callKwargs) mergedKw.set(k, v);
         return (callVm || vm).call(fn, [...boundArgs, ...callArgs], mergedKw);
       });
+      pfn._kynPartial = { fn, boundArgs, boundKwargs };
+      return pfn;
     })],
   ]);
 

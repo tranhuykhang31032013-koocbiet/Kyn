@@ -49,9 +49,11 @@ export function suggest(name, candidates, limit = 3) {
 function useColor(options) {
   if (options?.color === true) return true;
   if (options?.color === false) return false;
-  if (process.env.NO_COLOR !== undefined && process.env.NO_COLOR !== '') return false;
-  if (process.env.FORCE_COLOR === '1' || process.env.FORCE_COLOR === 'true') return true;
-  if (process.env.TERM === 'dumb') return false;
+  if (typeof process === 'undefined' || !process) return false;
+  const env = process.env || {};
+  if (env.NO_COLOR !== undefined && env.NO_COLOR !== '') return false;
+  if (env.FORCE_COLOR === '1' || env.FORCE_COLOR === 'true') return true;
+  if (env.TERM === 'dumb') return false;
   return Boolean(process.stdout?.isTTY);
 }
 

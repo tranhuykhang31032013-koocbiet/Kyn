@@ -80,6 +80,7 @@ function activate(context) {
 
   lspProcess = spawn('node', [cliPath, 'lsp'], { cwd: root, stdio: ['pipe', 'pipe', 'pipe'] });
   lspProcess.stdout.on('data', handleStream);
+  lspProcess.on('error', () => { lspProcess = null; });
 
   sendRequest('initialize', {
     processId: process.pid,
@@ -135,11 +136,14 @@ function activate(context) {
           textDocument: { uri: doc.uri.toString() },
           position: { line: pos.line, character: pos.character },
         });
-        if (!loc?.range) return null;
-        return new vscode.Location(
-          vscode.Uri.parse(loc.uri),
-          new vscode.Range(loc.range.start.line, loc.range.start.character, loc.range.end.line, loc.range.end.character),
-        );
+        const items = Array.isArray(loc) ? loc : (loc ? [loc] : []);
+        const valid = items
+          .filter((it) => it && it.range && it.uri)
+          .map((it) => new vscode.Location(
+            vscode.Uri.parse(it.uri),
+            new vscode.Range(it.range.start.line, it.range.start.character, it.range.end.line, it.range.end.character),
+          ));
+        return valid.length ? valid : null;
       },
     }),
   );
@@ -147,8 +151,11 @@ function activate(context) {
 
 function deactivate() {
   if (lspProcess && !lspProcess.killed) {
+    const proc = lspProcess;
     sendMessage({ jsonrpc: '2.0', method: 'exit' });
-    lspProcess.kill();
+    setTimeout(() => {
+      if (!proc.killed) proc.kill();
+    }, 50);
   }
 }
 

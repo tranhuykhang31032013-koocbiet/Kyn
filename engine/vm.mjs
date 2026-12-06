@@ -84,10 +84,15 @@ export class VirtualMachine {
 
   registerNativeModules(modulesMap) {
     if (!modulesMap) return;
-    for (const mod of modulesMap.values()) {
+    for (const [modName, mod] of modulesMap.entries()) {
       if (mod instanceof Map) {
         for (const [k, v] of mod.entries()) {
-          if (v instanceof NativeFunction) this._nativeRegistry.set(v.name || k, v);
+          if (v instanceof NativeFunction) {
+            const fullKey = `${modName}.${k}`;
+            if (!this._nativeRegistry.has(fullKey)) this._nativeRegistry.set(fullKey, v);
+            const shortKey = v.name || k;
+            if (!this._nativeRegistry.has(shortKey)) this._nativeRegistry.set(shortKey, v);
+          }
         }
       }
     }
@@ -259,6 +264,8 @@ export class VirtualMachine {
       deferPendingReturn: opts.deferPendingReturn || null,
       deferPushedException: Boolean(opts.deferPushedException),
       hofState: opts.hofState || null,
+      compDescriptor: opts.compDescriptor || null,
+      compState: opts.compState || null,
       genState: opts.genState || null,
     };
   }
@@ -420,10 +427,21 @@ export class VirtualMachine {
       throw this._frame(this._error('E_RECURSION_LIMIT', t('vm.frame_limit', this.maxFrames), span), callName, span);
     }
 
-    // Unwrap bound methods iteratively
-    while (callable instanceof KynBoundMethod) {
-      args = [callable.self, ...args];
-      callable = callable.callable;
+    // Unwrap bound methods and functools.partial iteratively
+    while (callable instanceof KynBoundMethod || (callable instanceof NativeFunction && callable._kynPartial)) {
+      if (callable instanceof KynBoundMethod) {
+        args = [callable.self, ...args];
+        callable = callable.callable;
+      } else {
+        const p = callable._kynPartial;
+        args = [...p.boundArgs, ...args];
+        if (p.boundKwargs && p.boundKwargs.size > 0) {
+          const merged = new Map(p.boundKwargs);
+          for (const [k, v] of kwargs) merged.set(k, v);
+          kwargs = merged;
+        }
+        callable = p.fn;
+      }
     }
 
     if (callable instanceof NativeFunction) {
@@ -1159,6 +1177,7 @@ export class VirtualMachine {
           const st = frame.hofState;
           const it = st.iter;
           if (st.hasResult || st.waitingForCallback) {
+            if (frame.stack.length > 0) st.lastResult = frame.stack.pop();
             st.hasResult = false;
             st.waitingForCallback = false;
             if (it.state.kind === 'map_hof') {
@@ -1178,6 +1197,7 @@ export class VirtualMachine {
             if (!done) {
               st.waitingForCallback = true;
               this._dispatchCall(it.state.fn, row, EMPTY_MAP, { callerFrame: frame });
+              if (this._suspended) return null;
               if (frame.stack.length > 0) st.lastResult = frame.stack.pop();
               continue;
             }
@@ -1190,6 +1210,7 @@ export class VirtualMachine {
                 st.lastResult = n.value;
               } else {
                 this._dispatchCall(it.state.fn, [n.value], EMPTY_MAP, { callerFrame: frame });
+                if (this._suspended) return null;
                 if (frame.stack.length > 0) st.lastResult = frame.stack.pop();
               }
               continue;
@@ -1205,6 +1226,7 @@ export class VirtualMachine {
         if (frame.kind === 'hof_filter') {
           const st = frame.hofState;
           if (st.waitingForPred) {
+            if (frame.stack.length > 0) st.lastPredResult = frame.stack.pop();
             st.waitingForPred = false;
             if (truthy(st.lastPredResult, this)) {
               const val = st.pendingItem;
@@ -1226,10 +1248,104 @@ export class VirtualMachine {
           st.pendingItem = next.value;
           st.waitingForPred = true;
           this._dispatchCall(st.iter.state.fn, [next.value], EMPTY_MAP, { callerFrame: frame });
+          if (this._suspended) return null;
           if (frame.stack.length > 0) {
             st.lastPredResult = frame.stack.pop();
           }
           continue;
+        }
+
+        if (frame.kind === 'comprehension_ctrl') {
+          const st = frame.compState;
+          const desc = frame.compDescriptor;
+          const levels = st.levels;
+          if (levels.length > this.maxFrames) {
+            throw this._frame(this._error('E_RECURSION_LIMIT', t('vm.frame_limit', this.maxFrames), this._span), '<comprehension>', this._span);
+          }
+          if (this.autoPreempt && this.steps >= this.maxSteps) {
+            this._suspended = { reason: 'preempt', value: null, pushResumeValue: false };
+            return null;
+          }
+          this.consumeStep();
+          const top = levels[levels.length - 1];
+          if (top.clauseIdx === desc.clauses.length) {
+            if (top.phase === 'need_key') {
+              top.phase = 'wait_key';
+              this._prepare(desc.key);
+              this._pushFrame(this._makeFrame({ kind: 'eval', name: '<comprehension-key>', chunk: desc.key, env: frame.env, isFunc: true }));
+              continue;
+            }
+            if (top.phase === 'wait_key') {
+              st.pendingKey = frame.stack.pop();
+              top.phase = 'need_val';
+            }
+            if (top.phase === 'need_val') {
+              top.phase = 'wait_val';
+              this._prepare(desc.element);
+              this._pushFrame(this._makeFrame({ kind: 'eval', name: '<comprehension-element>', chunk: desc.element, env: frame.env, isFunc: true }));
+              continue;
+            }
+            const val = frame.stack.pop();
+            if (desc.kind === 'dict') dictSet(st.result, st.pendingKey, val, this);
+            else if (desc.kind === 'set') setAdd(st.result, val, this);
+            else st.result.push(val);
+            levels.pop();
+            continue;
+          }
+          const clause = desc.clauses[top.clauseIdx];
+          if (top.phase === 'need_iter') {
+            top.phase = 'wait_iter';
+            this._prepare(clause.iter);
+            this._pushFrame(this._makeFrame({ kind: 'eval', name: '<comprehension-iter>', chunk: clause.iter, env: frame.env, isFunc: true }));
+            continue;
+          }
+          if (top.phase === 'wait_iter') {
+            top.iter = iterate(frame.stack.pop(), this);
+            top.phase = 'next';
+            continue;
+          }
+          if (top.phase === 'next') {
+            const n = top.iter.next();
+            if (n.done) {
+              levels.pop();
+              if (levels.length === 0) {
+                this.frames.pop();
+                if (this.frames.length > stopDepth) this.frames[this.frames.length - 1].stack.push(st.result);
+                lastResult = st.result;
+              }
+              continue;
+            }
+            this._assign(clause.target, n.value, frame.env);
+            top.filterIdx = 0;
+            top.phase = 'need_filter';
+            continue;
+          }
+          if (top.phase === 'need_filter') {
+            if (top.filterIdx >= clause.filters.length) {
+              top.phase = 'next';
+              if (top.clauseIdx + 1 === desc.clauses.length) {
+                levels.push({ clauseIdx: top.clauseIdx + 1, phase: desc.kind === 'dict' ? 'need_key' : 'need_val', iter: null, filterIdx: 0 });
+              } else {
+                levels.push({ clauseIdx: top.clauseIdx + 1, phase: 'need_iter', iter: null, filterIdx: 0 });
+              }
+              continue;
+            }
+            top.phase = 'wait_filter';
+            const fchunk = clause.filters[top.filterIdx];
+            this._prepare(fchunk);
+            this._pushFrame(this._makeFrame({ kind: 'eval', name: '<comprehension-filter>', chunk: fchunk, env: frame.env, isFunc: true }));
+            continue;
+          }
+          if (top.phase === 'wait_filter') {
+            const ok = truthy(frame.stack.pop(), this);
+            if (!ok) {
+              top.phase = 'next';
+            } else {
+              top.filterIdx++;
+              top.phase = 'need_filter';
+            }
+            continue;
+          }
         }
 
         // 5. Normal bytecode instruction loop for current frame
@@ -1264,6 +1380,7 @@ export class VirtualMachine {
         const traceEnabled = this.traceEnabled;
         const autoPreempt = this.autoPreempt;
         while (frame.ip < instrLen) {
+          if (this._suspended) return null;
           if (autoPreempt && this.steps >= this.maxSteps) {
             this._suspended = { reason: 'preempt', value: null, pushResumeValue: false };
             return null;
@@ -1299,7 +1416,17 @@ export class VirtualMachine {
             case 'POP': pop(); break;
             case 'DUP': { const value = pop(); stack.push(value, value); break; }
             case 'ROT2': { const right = pop(), left = pop(); stack.push(right, left); break; }
-            case 'BINARY': { const right = pop(), left = pop(); stack.push(binary(arg, left, right, this)); break; }
+            case 'BINARY': {
+              const right = pop(), left = pop();
+              if (arg === '|>') {
+                this._dispatchCall(right, [left], EMPTY_MAP, { callerFrame: frame });
+                if (this._suspended) return null;
+                if (this.frames.at(-1) !== frame) yieldedOrSwitched = true;
+                break;
+              }
+              stack.push(binary(arg, left, right, this));
+              break;
+            }
             case 'INPLACE': { const right = pop(), left = pop(); stack.push(inplace(arg, left, right, this)); break; }
             case 'UNARY': stack.push(unary(arg, pop(), this)); break;
             case 'COMPARE': {
@@ -1541,7 +1668,7 @@ export class VirtualMachine {
             case 'FOR_NEXT': {
               const it = stack.at(-1);
               if (!(it instanceof KynIterator)) throw this._error('E_BYTECODE_STACK', 'FOR_NEXT requires an iterator');
-              if (it.state?.kind === 'map_hof' && it.state.fn instanceof KynFunction && !it.state.exhausted) {
+              if (it.state?.kind === 'map_hof' && !it.state.exhausted) {
                 const row = [];
                 let done = false;
                 for (const src of it.state.sources) {
@@ -1552,11 +1679,12 @@ export class VirtualMachine {
                 if (done) { pop(); jump(arg); }
                 else {
                   this._dispatchCall(it.state.fn, row, EMPTY_MAP, { callerFrame: frame });
+                  if (this._suspended) return null;
                   if (this.frames.at(-1) !== frame) yieldedOrSwitched = true;
                 }
                 break;
               }
-              if (it.state?.kind === 'filter_hof' && it.state.fn instanceof KynFunction && !it.state.exhausted) {
+              if (it.state?.kind === 'filter_hof' && it.state.fn !== null && !it.state.exhausted) {
                 this._pushFrame(this._makeFrame({
                   kind: 'hof_filter',
                   name: 'filter',
@@ -1625,7 +1753,21 @@ export class VirtualMachine {
               break;
             }
             case 'IMPORT': this._import(arg, env, chunk.filename); break;
-            case 'COMPREHENSION': stack.push(this._comprehension(arg, env)); break;
+            case 'COMPREHENSION': {
+              this._pushFrame(this._makeFrame({
+                kind: 'comprehension_ctrl',
+                name: '<comprehension>',
+                env: new Environment(env),
+                compDescriptor: arg,
+                compState: {
+                  result: arg.kind === 'list' ? [] : arg.kind === 'set' ? new Set() : new Map(),
+                  levels: [{ clauseIdx: 0, phase: 'need_iter', iter: null, filterIdx: 0 }],
+                  pendingKey: null,
+                },
+              }));
+              yieldedOrSwitched = true;
+              break;
+            }
             case 'FORMAT': stack.push(this._format(arg, env)); break;
             case 'WITH': {
               this._pushFrame(this._makeFrame({

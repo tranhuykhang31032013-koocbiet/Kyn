@@ -2,6 +2,17 @@
 
 All notable changes to **Kyn** (`kyn-engine`) are documented in this file.
 
+## [1.1.7] - 2026-12-06 (Ascension)
+
+### Fixed & Hardened
+- **Browser Playground (`playground/browser_runtime.mjs`, `engine/diagnostics.mjs`):** Fixed `formatDiagnostic()` argument order (`{ color: false }` passed as `options` instead of `filename`) and guarded `useColor()` when `process` is undefined.
+- **Trampoline Preemption & Comprehensions (`engine/vm.mjs`, `engine/snapshot.mjs`):** Moved `COMPREHENSION` onto a trampoline `comprehension_ctrl` frame with full `.ksnap` serialization so `runWithPreemption` + comprehensions preempt and resume without exhausting JS/VM frames.
+- **Memory Budget Enforcement (`engine/snapshot.mjs`):** `restoreSnapshot()` now restores `vm.memoryBytes` via `vm.allocateMemory(...)`, preventing `--max-memory` bypass across `suspend()` / `resume()`.
+- **Class MRO Restoration (`engine/snapshot.mjs`):** Computed `KynClass.mro` in dependency order after arena phase-2 decoding, fixing crashes when a subclass precedes its base class in the arena.
+- **Optimizer Semantics (`engine/optimizer.mjs`):** Removed unsafe `LOAD x + STORE x` elimination so `NameError` / `UnboundLocalError` on self-assignment is preserved under `--opt`.
+- **Higher-Order & Pipeline Continuations (`engine/stdlib.mjs`, `engine/snapshot.mjs`, `engine/vm.mjs`):** Made `functools.partial` `.ksnap`-serializable (`partial_fn`) and trampoline-unwrapped; moved `|>` pipeline dispatch and `map`/`filter` callbacks onto trampoline frames with proper `suspend()` handling.
+- **Security, Offload & Tooling (`engine/agent.mjs`, `engine/migrate.mjs`, `engine/migrate_server.mjs`, `engine/stdlib_ext.mjs`, `engine/wasm_offload.mjs`, `engine/compiler.mjs`, `engine/cli.mjs`, `editors/vscode/extension.js`, `demo_samples/demo_functional_pipeline.kyn`):** Propagated `moduleLoader`/`maxWallTimeMs`/`policyChecker` in `DurableAgentRunner`, added persistent `walDir` replay store & constant-time Bearer token comparison in `LiquidHostNode`, synchronized IPv6/IPv4-compatible SSRF checks in `web.fetch`, fixed Python float formatting and duplicate stdout/step counting on `@wasm` fallback, added `MatchCapture` locals in `makeScope`, fixed `fs.realpathSync` CLI symlink entrypoint, bundled static imports for SEA binaries, and fixed VS Code `Location[]` go-to-definition.
+
 ## [1.1.6] - 2026-12-06
 
 - **Trampoline Continuation Hardening (`engine/vm.mjs`, `engine/snapshot.mjs`, `engine/stdlib.mjs`, `engine/values.mjs`):**
