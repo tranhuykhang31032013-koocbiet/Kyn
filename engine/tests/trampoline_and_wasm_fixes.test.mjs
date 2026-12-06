@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compile, createRuntime, Snapshot, run } from '../index.mjs';
-import { compileToWasmBytes } from '../wasm_emitter.mjs';
+import { instantiateWasm } from '../wasm_emitter.mjs';
 
 test('sorted(key=...) with maxSteps preemption completes without infinite replay loop', () => {
   const source = `
@@ -12,10 +12,11 @@ res = sorted([3, 1, 4, 2], key=key_fn)
 print(res)
 `;
   const chunk = compile(source, '<sort-preempt>');
-  const rt = createRuntime({ autoPreempt: true, maxSteps: 3, stdout: () => {} });
-  let stepRes = rt.vm.run(chunk);
+  let rt = createRuntime({ autoPreempt: true, maxSteps: 3, stdout: () => {} });
+  rt.vm.run(chunk);
   let hops = 0;
   let finalOut = '';
+  let stepRes = { status: rt.vm.isSuspended ? 'suspended' : 'completed' };
   while (stepRes.status === 'suspended') {
     assert.ok(++hops < 100, 'Infinite preemption loop detected in sorted(key=...)');
     const serialized = Snapshot.serialize(rt.vm.freeze());
@@ -25,9 +26,7 @@ print(res)
       stdout: t => { finalOut += t; },
     });
     stepRes = rtNext.vm.resume(Snapshot.deserialize(serialized), null, { chunk });
-    if (stepRes.status === 'suspended') {
-      rt.vm = rtNext.vm;
-    }
+    rt = rtNext;
   }
   assert.equal(stepRes.status, 'completed');
   assert.equal(finalOut, '[4, 3, 2, 1]\n');
@@ -51,14 +50,15 @@ print(events)
 `;
   const chunk = compile(source, '<with-enter-susp>');
   const rt1 = createRuntime({ stdout: () => {} });
-  const r1 = rt1.vm.run(chunk);
-  assert.equal(r1.status, 'suspended');
-  assert.equal(r1.value, 'enter_wait');
-
+  rt1.vm.run(chunk);
+  assert.equal(rt1.vm.isSuspended, true);
   const raw = Snapshot.serialize(rt1.vm.freeze());
+  const snap = Snapshot.deserialize(raw);
+  assert.equal(snap.suspendValue, 'enter_wait');
+
   let out = '';
   const rt2 = createRuntime({ stdout: t => { out += t; } });
-  const r2 = rt2.vm.resume(Snapshot.deserialize(raw), 21, { chunk });
+  const r2 = rt2.vm.resume(snap, 21, { chunk });
   assert.equal(r2.status, 'completed');
   assert.equal(out, "['entered:21', 'body:42', 'exited']\n");
 });
@@ -82,14 +82,15 @@ print(log)
 `;
   const chunk = compile(source, '<eq-susp>');
   const rt1 = createRuntime({ stdout: () => {} });
-  const r1 = rt1.vm.run(chunk);
-  assert.equal(r1.status, 'suspended');
-  assert.equal(r1.value, 'eq_pause');
-
+  rt1.vm.run(chunk);
+  assert.equal(rt1.vm.isSuspended, true);
   const raw = Snapshot.serialize(rt1.vm.freeze());
+  const snap = Snapshot.deserialize(raw);
+  assert.equal(snap.suspendValue, 'eq_pause');
+
   let out = '';
   const rt2 = createRuntime({ stdout: t => { out += t; } });
-  const r2 = rt2.vm.resume(Snapshot.deserialize(raw), 42, { chunk });
+  const r2 = rt2.vm.resume(snap, 42, { chunk });
   assert.equal(r2.status, 'completed');
   assert.equal(out, "['inside_eq:42', 'after_eq:True']\n");
 });
@@ -109,16 +110,15 @@ print(fdiv(-7, 3), fmod(-7, 3), fdiv(7, -3), fmod(7, -3))
 `, { stdout: t => { out += t; } });
   assert.equal(out, '-3 2 -3 -2\n');
 
-  const { wasmBytes } = compileToWasmBytes(`
+  const { exports } = await instantiateWasm(`
 def fdiv(a: int, b: int) -> int:
     return a // b
 def fmod(a: int, b: int) -> int:
     return a % b
 `);
-  const mod = await WebAssembly.instantiate(wasmBytes);
-  assert.equal(mod.instance.exports.fdiv(-7, 3), -3);
-  assert.equal(mod.instance.exports.fmod(-7, 3), 2);
-  assert.equal(mod.instance.exports.fdiv(7, -3), -3);
-  assert.equal(mod.instance.exports.fmod(7, -3), -2);
-  assert.throws(() => mod.instance.exports.fdiv(7, 0), WebAssembly.RuntimeError);
+  assert.equal(exports.fdiv(-7, 3), -3);
+  assert.equal(exports.fmod(-7, 3), 2);
+  assert.equal(exports.fdiv(7, -3), -3);
+  assert.equal(exports.fmod(7, -3), -2);
+  assert.throws(() => exports.fdiv(7, 0), WebAssembly.RuntimeError);
 });
