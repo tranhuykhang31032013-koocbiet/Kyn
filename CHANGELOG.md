@@ -2,6 +2,17 @@
 
 All notable changes to **Kyn** (`kyn-engine`) are documented in this file.
 
+## [1.1.6] - 2026-12-06
+
+- **Trampoline Continuation Hardening (`engine/vm.mjs`, `engine/snapshot.mjs`, `engine/stdlib.mjs`, `engine/values.mjs`):**
+  - Moved `with Ctx() as c:` `__enter__` dispatch onto the VM trampoline (`enter_wait` state) so `suspend()` / `--max-steps` preserves `as c` bindings across `.ksnap` resume.
+  - Extended `hof_sort` to support `KynBoundMethod` keys and suspend guards, preventing preemption replay loops in `sorted(..., key=...)`.
+  - Dispatched `KynInstance` `==` / `!=` (`__eq__`) via trampoline frames with `pendingPostOp` snapshot serialization, and prevented false `StopIteration` / `__str__` errors when `suspend()` fires inside generators or `__str__`.
+- **WASM Floor Division & Guard (`engine/wasm_emitter.mjs`):** Implemented Python floor division (`//`) and modulo (`%`) semantics (`-7 // 3 == -3`, `-7 % 3 == 2`) for both `i64` (`@wasm`) and `i32` (standalone) emitters, with zero-division and `INT_MIN // -1` trap guards.
+- **Sandbox & LiquidHostNode Security (`engine/stdlib_ext.mjs`, `engine/migrate_server.mjs`):** Fixed regex escaping in `web.fetch` `isPriv()`, closed SSRF DNS bypass on explicit `allowDomains`, enforced `sandbox: true` + resource budgets in `LiquidHostNode.handleMigrate()`, and added Bearer `authToken`, `maxBodyBytes` (413), and snapshot replay protection (409 `E_SNAPSHOT_REPLAY`).
+- **VM Performance (`engine/values.mjs`, `engine/vm.mjs`, `engine/snapshot.mjs`):** Lazy `Environment` sets, cached `globalScope()`, $O(1)$ string/null `findKey()`, lazy `equals()` `seen` map, and fast-path `take(0/1/2)` in `_trampoline`.
+- **Packaging & Repository Standards:** Complete `pyproject.toml` metadata for `kyn-vm` on PyPI, Dependabot, issue/PR templates, `CODEOWNERS`, `CODE_OF_CONDUCT.md`, ESLint/Prettier/JSConfig, and `docs/CODING_STANDARDS.md`.
+
 ## [1.1.5] - 2026-12-06
 
 - **Liquid Cross-Boundary Continuation (`engine/migrate.mjs`, `engine/migrate_server.mjs`):** Added `current_host()`, idempotent `switch_host(target, **policy)`, `host_ref()` / `resolve_ref()`, AES-256-GCM `seal_box()` / `unseal_box()`, HMAC-SHA256 snapshot custody verification (`verifySnapshotCustody`), and `LiquidHostNode` HTTP migration endpoints (`/kyn/migrate`, `/kyn/health`) backed by `FileSnapshotStore`.

@@ -11,7 +11,7 @@
 [![Deploy Kyn Playground](https://github.com/tranhuykhang31032013-koocbiet/Kyn/actions/workflows/pages.yml/badge.svg)](https://github.com/tranhuykhang31032013-koocbiet/Kyn/actions/workflows/pages.yml)
 [![npm version](https://img.shields.io/npm/v/kyn-engine.svg)](https://www.npmjs.com/package/kyn-engine)
 [![PyPI version](https://img.shields.io/pypi/v/kyn-vm.svg)](https://pypi.org/project/kyn-vm/)
-[![Version](https://img.shields.io/badge/version-v1.1.5-blue.svg)](https://github.com/tranhuykhang31032013-koocbiet/Kyn/releases/tag/v1.1.5)
+[![Version](https://img.shields.io/badge/version-v1.1.6-blue.svg)](https://github.com/tranhuykhang31032013-koocbiet/Kyn/releases/tag/v1.1.6)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](./LICENSE)
 
 **Live Playground:** [https://tranhuykhang31032013-koocbiet.github.io/Kyn/playground/](https://tranhuykhang31032013-koocbiet.github.io/Kyn/playground/)  
@@ -27,7 +27,7 @@ Kyn solves this at the VM architecture level by treating live execution state as
 
 - **Explicit Frame Stack & Trampoline Loop (`engine/vm.mjs`):** Zero V8 JavaScript call-stack recursion across Kyn calls, `try/except/finally`, `with`, `defer`, generators, or higher-order functions.
 - **Portable `.ksnap` Continuations (`engine/snapshot.mjs`):** Capture, serialize, `fork()`, and `resume()` live execution across processes via a **cycle-safe Arena ID graph** (~4.3 KB slim `.ksnap` with `includeChunks: false`).
-- **Liquid Cross-Boundary Continuation (`v1.1.5`):** Migrate live execution across Browser, Edge, and Cloud hosts using `current_host()`, idempotent `switch_host(target, **policy)`, `host_ref()` / `resolve_ref()`, and AES-256-GCM + HMAC-SHA256 custody (`engine/migrate.mjs`, `engine/migrate_server.mjs`).
+- **Liquid Cross-Boundary Continuation (`v1.1.6`):** Migrate live execution across Browser, Edge, and Cloud hosts using `current_host()`, idempotent `switch_host(target, **policy)`, `host_ref()` / `resolve_ref()`, and AES-256-GCM + HMAC-SHA256 custody (`engine/migrate.mjs`, `engine/migrate_server.mjs`).
 - **Durable Agent SDK (`engine/agent.mjs`):** `DurableAgentRunner` with `ask_human()`, `checkpoint()`, `durable_call()`, `MemorySnapshotStore` / `FileSnapshotStore`, and `rewind()` time-travel.
 - **SHA-256 Bytecode Guard & Capability Sandbox (`engine/artifact.mjs`, `engine/sandbox.mjs`):** Rejects mismatched bytecode (`E_SNAPSHOT_MISMATCH`) and enforces `fs`/`net` allowlists, SSRF protection, and step/memory/wall-time budgets.
 - **Isolated `@kernel` / `@wasm` Leaf Offload (`engine/wasm_offload.mjs`):** Optional WebAssembly acceleration for pure numeric leaf functions.
@@ -115,7 +115,7 @@ graph LR
 
 ## Roadmap
 
-- **v1.1.5 (Current):** Liquid Cross-Boundary Continuation MVP, `@wasm` pure-leaf guard, generator `try/finally`/`with`/`gen.throw()` + snapshot `_savedFrames`, and Pythonic `collections`.
+- **v1.1.6 (Current):** Liquid Cross-Boundary Continuation MVP, `@wasm` pure-leaf guard, generator `try/finally`/`with`/`gen.throw()` + snapshot `_savedFrames`, and Pythonic `collections`.
 - **v1.2.0 (Planned):** Expanded multi-host transport adapters, richer `@wasm` numeric kernels, and extended LSP diagnostics.
 
 ## Contributing

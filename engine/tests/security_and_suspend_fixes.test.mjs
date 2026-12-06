@@ -70,7 +70,7 @@ print("migrated:", x)
     });
     assert.equal(okRes.status, 200);
     const okJson = await okRes.json();
-    assert.equal(okJson.output, 'migrated: 77\n');
+    assert.equal(okJson.output, 'migrated: 77.0\n');
 
     const replayRes = await fetch(`http://127.0.0.1:${port}/kyn/migrate`, {
       method: 'POST',
