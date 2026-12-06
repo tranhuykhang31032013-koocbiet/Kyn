@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -28,22 +29,55 @@ class KynVM:
         node_bin: str = "node",
         cli_path: Optional[str] = None,
         timeout: int = 30,
+        kyn_bin: Optional[str] = None,
     ) -> None:
         self.node_bin = node_bin
         self.timeout = timeout
-        if cli_path:
+        self.cli_path: Optional[str]
+        self.kyn_bin: Optional[str]
+
+        if kyn_bin:
+            self.kyn_bin = kyn_bin
+            self.cli_path = None
+        elif cli_path:
             self.cli_path = str(Path(cli_path).resolve())
+            self.kyn_bin = None
+        elif os.environ.get("KYN_BIN"):
+            self.kyn_bin = os.environ["KYN_BIN"]
+            self.cli_path = None
         elif os.environ.get("KYN_CLI_PATH"):
             self.cli_path = str(Path(os.environ["KYN_CLI_PATH"]).resolve())
+            self.kyn_bin = None
         else:
             repo_cli = Path(__file__).resolve().parents[2] / "engine" / "cli.mjs"
-            self.cli_path = str(repo_cli)
+            if repo_cli.exists():
+                self.cli_path = str(repo_cli)
+                self.kyn_bin = None
+            else:
+                found_bin = shutil.which("kyn") or shutil.which("ky")
+                if found_bin:
+                    self.kyn_bin = found_bin
+                    self.cli_path = None
+                else:
+                    self.cli_path = str(repo_cli)
+                    self.kyn_bin = None
 
     def _exec(self, args: list[str]) -> subprocess.CompletedProcess[str]:
-        if not Path(self.cli_path).exists():
-            raise RuntimeError(f"Kyn CLI not found at {self.cli_path}")
+        if self.kyn_bin:
+            if not Path(self.kyn_bin).exists() and shutil.which(self.kyn_bin) is None:
+                raise RuntimeError(
+                    f"Kyn binary not found: {self.kyn_bin}. Install via 'npm install -g kyn-engine'."
+                )
+            cmd = [self.kyn_bin, *args]
+        else:
+            if not self.cli_path or not Path(self.cli_path).exists():
+                raise RuntimeError(
+                    f"Kyn CLI not found at {self.cli_path}. Install kyn-engine ('npm install -g kyn-engine') or pass cli_path/kyn_bin."
+                )
+            cmd = [self.node_bin, self.cli_path, *args]
+
         return subprocess.run(
-            [self.node_bin, self.cli_path, *args],
+            cmd,
             capture_output=True,
             text=True,
             timeout=self.timeout,
@@ -137,12 +171,20 @@ class KynVM:
         if proc.returncode == 0:
             return KynRunResult(status="completed", stdout=proc.stdout, stderr=proc.stderr, exit_code=0)
         if proc.returncode == 2:
+            suspend_val = None
+            snap_bytes = None
+            if freeze_path and Path(freeze_path).exists():
+                meta = self.inspect(freeze_path)
+                suspend_val = meta.get("suspendValue")
+                snap_bytes = meta.get("bytes")
             return KynRunResult(
                 status="suspended",
                 stdout=proc.stdout,
                 stderr=proc.stderr,
                 exit_code=2,
                 snapshot_path=freeze_path,
+                suspend_value=suspend_val,
+                bytes=snap_bytes,
             )
         return KynRunResult(status="error", stdout=proc.stdout, stderr=proc.stderr, exit_code=proc.returncode)
 
