@@ -51,55 +51,64 @@ export class Environment {
   constructor(parent = null, initial = {}) {
     this.parent = parent;
     this.bindings = new Map(initial instanceof Map ? initial : Object.entries(initial));
-    this.constants = new Set();
-    this.globalNames = new Set();
-    this.nonlocalNames = new Set();
-    this.declaredLocals = new Set();
+    this.constants = null;
+    this.globalNames = null;
+    this.nonlocalNames = null;
+    this.declaredLocals = null;
+    this._globalScope = null;
     this.isBuiltins = false;
   }
   globalScope() {
+    if (this._globalScope) return this._globalScope;
     let scope = this;
     while (scope.parent && !scope.parent.isBuiltins) scope = scope.parent;
+    this._globalScope = scope;
     return scope;
   }
   nonlocalScope(name) {
     let scope = this.parent;
     const global = this.globalScope();
     while (scope && scope !== global && !scope.isBuiltins) {
-      if (scope.bindings.has(name) || scope.declaredLocals.has(name)) return scope;
+      if (scope.bindings.has(name) || scope.declaredLocals?.has(name)) return scope;
       scope = scope.parent;
     }
     throw new KynException('NameError', `no binding for nonlocal '${name}' found`);
   }
   owner(name) {
-    if (this.globalNames.has(name) && this.globalScope() !== this) return this.globalScope().owner(name);
-    if (this.nonlocalNames.has(name)) return this.nonlocalScope(name);
-    if (this.bindings.has(name) || this.declaredLocals.has(name)) return this;
+    if (this.globalNames?.has(name) && this.globalScope() !== this) return this.globalScope().owner(name);
+    if (this.nonlocalNames?.has(name)) return this.nonlocalScope(name);
+    if (this.bindings.has(name) || this.declaredLocals?.has(name)) return this;
     return this.parent ? this.parent.owner(name) : null;
   }
   get(name) {
-    // Đường nhanh cho biến cục bộ (hot-loop): tên nằm trực tiếp trong
-    // bindings mà không bị khai báo global/nonlocal thì chính là scope này.
-    if (!this.globalNames.has(name) && !this.nonlocalNames.has(name) && this.bindings.has(name)) {
-      return this.bindings.get(name);
+    if (!this.globalNames?.has(name) && !this.nonlocalNames?.has(name)) {
+      const val = this.bindings.get(name);
+      if (val !== undefined || this.bindings.has(name)) return val;
     }
     const scope = this.owner(name);
     if (!scope) throw new KynException('NameError', `name '${name}' is not defined`);
-    if (!scope.bindings.has(name)) throw new KynException(scope === this ? 'UnboundLocalError' : 'NameError', `name '${name}' is not bound`);
-    return scope.bindings.get(name);
+    const val = scope.bindings.get(name);
+    if (val === undefined && !scope.bindings.has(name)) {
+      throw new KynException(scope === this ? 'UnboundLocalError' : 'NameError', `name '${name}' is not bound`);
+    }
+    return val;
   }
   has(name) { const scope = this.owner(name); return scope !== null && scope.bindings.has(name); }
   set(name, value) {
-    const scope = this.globalNames.has(name) ? this.globalScope()
-      : this.nonlocalNames.has(name) ? this.nonlocalScope(name) : this;
-    if (scope.constants.has(name)) throw new KynException('TypeError', `cannot assign to constant '${name}'`);
+    if (!this.globalNames && !this.nonlocalNames && !this.constants) {
+      this.bindings.set(name, value);
+      return value;
+    }
+    const scope = this.globalNames?.has(name) ? this.globalScope()
+      : this.nonlocalNames?.has(name) ? this.nonlocalScope(name) : this;
+    if (scope.constants?.has(name)) throw new KynException('TypeError', `cannot assign to constant '${name}'`);
     scope.bindings.set(name, value);
     return value;
   }
   delete(name) {
-    const scope = this.globalNames.has(name) ? this.globalScope()
-      : this.nonlocalNames.has(name) ? this.nonlocalScope(name) : this;
-    if (scope.constants.has(name)) throw new KynException('TypeError', `cannot delete constant '${name}'`);
+    const scope = this.globalNames?.has(name) ? this.globalScope()
+      : this.nonlocalNames?.has(name) ? this.nonlocalScope(name) : this;
+    if (scope.constants?.has(name)) throw new KynException('TypeError', `cannot delete constant '${name}'`);
     if (!scope.bindings.delete(name)) throw new KynException('NameError', `name '${name}' is not defined`);
     return null;
   }
@@ -107,19 +116,19 @@ export class Environment {
   setConst(name, value) {
     if (this.bindings.has(name)) throw new KynException('TypeError', `name '${name}' is already declared`);
     this.bindings.set(name, value);
-    this.constants.add(name);
+    (this.constants || (this.constants = new Set())).add(name);
     return value;
   }
   setGlobal(name, value) {
-    if (this.nonlocalNames.has(name)) throw new KynException('SyntaxError', `'${name}' is nonlocal and global`);
-    this.globalNames.add(name);
+    if (this.nonlocalNames?.has(name)) throw new KynException('SyntaxError', `'${name}' is nonlocal and global`);
+    (this.globalNames || (this.globalNames = new Set())).add(name);
     if (arguments.length > 1) return this.globalScope().set(name, value);
     return null;
   }
   setNonlocal(name, value) {
-    if (this.globalNames.has(name)) throw new KynException('SyntaxError', `'${name}' is nonlocal and global`);
+    if (this.globalNames?.has(name)) throw new KynException('SyntaxError', `'${name}' is nonlocal and global`);
     const scope = this.nonlocalScope(name);
-    this.nonlocalNames.add(name);
+    (this.nonlocalNames || (this.nonlocalNames = new Set())).add(name);
     if (arguments.length > 1) return scope.set(name, value);
     return null;
   }
@@ -460,8 +469,9 @@ export function strValue(value, vm = currentVM) {
   return repr(value, vm);
 }
 
-export function equals(a, b, vm = currentVM, seen = new Map()) {
+export function equals(a, b, vm = currentVM, seen = null) {
   charge(vm);
+  if (a === b && typeof a !== 'number' && !(a instanceof KynInstance)) return true;
   if (numeric(a) && numeric(b)) {
     if (isNaNValue(a) || isNaNValue(b)) return false;
     if (integral(a) && integral(b)) return integer(a) === integer(b);
@@ -480,6 +490,7 @@ export function equals(a, b, vm = currentVM, seen = new Map()) {
   }
   if (a === b) return true;
   if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (!seen) seen = new Map();
   if (seen.get(a)?.has(b)) return true;
   if (!seen.has(a)) seen.set(a, new Set());
   seen.get(a).add(b);
@@ -516,7 +527,13 @@ function hashable(key, vm) {
 export function findKey(container, key, vm) {
   hashable(key, vm);
   if (container.has(key)) return { found: true, key };
-  for (const existing of container.keys()) if (equals(existing, key, vm)) return { found: true, key: existing };
+  const tk = typeof key;
+  if (tk === 'string' || key === null || tk === 'symbol') return { found: false, key };
+  const isNumKey = tk === 'bigint' || tk === 'number' || tk === 'boolean';
+  for (const existing of container.keys()) {
+    if (isNumKey && typeof existing === 'string') continue;
+    if (equals(existing, key, vm)) return { found: true, key: existing };
+  }
   return { found: false, key };
 }
 const keyVersions = new WeakMap();

@@ -1223,6 +1223,9 @@ export class VirtualMachine {
         };
         const take = n => {
           if (!Number.isSafeInteger(n) || n < 0 || n > stack.length) throw this._error('E_BYTECODE_STACK', 'invalid bytecode operand count');
+          if (n === 0) return [];
+          if (n === 1) return [stack.pop()];
+          if (n === 2) { const r = stack.pop(), l = stack.pop(); return [l, r]; }
           return stack.splice(stack.length - n, n);
         };
         const jump = target => {
@@ -1235,8 +1238,11 @@ export class VirtualMachine {
         };
 
         let yieldedOrSwitched = false;
+        const hasWallTime = this.maxWallTimeMs !== null;
+        const traceEnabled = this.traceEnabled;
+        const autoPreempt = this.autoPreempt;
         while (frame.ip < instrLen) {
-          if (this.autoPreempt && this.steps >= this.maxSteps) {
+          if (autoPreempt && this.steps >= this.maxSteps) {
             this._suspended = { reason: 'preempt', value: null, pushResumeValue: false };
             return null;
           }
@@ -1244,12 +1250,12 @@ export class VirtualMachine {
           const op = instruction.op;
           const arg = instruction.arg;
           this._span = instruction.span || null;
-          if (this.maxWallTimeMs !== null && (this.steps & 1023) === 0) this._checkWallTime();
+          if (hasWallTime && (this.steps & 1023) === 0) this._checkWallTime();
           if (++this.steps > this.maxSteps) {
             this.steps = this.maxSteps + 1;
             throw this._error('E_STEP_LIMIT', t('vm.step_limit', this.maxSteps));
           }
-          if (this.traceEnabled) this._recordTrace({ step: this.steps, line: this._span?.line ?? null, op, memoryBytes: this.memoryBytes });
+          if (traceEnabled) this._recordTrace({ step: this.steps, line: this._span?.line ?? null, op, memoryBytes: this.memoryBytes });
 
           switch (op) {
             case 'CONST': {
@@ -1715,7 +1721,7 @@ export class VirtualMachine {
     for (const name of globals) {
       if (nonlocals.has(name)) throw new KynException('SyntaxError', `'${name}' is nonlocal and global`);
       locals.delete(name);
-      env.globalNames.add(name);
+      (env.globalNames || (env.globalNames = new Set())).add(name);
     }
     for (const name of nonlocals) { locals.delete(name); env.setNonlocal(name); }
     env.declaredLocals = locals;

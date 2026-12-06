@@ -376,10 +376,10 @@ export function captureSnapshot(vm, { reason = 'suspend', suspendValue = null, p
       const entry = allocArena(val, 'env');
       entry.parent = encodeValue(val.parent);
       entry.bindings = Array.from(val.bindings.entries()).map(([k, v]) => [k, encodeValue(v)]);
-      entry.constants = Array.from(val.constants);
-      entry.globalNames = Array.from(val.globalNames);
-      entry.nonlocalNames = Array.from(val.nonlocalNames);
-      entry.declaredLocals = Array.from(val.declaredLocals);
+      entry.constants = val.constants ? Array.from(val.constants) : [];
+      entry.globalNames = val.globalNames ? Array.from(val.globalNames) : [];
+      entry.nonlocalNames = val.nonlocalNames ? Array.from(val.nonlocalNames) : [];
+      entry.declaredLocals = val.declaredLocals ? Array.from(val.declaredLocals) : [];
       entry.isBuiltins = Boolean(val.isBuiltins);
       entry.methodClass = val.methodClass ? encodeValue(val.methodClass) : null;
       entry.methodReceiver = val.methodReceiver !== undefined ? encodeValue(val.methodReceiver) : undefined;
@@ -737,10 +737,10 @@ export function restoreSnapshot(vm, snapshot, { chunk = null } = {}) {
       case 'env':
         obj.parent = decodeValue(entry.parent);
         for (const [k, v] of entry.bindings) obj.bindings.set(k, decodeValue(v));
-        obj.constants = new Set(entry.constants);
-        obj.globalNames = new Set(entry.globalNames);
-        obj.nonlocalNames = new Set(entry.nonlocalNames);
-        obj.declaredLocals = new Set(entry.declaredLocals);
+        obj.constants = entry.constants?.length ? new Set(entry.constants) : null;
+        obj.globalNames = entry.globalNames?.length ? new Set(entry.globalNames) : null;
+        obj.nonlocalNames = entry.nonlocalNames?.length ? new Set(entry.nonlocalNames) : null;
+        obj.declaredLocals = entry.declaredLocals?.length ? new Set(entry.declaredLocals) : null;
         obj.isBuiltins = Boolean(entry.isBuiltins);
         obj.methodClass = entry.methodClass ? decodeValue(entry.methodClass) : null;
         if (entry.methodReceiver !== undefined) obj.methodReceiver = decodeValue(entry.methodReceiver);
